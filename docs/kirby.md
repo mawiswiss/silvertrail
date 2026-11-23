@@ -145,7 +145,9 @@ The `silvertrail.recorded` hook gets each decision as `$record`, also with recor
 
 ## Leak check
 
-The plugin ships the same Playwright helpers as the WordPress plugin, so a CI suite can check that nothing loads before consent. Import them from the plugin folder, as [Leak check](leak-check.md#in-ci) describes:
+A Panel user runs the Leak check at `/silvertrail/leak-check`, which the Privacy tab links to. It is the check [Leak check](leak-check.md) describes for the WordPress admin: it opens each page in a frame as a first-time visitor, declines, agrees to each service on its own and loads the page again, then says what to do about each finding. Anyone without Panel access is sent to the Panel's login.
+
+The plugin also ships the same Playwright helpers as the WordPress plugin, so a CI suite can check that nothing loads before consent. Import them from the plugin folder, as [Leak check](leak-check.md#in-ci) describes:
 
 ```js
 import { expectConsentWorks } from '../site/plugins/silvertrail/testing/expect-no-leaks.mjs';
@@ -168,7 +170,7 @@ With [Kirby CLI](https://github.com/getkirby/cli) installed:
 
 ## What the Kirby plugin leaves out
 
-The Leak check in the admin and Write with AI are WordPress only for now. Kirby has no theme.json, so the design comes from the `design` option instead. The WP Consent API exists only in WordPress.
+Write with AI is WordPress only, because Kirby has no AI client of its own. Kirby has no theme.json, so the design comes from the `design` option instead. The WP Consent API exists only in WordPress.
 
 ## Free, with an honour licence
 

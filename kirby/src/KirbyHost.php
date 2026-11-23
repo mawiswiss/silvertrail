@@ -8,6 +8,7 @@ use Kirby\Cms\App;
 use Silvertrail\Core\Config;
 use Silvertrail\Core\Host;
 use Silvertrail\Core\Markup;
+use Silvertrail\Core\Scan;
 use Silvertrail\Core\Settings;
 
 /**
@@ -204,8 +205,11 @@ final class KirbyHost implements Host {
 		return $this->kirby->page( $target )?->url() ?? '';
 	}
 
+	/**
+	 * The Leak check opens pages with this parameter. Kirby's page cache skips any request with a query.
+	 */
 	public function scanning(): bool {
-		return false;
+		return null !== $this->kirby->request()->query()->get( Scan::PARAM );
 	}
 
 	public function file( array $names ): string {

@@ -15,6 +15,7 @@ use Silvertrail\Core\Leaks;
 use Silvertrail\Core\Settings;
 use Silvertrail\Core\Texts;
 use Silvertrail\Kirby\KirbyHost;
+use Silvertrail\Kirby\LeakCheck;
 use Silvertrail\Kirby\Output;
 use Silvertrail\Kirby\Records;
 use Silvertrail\Kirby\Visitor;
@@ -64,6 +65,20 @@ Kirby::plugin(
 			},
 		),
 		'routes'   => array(
+			array(
+				'pattern' => 'silvertrail/leak-check',
+				'action'  => function () {
+					$host = Core::host();
+					if ( ! $host instanceof KirbyHost ) {
+						return $this->next();
+					}
+					$check = new LeakCheck( kirby(), $host );
+					if ( ! $check->allowed() ) {
+						return Response::redirect( $check->login() );
+					}
+					return new Response( $check->page(), 'text/html', 200, array( 'Cache-Control' => 'no-store' ) );
+				},
+			),
 			array(
 				'pattern' => 'silvertrail/record',
 				'method'  => 'POST',
