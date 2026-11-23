@@ -144,16 +144,15 @@ final class KirbyHost implements Host {
 	}
 
 	public function html( string $text ): string {
-		return htmlspecialchars( $text, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8' );
+		return Markup::escape( $text );
 	}
 
 	public function attr( string $text ): string {
-		return $this->html( $text );
+		return Markup::escape( $text );
 	}
 
 	public function url( string $url ): string {
-		$scheme = parse_url( $url, PHP_URL_SCHEME );
-		return null === $scheme || in_array( strtolower( (string) $scheme ), array( 'http', 'https', 'mailto' ), true ) ? $this->html( $url ) : '';
+		return Markup::url( $url );
 	}
 
 	public function kses( string $html, array $allowed ): string {

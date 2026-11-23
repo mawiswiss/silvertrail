@@ -14,9 +14,24 @@ use DOMElement;
 use DOMNode;
 
 /**
- * Keeps the allowed tags and attributes of a small piece of markup, such as an icon, for hosts without wp_kses.
+ * Escaping and markup cleaning for hosts without WordPress's own functions, with the same results.
  */
 final class Markup {
+
+	/**
+	 * Escapes as esc_html() and esc_attr() do, so an entity already in the text stays as it is.
+	 */
+	public static function escape( string $text ): string {
+		return htmlspecialchars( $text, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8', false );
+	}
+
+	/**
+	 * An http, https, mailto or relative link, escaped. Any other scheme gives ''.
+	 */
+	public static function url( string $url ): string {
+		$scheme = 1 === preg_match( '/^([a-z][a-z0-9+.\-]*):/i', (string) preg_replace( '/[\x00-\x20]+/', '', $url ), $match ) ? strtolower( $match[1] ) : '';
+		return in_array( $scheme, array( '', 'http', 'https', 'mailto' ), true ) ? self::escape( $url ) : '';
+	}
 
 	/**
 	 * @param array<string, array<string, bool>> $allowed Tag => attribute => true.

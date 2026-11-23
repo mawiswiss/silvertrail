@@ -106,8 +106,10 @@ trait HostContract {
 		$host = $this->contract_host();
 
 		$this->assertSame( '&lt;b&gt; &amp; &quot;q&quot; &#039;a&#039;', $host->html( '<b> & "q" \'a\'' ) );
+		$this->assertSame( 'a &amp; b &lt;', $host->html( 'a &amp; b <' ), 'An entity already in the text stays as it is.' );
 		$this->assertSame( '&quot;&gt;&lt;script&gt;', $host->attr( '"><script>' ) );
 		$this->assertSame( '', $host->url( 'javascript:alert(1)' ) );
+		$this->assertSame( '', $host->url( " java\tscript:alert(1)" ) );
 		$this->assertStringStartsWith( 'https://example.test/privacy', $host->url( 'https://example.test/privacy' ) );
 		$this->assertSame( 'example.test', $host->url_part( 'https://example.test/a/b?c=1', PHP_URL_HOST ) );
 		$this->assertSame( '/a/b', $host->url_part( 'https://example.test/a/b?c=1', PHP_URL_PATH ) );
