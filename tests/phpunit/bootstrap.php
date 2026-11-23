@@ -25,3 +25,5 @@ tests_add_filter(
 require $silvertrail_tests_dir . '/includes/bootstrap.php';
 
 require dirname( __DIR__, 2 ) . '/core/tests/HostContract.php';
+require dirname( __DIR__, 2 ) . '/core/tests/Canonical.php';
+require dirname( __DIR__, 2 ) . '/core/tests/SameOnEveryHost.php';

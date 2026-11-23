@@ -1,0 +1,98 @@
+{
+    "n": 1,
+    "cookie": "silvertrail",
+    "path": "/",
+    "maxAge": 7776000,
+    "essential": [
+        "silvertrail"
+    ],
+    "ungated": [],
+    "services": {
+        "silvertrail": {
+            "name": "Silvertrail",
+            "group": "essential",
+            "hosts": [],
+            "google": [],
+            "provider": "The owner of this site",
+            "purpose": "Stores your consent choices."
+        },
+        "youtube": {
+            "name": "YouTube",
+            "group": "external-media",
+            "hosts": [
+                "youtube.com",
+                "youtube-nocookie.com",
+                "youtu.be",
+                "ytimg.com"
+            ],
+            "google": [],
+            "provider": "Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland",
+            "purpose": "Shows embedded YouTube videos."
+        },
+        "vimeo": {
+            "name": "Vimeo",
+            "group": "external-media",
+            "hosts": [
+                "vimeo.com",
+                "vimeocdn.com"
+            ],
+            "google": [],
+            "provider": "Vimeo.com, Inc., 330 West 34th Street, 5th Floor, New York, NY 10001, USA",
+            "purpose": "Shows embedded Vimeo videos."
+        },
+        "google-maps": {
+            "name": "Google Maps",
+            "group": "external-media",
+            "hosts": [
+                "maps.google.com",
+                "google.com/maps"
+            ],
+            "google": [],
+            "provider": "Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland",
+            "purpose": "Shows embedded maps."
+        },
+        "google-analytics": {
+            "name": "Google Analytics",
+            "group": "statistics",
+            "hosts": [
+                "google-analytics.com",
+                "googletagmanager.com/gtag"
+            ],
+            "google": [
+                "analytics_storage"
+            ],
+            "tagId": "G-SAME0001",
+            "provider": "Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland",
+            "purpose": "Measures how visitors use this site."
+        },
+        "hubspot": {
+            "name": "HubSpot",
+            "group": "marketing",
+            "hosts": [
+                "js.hs-scripts.com"
+            ],
+            "google": [],
+            "provider": "HubSpot, Inc.",
+            "purpose": "Tracks form conversions & visits."
+        }
+    },
+    "needsBanner": true,
+    "google": {
+        "analytics_storage": [
+            "google-analytics"
+        ]
+    },
+    "consentApi": [],
+    "gpc": false,
+    "webmcp": "",
+    "layout": "box",
+    "require": true,
+    "check": false,
+    "record": "",
+    "recordIds": false,
+    "texts": {
+        "held": "Held back on this page",
+        "unknown": "not listed here",
+        "none": "Nothing from other sites."
+    }
+}

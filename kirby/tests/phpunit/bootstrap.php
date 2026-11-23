@@ -12,6 +12,8 @@ const SILVERTRAIL_KIRBY_PLUGINS = __DIR__ . '/../../../build/kirby-site/site/plu
 
 require $silvertrail_site . '/kirby/bootstrap.php';
 require dirname( __DIR__, 3 ) . '/core/tests/HostContract.php';
+require dirname( __DIR__, 3 ) . '/core/tests/Canonical.php';
+require dirname( __DIR__, 3 ) . '/core/tests/SameOnEveryHost.php';
 
 spl_autoload_register(
 	static function ( string $class_name ): void {
