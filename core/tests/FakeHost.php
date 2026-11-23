@@ -107,7 +107,8 @@ final class FakeHost implements Host {
 	}
 
 	public function url( string $url ): string {
-		return $this->html( $url );
+		$scheme = parse_url( $url, PHP_URL_SCHEME );
+		return null === $scheme || in_array( strtolower( (string) $scheme ), array( 'http', 'https', 'mailto' ), true ) ? $this->html( $url ) : '';
 	}
 
 	public function url_part( string $url, int $component ): ?string {

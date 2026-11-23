@@ -1,0 +1,167 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Silvertrail\Core\Tests;
+
+use RuntimeException;
+use Silvertrail\Core\Host;
+use Silvertrail\Core\Settings;
+
+/**
+ * What every host must do, the same on each CMS. A test case for a host uses this trait and
+ * fills in how its CMS registers a filter, carries a cookie or keeps a file.
+ */
+trait HostContract {
+
+	abstract protected function contract_host(): Host;
+
+	/**
+	 * @param non-empty-string $hook
+	 * @param callable(mixed, mixed...): mixed $callback
+	 */
+	abstract protected function add_contract_filter( string $hook, callable $callback ): void;
+
+	/**
+	 * @param non-empty-string $hook
+	 */
+	abstract protected function add_contract_action( string $hook, callable $callback ): void;
+
+	abstract protected function set_contract_request( string $cookie, string $value, string $header, string $header_value ): void;
+
+	/**
+	 * Puts a file where the host looks for the site's own copies, and returns its path.
+	 */
+	abstract protected function add_contract_file( string $name, string $contents ): string;
+
+	abstract protected function expect_contract_wrong( string $source ): void;
+
+	abstract protected function assert_contract_wrong( string $source, string $message ): void;
+
+	public function test_contract_a_filter_gets_the_value_and_the_arguments(): void {
+		$this->add_contract_filter( 'silvertrail_translation', static fn( mixed $value, mixed $locale ): string => $value . '|' . $locale );
+		$host = $this->contract_host();
+
+		$this->assertTrue( $host->has_filter( 'silvertrail_translation' ) );
+		$this->assertFalse( $host->has_filter( 'silvertrail_texts' ) );
+		$this->assertSame( 'file.json|de', $host->filter( 'silvertrail_translation', 'file.json', 'de' ) );
+		$this->assertSame( array( 'kept' ), $host->filter( 'silvertrail_texts', array( 'kept' ) ) );
+	}
+
+	public function test_contract_an_action_runs_its_callbacks(): void {
+		$ran = 0;
+		$this->add_contract_action(
+			'silvertrail_register',
+			static function () use ( &$ran ): void {
+				++$ran;
+			}
+		);
+		$this->contract_host()->action( 'silvertrail_register' );
+
+		$this->assertSame( 1, $ran );
+	}
+
+	public function test_contract_settings_are_an_array_and_unknown_options_fall_back(): void {
+		$host = $this->contract_host();
+
+		$this->assertIsArray( $host->option( Settings::OPTION, array() ) );
+		if ( null === $host->revision() ) {
+			$host->save( 'silvertrail_contract', array( 'n' => 3 ), false );
+			$this->assertSame( array( 'n' => 3 ), $host->option( 'silvertrail_contract' ) );
+		} else {
+			$this->assertGreaterThanOrEqual( 1, $host->revision() );
+			$this->assertSame( 'fallback', $host->option( 'silvertrail_contract', 'fallback' ) );
+		}
+	}
+
+	public function test_contract_text_without_a_translation_comes_back_as_it_is(): void {
+		$host = $this->contract_host();
+
+		$this->assertSame( 'No such text, contract', $host->translate( 'No such text, contract' ) );
+		$this->assertSame( '%d thing', $host->translate_plural( '%d thing', '%d things', 1 ) );
+		$this->assertSame( '%d things', $host->translate_plural( '%d thing', '%d things', 3 ) );
+		$this->assertNotSame( '', $host->locale() );
+	}
+
+	public function test_contract_a_locale_switch_ends_with_the_callback_even_when_it_throws(): void {
+		$host   = $this->contract_host();
+		$before = $host->locale();
+
+		$this->assertSame( 'done', $host->in_locale( $before, static fn(): string => 'done' ) );
+		try {
+			$host->in_locale(
+				'de',
+				static function (): void {
+					throw new RuntimeException( 'contract' );
+				}
+			);
+			$this->fail( 'The exception must reach the caller.' );
+		} catch ( RuntimeException $exception ) {
+			$this->assertSame( 'contract', $exception->getMessage() );
+		}
+		$this->assertSame( $before, $host->locale() );
+	}
+
+	public function test_contract_escaping(): void {
+		$host = $this->contract_host();
+
+		$this->assertSame( '&lt;b&gt; &amp; &quot;q&quot; &#039;a&#039;', $host->html( '<b> & "q" \'a\'' ) );
+		$this->assertSame( '&quot;&gt;&lt;script&gt;', $host->attr( '"><script>' ) );
+		$this->assertSame( '', $host->url( 'javascript:alert(1)' ) );
+		$this->assertStringStartsWith( 'https://example.test/privacy', $host->url( 'https://example.test/privacy' ) );
+		$this->assertSame( 'example.test', $host->url_part( 'https://example.test/a/b?c=1', PHP_URL_HOST ) );
+		$this->assertSame( '/a/b', $host->url_part( 'https://example.test/a/b?c=1', PHP_URL_PATH ) );
+		$this->assertNull( $host->url_part( 'https://example.test', PHP_URL_PATH ) );
+	}
+
+	public function test_contract_reads_the_cookie_and_a_header_unchanged(): void {
+		$this->set_contract_request( 'silvertrail_contract', '{"n":2,"c":["a"]}', 'Sec-GPC', '1' );
+		$host = $this->contract_host();
+
+		$this->assertSame( '{"n":2,"c":["a"]}', $host->cookie( 'silvertrail_contract' ) );
+		$this->assertNull( $host->cookie( 'silvertrail_missing' ) );
+		$this->assertSame( '1', $host->header( 'Sec-GPC' ) );
+		$this->assertNull( $host->header( 'X-Silvertrail-Missing' ) );
+	}
+
+	public function test_contract_finds_the_sites_own_files_first_match_wins(): void {
+		$path = $this->add_contract_file( 'texts.json', '{}' );
+		$host = $this->contract_host();
+
+		$this->assertSame( realpath( $path ), realpath( $host->file( array( 'texts-xx.json', 'texts.json' ) ) ) );
+		$this->assertSame( '', $host->file( array( 'texts-missing.json' ) ) );
+	}
+
+	public function test_contract_renders_the_shared_embed_template(): void {
+		$html = $this->contract_host()->render(
+			'embed',
+			array(
+				'service' => 'contract',
+				'name'    => 'Contract <Video>',
+				'texts'   => array(
+					'embed_text'     => 'From %s.',
+					'embed_load'     => 'Load',
+					'embed_remember' => 'Always %s',
+				),
+				'theme'   => 'dark',
+				'actions' => array(),
+			)
+		);
+
+		$this->assertStringContainsString( 'data-silvertrail-embed="contract"', $html );
+		$this->assertStringContainsString( 'From Contract &lt;Video&gt;.', $html );
+		$this->assertStringContainsString( '<template></template>', $html );
+	}
+
+	public function test_contract_reports_a_mistake_and_is_ready(): void {
+		$host = $this->contract_host();
+		$this->expect_contract_wrong( 'silvertrail_contract' );
+		$host->wrong( 'silvertrail_contract', 'A contract mistake.' );
+
+		$this->assert_contract_wrong( 'silvertrail_contract', 'A contract mistake.' );
+		$this->assertTrue( $host->ready() );
+		$this->assertSame( '', $host->cookie_suffix() );
+		$this->assertStringNotContainsString( '://', $host->home_path(), 'A path, not a URL.' );
+		$this->assertFalse( $host->scanning() );
+	}
+}
