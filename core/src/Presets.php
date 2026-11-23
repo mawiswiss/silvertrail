@@ -5,11 +5,7 @@
 
 declare(strict_types=1);
 
-namespace Silvertrail;
-
-use Silvertrail\Core\Settings;
-
-defined( 'ABSPATH' ) || exit;
+namespace Silvertrail\Core;
 
 /**
  * @phpstan-import-type Service from Config

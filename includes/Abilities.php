@@ -9,6 +9,8 @@ namespace Silvertrail;
 
 use Silvertrail\Admin\SettingsPage;
 use Silvertrail\Admin\StylingPrompt;
+use Silvertrail\Core\Config;
+use Silvertrail\Core\Presets;
 use Silvertrail\Core\Settings;
 use WP_Error;
 

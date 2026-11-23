@@ -7,6 +7,8 @@ declare(strict_types=1);
 
 namespace Silvertrail;
 
+use Silvertrail\Core\Config;
+
 defined( 'ABSPATH' ) || exit;
 
 /**

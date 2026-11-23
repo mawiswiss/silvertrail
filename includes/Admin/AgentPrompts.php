@@ -7,7 +7,7 @@ declare(strict_types=1);
 
 namespace Silvertrail\Admin;
 
-use Silvertrail\Config;
+use Silvertrail\Core\Config;
 use Silvertrail\Plugin;
 use Silvertrail\Core\Settings;
 

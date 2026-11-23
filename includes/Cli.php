@@ -7,6 +7,7 @@ declare(strict_types=1);
 
 namespace Silvertrail;
 
+use Silvertrail\Core\Config;
 use Silvertrail\Core\Settings;
 use WP_CLI;
 

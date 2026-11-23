@@ -7,6 +7,8 @@ declare(strict_types=1);
 
 namespace Silvertrail;
 
+use Silvertrail\Core\Config;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -14,7 +16,7 @@ defined( 'ABSPATH' ) || exit;
  */
 final class ConsentApi {
 
-	public const CATEGORIES = array( 'functional', 'preferences', 'statistics', 'statistics-anonymous', 'marketing' );
+	public const CATEGORIES = Config::CONSENT_API;
 
 	public static function register(): void {
 		add_filter( 'wp_consent_api_registered_' . plugin_basename( SILVERTRAIL_FILE ), '__return_true' );

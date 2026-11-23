@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 use Silvertrail\Admin\Notices;
 use Silvertrail\Admin\SettingsPage;
-use Silvertrail\Config;
+use Silvertrail\Core\Config;
 use Silvertrail\Plugin;
 use Silvertrail\Core\Settings;
 

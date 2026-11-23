@@ -7,7 +7,7 @@ declare(strict_types=1);
 
 use Silvertrail\Admin\Notices;
 use Silvertrail\Admin\SettingsPage;
-use Silvertrail\Config;
+use Silvertrail\Core\Config;
 
 defined( 'ABSPATH' ) || exit;
 ?>

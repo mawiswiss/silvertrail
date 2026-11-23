@@ -6,10 +6,10 @@ namespace Silvertrail\Tests;
 
 use Silvertrail\Admin\Notices;
 use Silvertrail\Admin\SettingsPage;
-use Silvertrail\Config;
+use Silvertrail\Core\Config;
 use Silvertrail\Design;
 use Silvertrail\Plugin;
-use Silvertrail\Presets;
+use Silvertrail\Core\Presets;
 use Silvertrail\Core\Settings;
 use Silvertrail\Texts;
 use WP_Privacy_Policy_Content;

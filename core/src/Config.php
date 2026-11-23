@@ -5,11 +5,7 @@
 
 declare(strict_types=1);
 
-namespace Silvertrail;
-
-use Silvertrail\Core\Settings;
-
-defined( 'ABSPATH' ) || exit;
+namespace Silvertrail\Core;
 
 /**
  * @phpstan-type Group array{name: string, description: string, locked: bool, consent_api: string, in_place: bool}
@@ -47,6 +43,8 @@ final class Config {
 		'personalization_storage',
 		'security_storage',
 	);
+
+	public const CONSENT_API = array( 'functional', 'preferences', 'statistics', 'statistics-anonymous', 'marketing' );
 
 	private const ID_PATTERN = '/^[a-z0-9][a-z0-9_-]*$/';
 
@@ -150,12 +148,12 @@ final class Config {
 	 * Sites of a network share the host, so each one keeps its own cookie. A scan keeps its own too.
 	 */
 	public static function cookie( ?bool $scan = null ): string {
-		$name = ( $scan ?? Scan::active() ) ? self::COOKIE . '_scan' : self::COOKIE;
-		return is_multisite() && ! is_main_site() ? $name . '_' . get_current_blog_id() : $name;
+		$name = ( $scan ?? Core::host()->scanning() ) ? self::COOKIE . '_scan' : self::COOKIE;
+		return $name . Core::host()->cookie_suffix();
 	}
 
 	public static function cookie_path(): string {
-		$path = trim( (string) wp_parse_url( (string) get_option( 'home' ), PHP_URL_PATH ), '/' );
+		$path = trim( Core::host()->home_path(), '/' );
 		return '/' . $path;
 	}
 
@@ -186,11 +184,10 @@ final class Config {
 		$stored = self::stored_version();
 
 		if ( $stored['hash'] !== $hash ) {
-			if ( $stored['previous'] === $hash && time() - $stored['changed'] < MINUTE_IN_SECONDS ) {
-				_doing_it_wrong(
+			if ( $stored['previous'] === $hash && time() - $stored['changed'] < 60 ) {
+				Core::host()->wrong(
 					__METHOD__,
-					esc_html__( 'The registered services flipped back and forth within a minute. They must not depend on the current request, or visitors are asked again on every page.', 'silvertrail' ),
-					'1.0.0'
+					__( 'The registered services flipped back and forth within a minute. They must not depend on the current request, or visitors are asked again on every page.', 'silvertrail' )
 				);
 			}
 			$stored = array(
@@ -199,7 +196,7 @@ final class Config {
 				'n'        => '' === $stored['hash'] ? 1 : $stored['n'] + 1,
 				'changed'  => time(),
 			);
-			update_option( self::VERSION_OPTION, $stored, true );
+			Core::host()->save( self::VERSION_OPTION, $stored, true );
 		}
 
 		self::$revision = $stored['n'];
@@ -214,7 +211,7 @@ final class Config {
 		self::revision();
 		$stored       = self::stored_version();
 		$stored['n'] += 1;
-		update_option( self::VERSION_OPTION, $stored, true );
+		Core::host()->save( self::VERSION_OPTION, $stored, true );
 		self::$revision = $stored['n'];
 		return $stored['n'];
 	}
@@ -238,8 +235,8 @@ final class Config {
 	 * @return ConfigArray
 	 */
 	private static function build(): array {
-		if ( ! did_action( 'init' ) ) {
-			_doing_it_wrong( __METHOD__, esc_html__( 'Read the Silvertrail config on init or later.', 'silvertrail' ), '1.0.0' );
+		if ( ! Core::host()->ready() ) {
+			Core::host()->wrong( __METHOD__, __( 'Read the Silvertrail config on init or later.', 'silvertrail' ) );
 		}
 
 		$config = array(
@@ -251,7 +248,7 @@ final class Config {
 			),
 		);
 
-		do_action( 'silvertrail_register' );
+		Core::host()->action( 'silvertrail_register' );
 
 		foreach ( self::$registered_groups as $id => $args ) {
 			$config['groups'][ $id ] = array_replace( $config['groups'][ $id ] ?? array(), $args );
@@ -266,7 +263,7 @@ final class Config {
 		 *
 		 * @param array<string, mixed> $config
 		 */
-		$config = apply_filters( 'silvertrail_config', $config );
+		$config = Core::host()->filter( 'silvertrail_config', $config );
 
 		return self::validate( is_array( $config ) ? $config : array() );
 	}
@@ -308,7 +305,7 @@ final class Config {
 				'name'        => (string) ( $group['name'] ?? $id ),
 				'description' => (string) ( $group['description'] ?? '' ),
 				'locked'      => 'essential' === $id || ! empty( $group['locked'] ),
-				'consent_api' => in_array( $group['consent_api'] ?? null, ConsentApi::CATEGORIES, true ) ? (string) $group['consent_api'] : 'marketing',
+				'consent_api' => in_array( $group['consent_api'] ?? null, self::CONSENT_API, true ) ? (string) $group['consent_api'] : 'marketing',
 				'in_place'    => ! empty( $group['in_place'] ),
 			);
 		}
@@ -431,7 +428,7 @@ final class Config {
 			'name'        => 'Silvertrail',
 			'provider'    => __( 'The owner of this site', 'silvertrail' ),
 			'purpose'     => __( 'Stores your consent choices.', 'silvertrail' ),
-			'privacy_url' => (string) get_privacy_policy_url(),
+			'privacy_url' => Core::host()->privacy_url(),
 			'cookies'     => self::cookie(),
 			/* translators: %d: number of months */
 			'expiry'      => sprintf( _n( '%d month', '%d months', $months, 'silvertrail' ), $months ),
@@ -447,7 +444,7 @@ final class Config {
 	 * @return array{hash: string, previous: string, n: int, changed: int}
 	 */
 	private static function stored_version(): array {
-		$stored = get_option( self::VERSION_OPTION, array() );
+		$stored = Core::host()->option( self::VERSION_OPTION, array() );
 		$stored = is_array( $stored ) ? $stored : array();
 		return array(
 			'hash'     => (string) ( $stored['hash'] ?? '' ),
@@ -474,11 +471,11 @@ final class Config {
 		if ( str_starts_with( $url, '//' ) ) {
 			$url = 'https:' . $url;
 		}
-		$host = wp_parse_url( $url, PHP_URL_HOST );
+		$host = Core::host()->url_part( $url, PHP_URL_HOST );
 		if ( ! is_string( $host ) || '' === $host ) {
 			return '';
 		}
-		$path = wp_parse_url( $url, PHP_URL_PATH );
+		$path = Core::host()->url_part( $url, PHP_URL_PATH );
 		return strtolower( $host ) . ( is_string( $path ) ? $path : '' );
 	}
 
@@ -501,6 +498,6 @@ final class Config {
 	}
 
 	private static function wrong( string $message ): void {
-		_doing_it_wrong( 'silvertrail_config', esc_html( $message ), '1.0.0' );
+		Core::host()->wrong( 'silvertrail_config', $message );
 	}
 }

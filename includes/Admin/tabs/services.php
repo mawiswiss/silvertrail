@@ -7,8 +7,8 @@ declare(strict_types=1);
 
 use Silvertrail\Admin\Notices;
 use Silvertrail\Admin\SettingsPage;
-use Silvertrail\Config;
-use Silvertrail\Presets;
+use Silvertrail\Core\Config;
+use Silvertrail\Core\Presets;
 use Silvertrail\Core\Settings;
 
 defined( 'ABSPATH' ) || exit;

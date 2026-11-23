@@ -7,9 +7,9 @@ declare(strict_types=1);
 
 namespace Silvertrail\Admin;
 
-use Silvertrail\Config;
+use Silvertrail\Core\Config;
 use Silvertrail\Plugin;
-use Silvertrail\Presets;
+use Silvertrail\Core\Presets;
 use Silvertrail\Core\Settings;
 use Silvertrail\WebMcp;
 

@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace Silvertrail\Tests;
 
 use Silvertrail\Admin\SettingsPage;
-use Silvertrail\Config;
-use Silvertrail\Presets;
+use Silvertrail\Core\Config;
+use Silvertrail\Core\Presets;
 use Silvertrail\Core\Settings;
 use WP_Error;
 use WP_UnitTestCase;

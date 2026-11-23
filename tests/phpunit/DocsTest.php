@@ -7,7 +7,7 @@ namespace Silvertrail\Tests;
 use ReflectionClass;
 use ReflectionMethod;
 use Silvertrail\Cli;
-use Silvertrail\Presets;
+use Silvertrail\Core\Presets;
 use Silvertrail\Core\Settings;
 use Silvertrail\Texts;
 use WP_UnitTestCase;

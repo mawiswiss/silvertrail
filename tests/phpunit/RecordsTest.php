@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Silvertrail\Tests;
 
-use Silvertrail\Config;
+use Silvertrail\Core\Config;
 use Silvertrail\Records;
 use Silvertrail\Core\Settings;
 use WP_REST_Request;
