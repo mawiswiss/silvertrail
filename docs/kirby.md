@@ -78,7 +78,7 @@ return [
 | `data_root` | `site/logs/silvertrail` | The folder that keeps the consent records and the revision counter. Keep it across deploys. |
 | `design` | `[]` | Design tokens by name, as in [the design filter](styling.md), such as `['background' => '#101820', 'accent' => '#ffcc00']`. |
 
-These settings work as in WordPress, under the same names: `enabled`, `layout`, `bar_position`, `require_choice`, `appearance` (`light` or `dark`, anything else is light), `texts`, `load_css`, `expiry_months`, `gpc`, `trail`, `floating_button`, `floating_position`, `records`, `retention_days`, `webmcp` and `webmcp_tokens`. [Settings](settings.md) describes them. `texts` is keyed by language code, such as `de`.
+These settings work as in WordPress, under the same names: `enabled`, `layout`, `bar_position`, `require_choice`, `appearance` (`light` or `dark`, anything else is light), `texts`, `load_css`, `expiry_months`, `gpc`, `trail`, `floating_button`, `floating_position`, `records`, `retention_days`, `webmcp` and `webmcp_tokens`. [Settings](settings.md) describes them. `texts` is keyed by language code, such as `de`. An empty text keeps the default, and `kirby silvertrail:validate` names a key that is not a Silvertrail text.
 
 When services are added or removed, Silvertrail raises the revision by itself and every visitor decides again, as in WordPress. **Ask everyone again** in the Panel, or `kirby silvertrail:ask-again`, raises it by hand, for example after changing what a service does, and empties the page cache. After a deploy that changes the services, empty the page cache yourself, because a cached page carries the old revision.
 

@@ -110,10 +110,16 @@ final class Settings {
 	}
 
 	/**
-	 * Whether code sets the value, so the admin cannot change it.
+	 * Whether code sets the value, in the config file or the filter, so the admin cannot change it.
 	 */
 	public static function in_code( string $key ): bool {
-		if ( in_array( $key, self::NOT_FILTERED, true ) || ! Core::host()->has_filter( 'silvertrail_settings' ) ) {
+		if ( in_array( $key, self::NOT_FILTERED, true ) ) {
+			return false;
+		}
+		if ( array_key_exists( $key, self::configured() ) ) {
+			return true;
+		}
+		if ( ! Core::host()->has_filter( 'silvertrail_settings' ) ) {
 			return false;
 		}
 		$stored   = self::stored();
@@ -165,7 +171,14 @@ final class Settings {
 	 * @return array<string, mixed>
 	 */
 	private static function filtered( array $values, bool $report = false ): array {
-		$input = array_diff_key( $values, array_flip( self::NOT_FILTERED ) );
+		$configured = self::configured();
+		$input      = array_replace( array_diff_key( $values, array_flip( self::NOT_FILTERED ) ), self::normalize( $configured ) );
+		if ( $report ) {
+			foreach ( self::invalid( $configured ) as $key => $used ) {
+				/* translators: 1: setting key, 2: the value used instead */
+				self::wrong( $key, sprintf( __( 'The config sets an invalid "%1$s", so Silvertrail uses %2$s.', 'silvertrail' ), $key, $used ) );
+			}
+		}
 		if ( ! Core::host()->has_filter( 'silvertrail_settings' ) ) {
 			return $input;
 		}
@@ -185,14 +198,39 @@ final class Settings {
 				/* translators: %s: setting key */
 				self::wrong( (string) $key, sprintf( __( 'The silvertrail_settings filter cannot set "%s".', 'silvertrail' ), $key ) );
 			}
-			foreach ( $known as $key => $value ) {
-				if ( $clean[ $key ] !== $value && ! ( is_scalar( $value ) && (string) $clean[ $key ] === (string) $value ) ) {
-					/* translators: 1: setting key, 2: the value used instead */
-					self::wrong( (string) $key, sprintf( __( 'The silvertrail_settings filter returned an invalid "%1$s", so Silvertrail uses %2$s.', 'silvertrail' ), $key, (string) json_encode( $clean[ $key ] ) ) );
-				}
+			foreach ( self::invalid( $known ) as $key => $used ) {
+				/* translators: 1: setting key, 2: the value used instead */
+				self::wrong( $key, sprintf( __( 'The silvertrail_settings filter returned an invalid "%1$s", so Silvertrail uses %2$s.', 'silvertrail' ), $key, $used ) );
 			}
 		}
 		return $clean;
+	}
+
+	/**
+	 * The settings the site's config file sets, without the ones that have their own way in.
+	 *
+	 * @return array<string, mixed>
+	 */
+	private static function configured(): array {
+		/** @var array<string, mixed> */
+		return array_diff_key( array_intersect_key( Core::configured( 'settings' ), self::defaults() ), array_flip( self::NOT_FILTERED ) );
+	}
+
+	/**
+	 * The values Silvertrail had to change, as the JSON of what it uses instead.
+	 *
+	 * @param array<mixed> $values
+	 * @return array<string, string>
+	 */
+	private static function invalid( array $values ): array {
+		$clean   = self::normalize( $values );
+		$invalid = array();
+		foreach ( $values as $key => $value ) {
+			if ( $clean[ $key ] !== $value && ! ( is_scalar( $value ) && is_scalar( $clean[ $key ] ) && (string) $clean[ $key ] === (string) $value ) ) {
+				$invalid[ (string) $key ] = (string) json_encode( $clean[ $key ] );
+			}
+		}
+		return $invalid;
 	}
 
 	private static function layout( mixed $value ): string {

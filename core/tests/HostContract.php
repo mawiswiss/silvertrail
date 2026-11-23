@@ -83,6 +83,7 @@ trait HostContract {
 			'A new request finds what an earlier one saved.'
 		);
 		$this->assertGreaterThanOrEqual( 0, $host->min_revision() );
+		$this->assertSame( array(), array_diff( array_keys( $host->config() ), array( 'settings', 'texts', 'design', 'groups', 'services' ) ), 'Core reads only these parts of a config.' );
 	}
 
 	public function test_contract_text_without_a_translation_comes_back_as_it_is(): void {

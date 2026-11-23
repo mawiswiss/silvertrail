@@ -9,7 +9,7 @@ namespace Silvertrail\Core;
 
 /**
  * Texts stack up from the English source with its official translation, through the
- * developer translation and the admin's edits, to the silvertrail_texts filter.
+ * developer translation, the admin's edits and the config file, to the silvertrail_texts filter.
  */
 final class Texts {
 
@@ -64,7 +64,7 @@ final class Texts {
 	 */
 	public static function all( string $locale = '' ): array {
 		$locale = '' !== $locale ? $locale : Core::host()->locale();
-		$texts  = array_replace( self::base( $locale ), self::custom( $locale ) );
+		$texts  = array_replace( self::base( $locale ), self::custom( $locale ), self::configured( $locale ) );
 
 		/**
 		 * @param array<string, string> $texts
@@ -106,6 +106,21 @@ final class Texts {
 		$stored = Settings::get( 'texts' );
 		$texts  = is_array( $stored ) && is_array( $stored[ $locale ] ?? null ) ? $stored[ $locale ] : array();
 		return self::validate( $texts )[0];
+	}
+
+	/**
+	 * The texts the site's config file sets for a language.
+	 *
+	 * @return array<string, string>
+	 */
+	public static function configured( string $locale ): array {
+		$texts                    = Core::configured( 'texts' )[ $locale ] ?? array();
+		list( $valid, $problems ) = self::validate( is_array( $texts ) ? $texts : array() );
+		foreach ( $problems as $problem ) {
+			/* translators: 1: where the translation comes from, 2: what is wrong */
+			self::report( sprintf( __( 'The Silvertrail translation from %1$s: %2$s', 'silvertrail' ), 'the config', $problem ) );
+		}
+		return $valid;
 	}
 
 	/**

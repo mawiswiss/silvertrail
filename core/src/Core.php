@@ -27,6 +27,17 @@ final class Core {
 	}
 
 	/**
+	 * One part of the site's config file, such as its settings, or an empty array.
+	 *
+	 * @param 'settings'|'texts'|'design'|'groups'|'services' $part
+	 * @return array<mixed>
+	 */
+	public static function configured( string $part ): array {
+		$value = self::host()->config()[ $part ] ?? array();
+		return is_array( $value ) ? $value : array();
+	}
+
+	/**
 	 * The one sentence that asks for the honour licence, shown with LICENSE_URL.
 	 */
 	public static function license(): string {

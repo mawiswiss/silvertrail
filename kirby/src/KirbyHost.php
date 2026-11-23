@@ -43,6 +43,9 @@ final class KirbyHost implements Host {
 	/** @var array<string, mixed>|null */
 	private ?array $stored = null;
 
+	/** @var array<string, mixed>|null */
+	private ?array $config = null;
+
 	public function __construct( private readonly App $kirby ) {
 	}
 
@@ -59,18 +62,7 @@ final class KirbyHost implements Host {
 		self::$problems = array();
 	}
 
-	/**
-	 * The config acts as code: its settings and texts come in through the filters, so they win over the Panel.
-	 */
 	public function filter( string $hook, mixed $value, mixed ...$args ): mixed {
-		if ( 'silvertrail_settings' === $hook && is_array( $value ) ) {
-			$value = array_replace( $value, $this->code_settings() );
-		} elseif ( 'silvertrail_design' === $hook && is_array( $value ) ) {
-			$value = array_replace( $value, (array) $this->setting( 'design', array() ) );
-		} elseif ( 'silvertrail_texts' === $hook && is_array( $value ) ) {
-			$texts = (array) $this->setting( 'texts', array() );
-			$value = array_replace( $value, array_filter( (array) ( $texts[ $this->locale() ] ?? array() ), 'is_string' ) );
-		}
 		if ( ! isset( self::HOOKS[ $hook ] ) ) {
 			return $value;
 		}
@@ -83,24 +75,14 @@ final class KirbyHost implements Host {
 	}
 
 	public function has_filter( string $hook ): bool {
-		if ( 'silvertrail_settings' === $hook && array() !== $this->code_settings() ) {
-			return true;
-		}
 		$hooks = $this->kirby->extensions( 'hooks' );
 		return isset( self::HOOKS[ $hook ] ) && array() !== ( $hooks[ self::HOOKS[ $hook ][0] ] ?? array() );
 	}
 
 	public function action( string $hook ): void {
-		if ( 'silvertrail_register' !== $hook ) {
-			return;
+		if ( 'silvertrail_register' === $hook ) {
+			$this->kirby->trigger( 'silvertrail.register' );
 		}
-		foreach ( (array) $this->setting( 'groups', array() ) as $id => $group ) {
-			Config::register_group( (string) $id, (array) $group );
-		}
-		foreach ( (array) $this->setting( 'services', array() ) as $id => $service ) {
-			Config::register_service( (string) $id, (array) $service );
-		}
-		$this->kirby->trigger( 'silvertrail.register' );
 	}
 
 	/**
@@ -143,6 +125,24 @@ final class KirbyHost implements Host {
 	public function folder(): string {
 		$folder = $this->setting( 'data_root' );
 		return is_string( $folder ) && '' !== $folder ? rtrim( $folder, '/' ) : $this->kirby->root( 'logs' ) . '/silvertrail';
+	}
+
+	/**
+	 * The parts of the config core stacks up. The rest under the prefix, such as the privacy page, is Kirby's own.
+	 */
+	public function config(): array {
+		if ( null === $this->config ) {
+			$this->config = array( 'settings' => array() );
+			foreach ( array_keys( Settings::defaults() ) as $key ) {
+				if ( null !== $this->setting( $key ) ) {
+					$this->config['settings'][ $key ] = $this->setting( $key );
+				}
+			}
+			foreach ( array( 'texts', 'design', 'groups', 'services' ) as $part ) {
+				$this->config[ $part ] = (array) $this->setting( $part, array() );
+			}
+		}
+		return $this->config;
 	}
 
 	public function translate( string $text ): string {
@@ -269,22 +269,6 @@ final class KirbyHost implements Host {
 
 	public function panel(): Panel {
 		return new Panel( $this->kirby, $this );
-	}
-
-	/**
-	 * The settings the config sets, without the ones that have their own way in.
-	 *
-	 * @return array<string, mixed>
-	 */
-	private function code_settings(): array {
-		$settings = array();
-		foreach ( array_keys( Settings::defaults() ) as $key ) {
-			$value = 'presets' === $key || 'texts' === $key ? null : $this->setting( $key );
-			if ( null !== $value ) {
-				$settings[ $key ] = $value;
-			}
-		}
-		return $settings;
 	}
 
 	private function stored_file( string $name ): string {

@@ -21,6 +21,9 @@ final class FakeHost implements Host {
 	/** @var array<string, mixed> */
 	public array $options = array();
 
+	/** @var array<string, mixed> */
+	public array $config = array();
+
 	/** @var array<string, array<string, string>> Locale => English => translation. */
 	public array $translations = array();
 
@@ -75,6 +78,10 @@ final class FakeHost implements Host {
 
 	public function min_revision(): int {
 		return $this->minimum;
+	}
+
+	public function config(): array {
+		return $this->config;
 	}
 
 	public function translate( string $text ): string {

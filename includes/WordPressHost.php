@@ -40,6 +40,10 @@ final class WordPressHost implements Host {
 		return 0;
 	}
 
+	public function config(): array {
+		return array();
+	}
+
 	public function translate( string $text ): string {
 		return __( $text, 'silvertrail' ); // phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText
 	}

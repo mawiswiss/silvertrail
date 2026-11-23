@@ -15,14 +15,14 @@ final class Design {
 	public const TOKENS = array( 'background', 'text', 'muted', 'line', 'accent', 'on-accent', 'radius', 'button-padding', 'button-weight' );
 
 	/**
-	 * The tokens after the silvertrail_design filter, with a readable text on the accent, and the scheme they make.
+	 * The tokens after the config file and the silvertrail_design filter, with a readable text on the accent, and the scheme they make.
 	 *
 	 * @param array<string, string> $tokens   The host's own values, as CSS.
 	 * @param array<string, string> $resolved The same values as colours, where the host knows them.
 	 * @return array{0: array<string, string>, 1: string}
 	 */
 	public static function finish( array $tokens, array $resolved, string $mode ): array {
-		$filtered = Core::host()->filter( 'silvertrail_design', $tokens, $mode );
+		$filtered = Core::host()->filter( 'silvertrail_design', array_replace( $tokens, self::valid( Core::configured( 'design' ) ) ), $mode );
 		$filtered = self::valid( is_array( $filtered ) ? $filtered : array() );
 		$changed  = static fn( string $key ): bool => ( $filtered[ $key ] ?? '' ) !== ( $tokens[ $key ] ?? '' );
 

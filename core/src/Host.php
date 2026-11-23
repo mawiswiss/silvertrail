@@ -40,6 +40,14 @@ interface Host {
 	 */
 	public function min_revision(): int;
 
+	/**
+	 * What the site sets in a config file, under the keys settings, texts (by locale), design, groups and services.
+	 * It wins over the admin, and the hooks see it. WordPress has none, because its code is the filters.
+	 *
+	 * @return array<string, mixed>
+	 */
+	public function config(): array;
+
 	public function translate( string $text ): string;
 
 	public function translate_plural( string $single, string $plural, int $number ): string;

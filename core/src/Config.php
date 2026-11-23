@@ -252,11 +252,11 @@ final class Config {
 
 		Core::host()->action( 'silvertrail_register' );
 
-		foreach ( self::$registered_groups as $id => $args ) {
+		foreach ( array_replace( self::by_id( Core::configured( 'groups' ) ), self::$registered_groups ) as $id => $args ) {
 			$config['groups'][ $id ] = array_replace( $config['groups'][ $id ] ?? array(), $args );
 		}
 		$presets = Presets::all();
-		foreach ( self::$registered_services as $id => $args ) {
+		foreach ( array_replace( self::by_id( Core::configured( 'services' ) ), self::$registered_services ) as $id => $args ) {
 			$config['services'][ $id ] = array_replace( $config['services'][ $id ] ?? $presets[ $id ]['service'] ?? array(), $args );
 		}
 
@@ -454,6 +454,18 @@ final class Config {
 			'n'        => (int) ( $stored['n'] ?? 0 ),
 			'changed'  => (int) ( $stored['changed'] ?? 0 ),
 		);
+	}
+
+	/**
+	 * @param array<mixed> $items
+	 * @return array<string, array<mixed>>
+	 */
+	private static function by_id( array $items ): array {
+		$clean = array();
+		foreach ( $items as $id => $args ) {
+			$clean[ (string) $id ] = (array) $args;
+		}
+		return $clean;
 	}
 
 	/**
