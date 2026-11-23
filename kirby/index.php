@@ -87,6 +87,40 @@ Kirby::plugin(
 			'silvertrail/reopen' => __DIR__ . '/snippets/reopen.php',
 		),
 		'commands' => array(
+			'silvertrail:services' => array(
+				'description' => 'Lists the services Silvertrail knows, with their group and hosts.',
+				'args'        => array(),
+				'command'     => function ( $cli ): void {
+					$essential = Config::essential_ids();
+					$rows      = array();
+					foreach ( Config::get()['services'] as $id => $service ) {
+						$rows[] = array(
+							'id'      => $id,
+							'group'   => $service['group'],
+							'name'    => $service['name'],
+							'consent' => in_array( $id, $essential, true ) ? 'not needed' : 'required',
+							'hosts'   => implode( ' ', $service['hosts'] ),
+						);
+					}
+					$cli->table( $rows );
+				},
+			),
+			'silvertrail:settings' => array(
+				'description' => 'Lists every setting, its value and whether code, the Panel or the default set it.',
+				'args'        => array(),
+				'command'     => function ( $cli ): void {
+					$rows = array();
+					foreach ( array_diff_key( Settings::all(), array_flip( array( 'presets', 'texts' ) ) ) as $key => $value ) {
+						$source = Settings::source( $key );
+						$rows[] = array(
+							'key'    => $key,
+							'value'  => (string) json_encode( $value ),
+							'source' => 'admin' === $source ? 'panel' : $source,
+						);
+					}
+					$cli->table( $rows );
+				},
+			),
 			'silvertrail:validate' => array(
 				'description' => 'Checks the Silvertrail config of this site.',
 				'args'        => array(),

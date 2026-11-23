@@ -134,9 +134,15 @@ The stylesheet uses the same custom properties as in WordPress, listed in [Styli
 
 The banner speaks English and German. For another language, or other words, put a translation into `site/silvertrail/texts-{language}.json` or `site/silvertrail/texts.json`, with the keys from [Texts](texts.md).
 
-## Check the setup
+## On the shell
 
-With [Kirby CLI](https://github.com/getkirby/cli) installed, `kirby silvertrail:validate` lists what the config gets wrong and says when it is fine.
+With [Kirby CLI](https://github.com/getkirby/cli) installed:
+
+| Command | What it does |
+| --- | --- |
+| `kirby silvertrail:validate` | Lists what the config gets wrong, or says it is fine. |
+| `kirby silvertrail:services` | Lists the services with their group, consent and hosts. |
+| `kirby silvertrail:settings` | Lists every setting with its value and its source: `code`, `panel` or `default`. |
 
 ## What the Kirby plugin leaves out
 

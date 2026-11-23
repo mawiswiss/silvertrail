@@ -12,6 +12,9 @@ final class CommandTest extends TestCase {
 	/** @var list<array{0: string, 1: string}> */
 	private array $said = array();
 
+	/** @var list<list<array<string, string>>> */
+	private array $tables = array();
+
 	public function test_validate_names_each_mistake_and_ends_with_the_licence(): void {
 		$this->app(
 			array(
@@ -43,19 +46,55 @@ final class CommandTest extends TestCase {
 		$this->assertSame( array( 'success', 'The config is fine. Silvertrail knows 4 services.' ), $this->said[0] );
 	}
 
+	public function test_settings_say_where_each_value_comes_from(): void {
+		$this->app(
+			array(
+				'site'    => array( 'content' => array( 'silvertrail_layout' => 'box' ) ),
+				'options' => array( 'mawiswiss.silvertrail' => array( 'trail' => false ) ),
+			)
+		);
+
+		$this->run_command( 'silvertrail:settings' );
+
+		$rows = array_column( $this->tables[0], null, 'key' );
+		$this->assertSame( array( 'key' => 'layout', 'value' => '"box"', 'source' => 'panel' ), $rows['layout'] );
+		$this->assertSame( 'code', $rows['trail']['source'] );
+		$this->assertSame( 'default', $rows['gpc']['source'] );
+	}
+
+	public function test_services_list_each_service_with_its_hosts(): void {
+		$this->app();
+
+		$this->run_command( 'silvertrail:services' );
+
+		$rows = array_column( $this->tables[0], null, 'id' );
+		$this->assertSame( 'not needed', $rows['silvertrail']['consent'] );
+		$this->assertSame( 'youtube.com youtube-nocookie.com youtu.be ytimg.com', $rows['youtube']['hosts'] );
+	}
+
 	/**
 	 * @param array<string, mixed> $args
 	 */
 	protected function run_command( string $name, array $args = array() ): void {
 		$command = kirby()->extension( 'commands', $name );
 		$this->assertIsArray( $command, "The plugin registers {$name}." );
-		$said = &$this->said;
-		$cli  = new class( $said, $args ) {
+		$said   = &$this->said;
+		$tables = &$this->tables;
+		$cli    = new class( $said, $tables, $args ) {
 			/**
-			 * @param list<array{0: string, 1: string}> $said
-			 * @param array<string, mixed>              $args
+			 * @param list<array{0: string, 1: string}>  $said
+			 * @param list<list<array<string, string>>> $tables
+			 * @param array<string, mixed>               $args
 			 */
-			public function __construct( private array &$said, private array $args ) {
+			public function __construct( private array &$said, private array &$tables, private array $args ) {
+			}
+
+			/**
+			 * @param list<array<string, string>> $rows
+			 */
+			public function table( array $rows ): static {
+				$this->tables[] = $rows;
+				return $this;
 			}
 
 			public function __call( string $method, array $arguments ): mixed {
