@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Silvertrail\Core\Tests;
 
 use Silvertrail\Core\Host;
+use Silvertrail\Core\Markup;
 
 /**
  * A host without a CMS: hooks, options and request data live in public arrays.
@@ -109,6 +110,10 @@ final class FakeHost implements Host {
 	public function url( string $url ): string {
 		$scheme = parse_url( $url, PHP_URL_SCHEME );
 		return null === $scheme || in_array( strtolower( (string) $scheme ), array( 'http', 'https', 'mailto' ), true ) ? $this->html( $url ) : '';
+	}
+
+	public function kses( string $html, array $allowed ): string {
+		return Markup::clean( $html, $allowed );
 	}
 
 	public function url_part( string $url, int $component ): ?string {

@@ -75,6 +75,10 @@ final class WordPressHost implements Host {
 		return esc_url( $url );
 	}
 
+	public function kses( string $html, array $allowed ): string {
+		return wp_kses( $html, $allowed );
+	}
+
 	public function url_part( string $url, int $component ): ?string {
 		$part = wp_parse_url( $url, $component );
 		return is_string( $part ) ? $part : null;

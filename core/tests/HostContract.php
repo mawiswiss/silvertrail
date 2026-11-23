@@ -114,6 +114,23 @@ trait HostContract {
 		$this->assertNull( $host->url_part( 'https://example.test', PHP_URL_PATH ) );
 	}
 
+	public function test_contract_keeps_only_allowed_markup(): void {
+		$clean = $this->contract_host()->kses(
+			'<svg onload="steal()" viewBox="0 0 2 2"><path d="M0 0" onclick="x()"/><script>steal()</script></svg><a href="javascript:x()">link</a>',
+			array(
+				'svg'  => array( 'viewbox' => true ),
+				'path' => array( 'd' => true ),
+			)
+		);
+
+		$this->assertStringContainsString( 'd="M0 0"', $clean );
+		$this->assertMatchesRegularExpression( '/viewbox="0 0 2 2"/i', $clean );
+		$this->assertStringNotContainsString( 'onload', $clean );
+		$this->assertStringNotContainsString( 'onclick', $clean );
+		$this->assertStringNotContainsString( '<script', $clean );
+		$this->assertStringNotContainsString( 'javascript:', $clean );
+	}
+
 	public function test_contract_reads_the_cookie_and_a_header_unchanged(): void {
 		$this->set_contract_request( 'silvertrail_contract', '{"n":2,"c":["a"]}', 'Sec-GPC', '1' );
 		$host = $this->contract_host();

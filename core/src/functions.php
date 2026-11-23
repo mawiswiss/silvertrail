@@ -35,6 +35,13 @@ function esc_url( string $url ): string {
 }
 
 /**
+ * @param array<string, array<string, bool>> $allowed
+ */
+function wp_kses( string $html, array $allowed ): string {
+	return Core::host()->kses( $html, $allowed );
+}
+
+/**
  * @param PHP_URL_HOST|PHP_URL_PATH $component
  */
 function wp_parse_url( string $url, int $component ): ?string {

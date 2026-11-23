@@ -68,7 +68,7 @@ return [
 | `locale` | `'en'` | The language of a site without Kirby languages. A multi-language site uses the current language. |
 | `gpcSince` | none | The date Global Privacy Control applies from, as `YYYY-MM-DD`, for `/.well-known/gpc.json`. |
 
-These settings work as in WordPress, under the same names: `enabled`, `layout`, `bar_position`, `require_choice`, `appearance` (`light` or `dark`, anything else is light), `texts`, `load_css`, `expiry_months`, `gpc` and `trail`. [Settings](settings.md) describes them. `texts` is keyed by language code, such as `de`.
+These settings work as in WordPress, under the same names: `enabled`, `layout`, `bar_position`, `require_choice`, `appearance` (`light` or `dark`, anything else is light), `texts`, `load_css`, `expiry_months`, `gpc`, `trail`, `floating_button` and `floating_position`. [Settings](settings.md) describes them. `texts` is keyed by language code, such as `de`.
 
 Silvertrail does not notice by itself when the services change on Kirby. Raise the revision, in code or in the Panel, when visitors should decide again.
 
@@ -96,7 +96,7 @@ Put the snippet in the footer:
 <?php snippet('silvertrail/reopen', ['text' => 'Cookie settings']) ?>
 ```
 
-Any link to `#silvertrail` works as well.
+Any link to `#silvertrail` works as well. The floating button, set with `floating_button` in code or in the Panel, is the way back on a site without such a link. The `silvertrail.reopenIcon` hook replaces its icon with inline SVG or an `<img>`, and other markup is stripped.
 
 ## In PHP
 
@@ -113,6 +113,7 @@ Silvertrail's filters are Kirby hooks. Each one gets the value under the name sh
 | `silvertrail.texts` | `$texts` | `silvertrail_texts` |
 | `silvertrail.translation` | `$translation`, `$locale` | `silvertrail_translation` |
 | `silvertrail.embedActions` | `$actions`, `$service` | `silvertrail_embed_actions` |
+| `silvertrail.reopenIcon` | `$icon` | `silvertrail_reopen_icon` |
 
 ```php
 'hooks' => [
@@ -137,7 +138,7 @@ With [Kirby CLI](https://github.com/getkirby/cli) installed, `kirby silvertrail:
 
 ## What the Kirby plugin leaves out
 
-Consent records, the Leak check, WebMCP, Write with AI, the floating button and design values from the theme are WordPress only for now. The WP Consent API exists only in WordPress.
+Consent records, the Leak check, WebMCP, Write with AI and design values from the theme are WordPress only for now. The WP Consent API exists only in WordPress.
 
 ## Free, with an honour licence
 

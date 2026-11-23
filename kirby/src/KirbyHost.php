@@ -7,6 +7,7 @@ namespace Silvertrail\Kirby;
 use Kirby\Cms\App;
 use Silvertrail\Core\Config;
 use Silvertrail\Core\Host;
+use Silvertrail\Core\Markup;
 use Silvertrail\Core\Settings;
 
 /**
@@ -150,6 +151,10 @@ final class KirbyHost implements Host {
 	public function url( string $url ): string {
 		$scheme = parse_url( $url, PHP_URL_SCHEME );
 		return null === $scheme || in_array( strtolower( (string) $scheme ), array( 'http', 'https', 'mailto' ), true ) ? $this->html( $url ) : '';
+	}
+
+	public function kses( string $html, array $allowed ): string {
+		return Markup::clean( $html, $allowed );
 	}
 
 	public function url_part( string $url, int $component ): ?string {

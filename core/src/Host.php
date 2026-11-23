@@ -56,6 +56,13 @@ interface Host {
 	public function url( string $url ): string;
 
 	/**
+	 * Keeps only the allowed tags and attributes.
+	 *
+	 * @param array<string, array<string, bool>> $allowed
+	 */
+	public function kses( string $html, array $allowed ): string;
+
+	/**
 	 * @param PHP_URL_HOST|PHP_URL_PATH $component
 	 */
 	public function url_part( string $url, int $component ): ?string;

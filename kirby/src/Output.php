@@ -9,6 +9,7 @@ use Silvertrail\Core\Banner;
 use Silvertrail\Core\ConsentMode;
 use Silvertrail\Core\Gate;
 use Silvertrail\Core\Payload;
+use Silvertrail\Core\Reopen;
 use Silvertrail\Core\Settings;
 use Silvertrail\Core\Tags;
 
@@ -68,7 +69,9 @@ final class Output {
 	}
 
 	private function banner( string $appearance ): string {
-		return $this->host->render( 'banner', Banner::args( $appearance, $this->host->imprint_url() ) );
+		$html   = $this->host->render( 'banner', Banner::args( $appearance, $this->host->imprint_url() ) );
+		$button = Reopen::button( $appearance );
+		return null === $button ? $html : $html . $this->host->render( 'reopen-button', $button );
 	}
 
 	private function asset( string $file ): string {

@@ -66,6 +66,16 @@ final class OutputTest extends TestCase {
 		$this->assertStringContainsString( '>All media for youtube</button>', $this->output( self::PAGE ) );
 	}
 
+	public function test_the_floating_button_follows_its_setting(): void {
+		$this->app( array( 'options' => array( 'mawiswiss.silvertrail' => array( 'floating_button' => 'always', 'floating_position' => 'right' ) ) ) );
+
+		$html = $this->output( self::PAGE );
+
+		$this->assertStringContainsString( 'class="silvertrail-reopen silvertrail-reopen--right has-background has-text-color"', $html );
+		$this->assertStringContainsString( 'data-silvertrail-reopen="always"', $html );
+		$this->assertStringContainsString( '<path fill="currentColor"', $html );
+	}
+
 	private function output( string $html ): string {
 		return ( new Output( kirby(), $this->host() ) )->page( $html );
 	}

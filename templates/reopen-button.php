@@ -5,11 +5,17 @@
  * In auto mode it stays hidden on pages with another link to #silvertrail.
  *
  * @package Silvertrail
- *
- * @var array{label: string, appearance: string, mode: string, position: string, icon: string} $args
  */
 
-defined( 'ABSPATH' ) || exit;
+namespace Silvertrail\Core;
+
+if ( ! defined( 'ABSPATH' ) ) {
+	defined( 'SILVERTRAIL_CORE' ) || exit;
+}
+
+/**
+ * @var array{label: string, appearance: string, mode: string, position: string, icon: string} $args
+ */
 ?>
 <button
 	type="button"
@@ -20,5 +26,5 @@ defined( 'ABSPATH' ) || exit;
 	aria-label="<?php echo esc_attr( $args['label'] ); ?>"
 	hidden
 >
-	<?php echo wp_kses( $args['icon'], Silvertrail\Reopen::icon_html() ); ?>
+	<?php echo wp_kses( $args['icon'], Reopen::allowed() ); ?>
 </button>
