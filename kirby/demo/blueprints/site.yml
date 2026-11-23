@@ -1,0 +1,11 @@
+title: Site
+
+tabs:
+  content:
+    label: Content
+    icon: page
+    sections:
+      pages:
+        type: pages
+  silvertrail:
+    extends: silvertrail/tab

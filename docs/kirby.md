@@ -1,6 +1,6 @@
 # Kirby
 
-Silvertrail also runs on Kirby 5, from the same core as the WordPress plugin. It holds back each script and embed of a known service until the visitor agrees, shows the same banner and passes the choice to Google Consent Mode and to the page's own code through `window.silvertrail`. The setup lives in `site/config/config.php`. There is no Panel screen.
+Silvertrail also runs on Kirby 5, from the same core as the WordPress plugin. It holds back each script and embed of a known service until the visitor agrees, shows the same banner and passes the choice to Google Consent Mode and to the page's own code through `window.silvertrail`. Developers set it up in `site/config/config.php`, and editors make the remaining decisions in a Privacy tab in the Panel.
 
 ## Install
 
@@ -16,9 +16,27 @@ git submodule add https://github.com/mawiswiss/silvertrail-kirby.git site/plugin
 
 YouTube, Vimeo and Google Maps embeds are blocked from then on, on every HTML page. A page with an `<html>` or `<body>` tag also gets the banner, the script and the stylesheet, while a fragment without them, such as a partial that a script loads, only has its scripts and embeds held back. Silvertrail adds everything after the template renders, so the template needs no change.
 
-## Configure
+## The Panel tab
 
-Everything goes under `mawiswiss.silvertrail`:
+Add the tab to `site/blueprints/site.yml`:
+
+```yaml
+tabs:
+  content:
+    sections:
+      pages:
+        type: pages
+  silvertrail:
+    extends: silvertrail/tab
+```
+
+The tab holds the decisions: whether Silvertrail runs, the layout and colours, the floating button, the privacy and imprint pages, which presets are on with their IDs, the revision, how long a choice lasts, Global Privacy Control, the trail, consent records, WebMCP and every text in each language. A field left empty keeps its default, which its help names. A setting the config sets is locked in the tab and marked "Set in code", because the config wins. The side column lists the services, any mistake in the config, a link to the Leak check and the honour licence.
+
+Kirby empties its page cache when the tab is saved, so the next visitor gets the change.
+
+## Configure in code
+
+Everything in code goes under `mawiswiss.silvertrail`:
 
 ```php
 return [
@@ -44,15 +62,15 @@ return [
 | --- | --- | --- |
 | `services` | `[]` | Services by ID, with the keys from [Services and groups](services.md#register-a-service). A preset ID turns the preset on, so `'google-analytics' => ['tag_id' => '…']` prints Google's tag. `handles` has no meaning in Kirby. |
 | `groups` | `[]` | Groups by ID, with the keys from [Services and groups](services.md). |
-| `revision` | `1` | The consent revision. Raise it to ask every visitor again, for example after adding a service. |
-| `privacy` | `''` | The privacy policy, as a page ID or a URL. The banner links to it, and Silvertrail's own service names it. |
-| `imprint` | `''` | The imprint, as a page ID or a URL. |
+| `revision` | `1` | The consent revision. Raise it to ask every visitor again, for example after adding a service. Without it, the Panel's revision counts. |
+| `privacy` | `''` | The privacy policy, as a page ID or a URL. The banner links to it, and Silvertrail's own service names it. Without it, the page picked in the Panel counts. |
+| `imprint` | `''` | The imprint, as a page ID or a URL. Without it, the page picked in the Panel counts. |
 | `locale` | `'en'` | The language of a site without Kirby languages. A multi-language site uses the current language. |
 | `gpcSince` | none | The date Global Privacy Control applies from, as `YYYY-MM-DD`, for `/.well-known/gpc.json`. |
 
 These settings work as in WordPress, under the same names: `enabled`, `layout`, `bar_position`, `require_choice`, `appearance` (`light` or `dark`, anything else is light), `texts`, `load_css`, `expiry_months`, `gpc` and `trail`. [Settings](settings.md) describes them. `texts` is keyed by language code, such as `de`.
 
-Kirby has no stored options, so Silvertrail does not notice by itself when the services change. Raise `revision` when visitors should decide again.
+Silvertrail does not notice by itself when the services change on Kirby. Raise the revision, in code or in the Panel, when visitors should decide again.
 
 ## Scripts and embeds
 

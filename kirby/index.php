@@ -77,6 +77,12 @@ Kirby::plugin(
 				},
 			),
 		),
+		'blueprints' => array(
+			'silvertrail/tab' => function (): array {
+				$host = Core::host();
+				return $host instanceof KirbyHost ? $host->panel()->tab() : array();
+			},
+		),
 		'snippets' => array(
 			'silvertrail/reopen' => __DIR__ . '/snippets/reopen.php',
 		),

@@ -68,7 +68,7 @@ final class Output {
 	}
 
 	private function banner( string $appearance ): string {
-		return $this->host->render( 'banner', Banner::args( $appearance, $this->host->link( $this->host->setting( 'imprint' ) ) ) );
+		return $this->host->render( 'banner', Banner::args( $appearance, $this->host->imprint_url() ) );
 	}
 
 	private function asset( string $file ): string {

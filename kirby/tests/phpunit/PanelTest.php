@@ -1,0 +1,206 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Silvertrail\Kirby\Tests;
+
+use Kirby\Cms\Blueprint;
+use Silvertrail\Core\Config;
+use Silvertrail\Core\Settings;
+use Silvertrail\Core\Texts;
+
+final class PanelTest extends TestCase {
+
+	public function test_what_editors_save_becomes_the_stored_settings(): void {
+		$this->app(
+			array(
+				'site' => array(
+					'content' => array(
+						'silvertrail_layout'              => 'box',
+						'silvertrail_require_choice'      => 'yes',
+						'silvertrail_records'             => 'false',
+						'silvertrail_trail'               => 'false',
+						'silvertrail_expiry_months'       => '3',
+						'silvertrail_google_analytics'    => 'true',
+						'silvertrail_google_analytics_id' => 'G-PANEL1',
+						'silvertrail_youtube'             => 'false',
+						'silvertrail_texts'               => "accept_all: Sure\nintro: ''\n",
+					),
+				),
+			)
+		);
+
+		$this->assertSame( 'box', Settings::get( 'layout' ) );
+		$this->assertSame( 'admin', Settings::source( 'layout' ) );
+		$this->assertTrue( Settings::get( 'require_choice' ) );
+		$this->assertFalse( Settings::get( 'records' ), 'A toggle saved as false is false.' );
+		$this->assertFalse( Settings::get( 'trail' ) );
+		$this->assertSame( 3, Settings::get( 'expiry_months' ) );
+		$this->assertSame( 'default', Settings::source( 'gpc' ), 'A field nobody saved keeps its default.' );
+
+		$services = Config::get()['services'];
+		$this->assertSame( 'G-PANEL1', $services['google-analytics']['tag_id'] );
+		$this->assertArrayNotHasKey( 'youtube', $services );
+		$this->assertArrayHasKey( 'vimeo', $services );
+
+		$this->assertSame( 'Sure', Texts::all()['accept_all'] );
+		$this->assertSame( Texts::defaults()['intro'], Texts::all()['intro'], 'An empty text keeps the default.' );
+	}
+
+	public function test_the_config_wins_and_locks_its_fields(): void {
+		$this->app(
+			array(
+				'site'    => array(
+					'content' => array(
+						'silvertrail_layout'           => 'box',
+						'silvertrail_google_analytics' => 'true',
+						'silvertrail_texts'            => "accept_all: From the Panel\n",
+					),
+				),
+				'options' => array(
+					'mawiswiss.silvertrail' => array(
+						'layout'   => 'bar',
+						'services' => array( 'google-analytics' => array( 'tag_id' => 'G-CODE1' ) ),
+						'texts'    => array( 'en' => array( 'accept_all' => 'From the config' ) ),
+					),
+				),
+			)
+		);
+
+		$this->assertSame( 'bar', Settings::get( 'layout' ) );
+		$this->assertSame( 'code', Settings::source( 'layout' ) );
+		$this->assertSame( 'G-CODE1', Config::get()['services']['google-analytics']['tag_id'] );
+		$this->assertSame( 'From the config', Texts::all()['accept_all'] );
+
+		$fields = Blueprint::find( 'silvertrail/tab' )['columns'][0]['sections']['silvertrail_settings']['fields'];
+		$this->assertTrue( $fields['silvertrail_layout']['disabled'] ?? false );
+		$this->assertTrue( $fields['silvertrail_google_analytics']['disabled'] );
+		$this->assertFalse( $fields['silvertrail_youtube']['disabled'] );
+		$this->assertArrayNotHasKey( 'disabled', $fields['silvertrail_bar_position'] );
+	}
+
+	public function test_settings_and_presets_from_hooks_are_locked_too(): void {
+		$this->app(
+			array(
+				'hooks' => array(
+					'silvertrail.settings' => function ( array $settings ): array {
+						return array( 'layout' => 'box' ) + $settings;
+					},
+					'silvertrail.register' => function (): void {
+						Config::register_service( 'meta-pixel', array( 'tag_id' => '123' ) );
+					},
+					'silvertrail.config'   => function ( array $config ): array {
+						unset( $config['services']['vimeo'] );
+						return $config;
+					},
+				),
+			)
+		);
+
+		$fields = Blueprint::find( 'silvertrail/tab' )['columns'][0]['sections']['silvertrail_settings']['fields'];
+		$this->assertTrue( $fields['silvertrail_layout']['disabled'] ?? false );
+		$this->assertTrue( $fields['silvertrail_meta_pixel']['disabled'] );
+		$this->assertTrue( $fields['silvertrail_vimeo']['disabled'], 'A preset code removes is locked as well.' );
+		$this->assertFalse( $fields['silvertrail_youtube']['disabled'] );
+		$this->assertArrayNotHasKey( 'disabled', $fields['silvertrail_appearance'] );
+	}
+
+	public function test_settings_come_from_the_default_language_and_texts_from_each(): void {
+		$this->app(
+			array(
+				'languages' => array(
+					array(
+						'code'    => 'en',
+						'default' => true,
+					),
+					array( 'code' => 'de' ),
+				),
+				'site'      => array(
+					'translations' => array(
+						array(
+							'code'    => 'en',
+							'content' => array(
+								'silvertrail_layout' => 'box',
+								'silvertrail_texts'  => "accept_all: Yes please\n",
+							),
+						),
+						array(
+							'code'    => 'de',
+							'content' => array(
+								'silvertrail_layout' => 'bar',
+								'silvertrail_texts'  => "accept_all: Ja bitte\n",
+							),
+						),
+					),
+				),
+			)
+		);
+
+		$this->assertSame( 'box', Settings::get( 'layout' ), 'An untranslated setting reads the default language.' );
+		$this->assertSame( 'Yes please', Texts::all( 'en' )['accept_all'] );
+		$this->assertSame( 'Ja bitte', Texts::all( 'de' )['accept_all'] );
+		$this->assertSame( 'Auswahl speichern', Texts::all( 'de' )['save'], 'German defaults fill what the Panel leaves empty.' );
+	}
+
+	public function test_pages_and_the_revision_come_from_the_panel_unless_the_config_sets_them(): void {
+		$this->app(
+			array(
+				'site' => array(
+					'children' => array(
+						array( 'slug' => 'privacy' ),
+						array( 'slug' => 'imprint' ),
+					),
+					'content'  => array(
+						'silvertrail_privacy'  => '- privacy',
+						'silvertrail_imprint'  => '- imprint',
+						'silvertrail_revision' => '3',
+					),
+				),
+			)
+		);
+		$this->assertSame( 'http://127.0.0.1:8895/privacy', $this->host()->privacy_url() );
+		$this->assertSame( 'http://127.0.0.1:8895/imprint', $this->host()->imprint_url() );
+		$this->assertSame( 3, Config::revision() );
+
+		$this->app(
+			array(
+				'site'    => array( 'content' => array( 'silvertrail_revision' => '3' ) ),
+				'options' => array(
+					'mawiswiss.silvertrail' => array(
+						'revision' => 5,
+						'privacy'  => 'https://example.test/privacy',
+					),
+				),
+			)
+		);
+		$this->assertSame( 5, Config::revision() );
+		$this->assertSame( 'https://example.test/privacy', $this->host()->privacy_url() );
+	}
+
+	public function test_the_status_lists_services_problems_and_the_licence(): void {
+		$this->app(
+			array(
+				'options' => array(
+					'mawiswiss.silvertrail' => array( 'services' => array( 'broken' => array( 'group' => 'nowhere' ) ) ),
+				),
+			)
+		);
+
+		$status = Blueprint::find( 'silvertrail/tab' )['columns'][1]['sections']['silvertrail_status']['fields']['silvertrail_status'];
+		$this->assertSame( 'notice', $status['theme'] );
+		$this->assertStringContainsString( '**External media:** YouTube, Vimeo, Google Maps', $status['text'] );
+		$this->assertStringContainsString( 'Skipped the service "broken"', $status['text'] );
+		$this->assertStringContainsString( '/silvertrail/leak-check', $status['text'] );
+		$this->assertStringContainsString( 'Silvertrail is free.', $status['text'] );
+	}
+
+	public function test_a_panel_save_empties_the_page_cache(): void {
+		$app   = $this->app( array( 'options' => array( 'cache' => array( 'pages' => array( 'active' => true ) ) ) ) );
+		$cache = $app->cache( 'pages' );
+		$cache->set( 'home', 'cached' );
+
+		$app->impersonate( 'kirby', static fn() => $app->site()->update( array( 'silvertrail_layout' => 'bar' ) ) );
+
+		$this->assertNull( $cache->get( 'home' ) );
+	}
+}

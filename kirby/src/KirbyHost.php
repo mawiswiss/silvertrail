@@ -26,6 +26,8 @@ final class KirbyHost implements Host {
 		'silvertrail_texts'         => array( 'silvertrail.texts', 'texts', array() ),
 		'silvertrail_translation'   => array( 'silvertrail.translation', 'translation', array( 'locale' ) ),
 		'silvertrail_embed_actions' => array( 'silvertrail.embedActions', 'actions', array( 'service' ) ),
+		'silvertrail_design'        => array( 'silvertrail.design', 'design', array( 'mode' ) ),
+		'silvertrail_reopen_icon'   => array( 'silvertrail.reopenIcon', 'icon', array() ),
 	);
 
 	/** @var list<array{0: string, 1: string}> */
@@ -35,6 +37,9 @@ final class KirbyHost implements Host {
 	private array $strings = array();
 
 	private ?string $forced = null;
+
+	/** @var array<string, mixed>|null */
+	private ?array $stored = null;
 
 	public function __construct( private readonly App $kirby ) {
 	}
@@ -52,7 +57,16 @@ final class KirbyHost implements Host {
 		self::$problems = array();
 	}
 
+	/**
+	 * The config acts as code: its settings and texts come in through the filters, so they win over the Panel.
+	 */
 	public function filter( string $hook, mixed $value, mixed ...$args ): mixed {
+		if ( 'silvertrail_settings' === $hook && is_array( $value ) ) {
+			$value = array_replace( $value, $this->code_settings() );
+		} elseif ( 'silvertrail_texts' === $hook && is_array( $value ) ) {
+			$texts = (array) $this->setting( 'texts', array() );
+			$value = array_replace( $value, array_filter( (array) ( $texts[ $this->locale() ] ?? array() ), 'is_string' ) );
+		}
 		if ( ! isset( self::HOOKS[ $hook ] ) ) {
 			return $value;
 		}
@@ -65,6 +79,9 @@ final class KirbyHost implements Host {
 	}
 
 	public function has_filter( string $hook ): bool {
+		if ( 'silvertrail_settings' === $hook && array() !== $this->code_settings() ) {
+			return true;
+		}
 		$hooks = $this->kirby->extensions( 'hooks' );
 		return isset( self::HOOKS[ $hook ] ) && array() !== ( $hooks[ self::HOOKS[ $hook ][0] ] ?? array() );
 	}
@@ -82,25 +99,22 @@ final class KirbyHost implements Host {
 		$this->kirby->trigger( 'silvertrail.register' );
 	}
 
+	/**
+	 * The stored settings are what editors saved in the Panel's Silvertrail tab.
+	 */
 	public function option( string $name, mixed $fallback = null ): mixed {
 		if ( Settings::OPTION !== $name ) {
 			return $fallback;
 		}
-		$settings = array();
-		foreach ( array_keys( Settings::defaults() ) as $key ) {
-			$value = $this->setting( $key );
-			if ( null !== $value ) {
-				$settings[ $key ] = $value;
-			}
-		}
-		return $settings;
+		return $this->stored ??= $this->panel()->settings();
 	}
 
 	public function save( string $name, mixed $value, bool $autoload ): void {
 	}
 
 	public function revision(): ?int {
-		return max( 1, (int) $this->setting( 'revision', 1 ) );
+		$code = $this->setting( 'revision' );
+		return null !== $code ? max( 1, (int) $code ) : $this->panel()->revision() ?? 1;
 	}
 
 	public function translate( string $text ): string {
@@ -163,7 +177,11 @@ final class KirbyHost implements Host {
 	}
 
 	public function privacy_url(): string {
-		return $this->link( $this->setting( 'privacy' ) );
+		return null !== $this->setting( 'privacy' ) ? $this->link( $this->setting( 'privacy' ) ) : $this->panel()->page( 'privacy' );
+	}
+
+	public function imprint_url(): string {
+		return null !== $this->setting( 'imprint' ) ? $this->link( $this->setting( 'imprint' ) ) : $this->panel()->page( 'imprint' );
 	}
 
 	/**
@@ -213,6 +231,26 @@ final class KirbyHost implements Host {
 
 	public function setting( string $key, mixed $fallback = null ): mixed {
 		return $this->kirby->option( self::PREFIX . '.' . $key, $fallback );
+	}
+
+	public function panel(): Panel {
+		return new Panel( $this->kirby, $this );
+	}
+
+	/**
+	 * The settings the config sets, without the ones that have their own way in.
+	 *
+	 * @return array<string, mixed>
+	 */
+	private function code_settings(): array {
+		$settings = array();
+		foreach ( array_keys( Settings::defaults() ) as $key ) {
+			$value = 'presets' === $key || 'texts' === $key ? null : $this->setting( $key );
+			if ( null !== $value ) {
+				$settings[ $key ] = $value;
+			}
+		}
+		return $settings;
 	}
 
 	/**
