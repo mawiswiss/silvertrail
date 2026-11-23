@@ -5,11 +5,7 @@
 
 declare(strict_types=1);
 
-namespace Silvertrail;
-
-use Silvertrail\Core\Config;
-
-defined( 'ABSPATH' ) || exit;
+namespace Silvertrail\Core;
 
 /**
  * Reads the consent cookie. Only meaningful on uncached requests such as form posts.
@@ -20,12 +16,11 @@ final class Consent {
 	 * @return array{n: int, c: list<string>, t: int, g: bool}|null
 	 */
 	public static function cookie(): ?array {
-		$name = Config::cookie();
-		if ( ! isset( $_COOKIE[ $name ] ) || ! is_string( $_COOKIE[ $name ] ) ) {
+		$raw = Core::host()->cookie( Config::cookie() );
+		if ( null === $raw ) {
 			return null;
 		}
-		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- JSON, every field is validated below.
-		$data = json_decode( wp_unslash( $_COOKIE[ $name ] ), true );
+		$data = json_decode( $raw, true );
 		if ( ! is_array( $data ) || ! isset( $data['n'], $data['c'] ) || ! is_array( $data['c'] ) ) {
 			return null;
 		}
@@ -42,10 +37,17 @@ final class Consent {
 	 */
 	public static function consented_ids(): array {
 		$cookie = self::cookie();
-		if ( null === $cookie || $cookie['n'] < Config::revision() || ( ! $cookie['g'] && Gpc::header() ) ) {
+		if ( null === $cookie || $cookie['n'] < Config::revision() || ( ! $cookie['g'] && self::gpc() ) ) {
 			return array();
 		}
 		return array_values( array_intersect( $cookie['c'], array_keys( Config::get()['services'] ) ) );
+	}
+
+	/**
+	 * Whether this request carries Global Privacy Control and the site honours it.
+	 */
+	public static function gpc(): bool {
+		return Settings::get( 'gpc' ) && '1' === Core::host()->header( 'Sec-GPC' );
 	}
 
 	public static function has( string $id ): bool {

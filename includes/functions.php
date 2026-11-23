@@ -8,7 +8,7 @@
 declare(strict_types=1);
 
 use Silvertrail\Core\Config;
-use Silvertrail\Consent;
+use Silvertrail\Core\Consent;
 
 defined( 'ABSPATH' ) || exit;
 

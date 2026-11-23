@@ -23,10 +23,6 @@ final class Gpc {
 		add_action( 'parse_request', array( self::class, 'serve' ) );
 	}
 
-	public static function header(): bool {
-		return Settings::get( 'gpc' ) && isset( $_SERVER['HTTP_SEC_GPC'] ) && '1' === $_SERVER['HTTP_SEC_GPC'];
-	}
-
 	public static function serve(): void {
 		$uri = isset( $_SERVER['REQUEST_URI'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
 		if ( self::PATH !== wp_parse_url( $uri, PHP_URL_PATH ) || ! Settings::get( 'gpc' ) ) {
