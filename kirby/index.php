@@ -14,7 +14,6 @@ use Silvertrail\Core\Config;
 use Silvertrail\Core\Core;
 use Silvertrail\Core\Leaks;
 use Silvertrail\Core\Settings;
-use Silvertrail\Core\Texts;
 use Silvertrail\Kirby\KirbyHost;
 use Silvertrail\Kirby\LeakCheck;
 use Silvertrail\Kirby\Output;
@@ -280,15 +279,19 @@ Kirby::plugin(
 				'description' => 'Checks the Silvertrail config of this site.',
 				'args'        => array(),
 				'command'     => function ( $cli ): void {
-					$services = Config::get()['services'];
-					Settings::all();
-					Texts::all();
-					$problems = KirbyHost::problems();
-					foreach ( $problems as $problem ) {
-						$cli->error( $problem[1] );
+					$host = Core::host();
+					if ( ! $host instanceof KirbyHost ) {
+						return;
 					}
-					if ( array() === $problems ) {
-						$cli->success( sprintf( 'The config is fine. Silvertrail knows %d services.', count( $services ) ) );
+					$report = Core::check( $host->locales() );
+					foreach ( $report['notes'] as $note ) {
+						$cli->out( $note );
+					}
+					foreach ( $report['problems'] as $problem ) {
+						$cli->error( $problem );
+					}
+					if ( array() === $report['problems'] ) {
+						$cli->success( sprintf( 'The config is fine. Silvertrail knows %d services.', $report['services'] ) );
 					}
 					$cli->out( Core::license() . ' ' . Core::LICENSE_URL );
 				},

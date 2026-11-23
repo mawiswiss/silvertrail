@@ -213,6 +213,6 @@ final class Texts {
 			return;
 		}
 		self::$reported[ $message ] = true;
-		Core::host()->wrong( __CLASS__, $message );
+		Core::wrong( __CLASS__, $message );
 	}
 }

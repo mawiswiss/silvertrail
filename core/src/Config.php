@@ -187,7 +187,7 @@ final class Config {
 
 		if ( $stored['hash'] !== $hash ) {
 			if ( $stored['previous'] === $hash && time() - $stored['changed'] < 60 ) {
-				Core::host()->wrong(
+				Core::wrong(
 					__METHOD__,
 					__( 'The registered services flipped back and forth within a minute. They must not depend on the current request, or visitors are asked again on every page.', 'silvertrail' )
 				);
@@ -238,7 +238,7 @@ final class Config {
 	 */
 	private static function build(): array {
 		if ( ! Core::host()->ready() ) {
-			Core::host()->wrong( __METHOD__, __( 'Read the Silvertrail config on init or later.', 'silvertrail' ) );
+			Core::wrong( __METHOD__, __( 'Read the Silvertrail config on init or later.', 'silvertrail' ) );
 		}
 
 		$config = array(
@@ -512,6 +512,6 @@ final class Config {
 	}
 
 	private static function wrong( string $message ): void {
-		Core::host()->wrong( 'silvertrail_config', $message );
+		Core::wrong( 'silvertrail_config', $message );
 	}
 }

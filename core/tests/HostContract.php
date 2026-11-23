@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Silvertrail\Core\Tests;
 
 use RuntimeException;
+use Silvertrail\Core\Core;
 use Silvertrail\Core\Host;
 use Silvertrail\Core\Settings;
 
@@ -187,8 +188,9 @@ trait HostContract {
 	public function test_contract_reports_a_mistake_and_is_ready(): void {
 		$host = $this->contract_host();
 		$this->expect_contract_wrong( 'silvertrail_contract' );
-		$host->wrong( 'silvertrail_contract', 'A contract mistake.' );
+		Core::wrong( 'silvertrail_contract', 'A contract mistake.' );
 
+		$this->assertContains( array( 'silvertrail_contract', 'A contract mistake.' ), Core::problems() );
 		$this->assert_contract_wrong( 'silvertrail_contract', 'A contract mistake.' );
 		$this->assertTrue( $host->ready() );
 		$this->assertSame( '', $host->cookie_suffix() );

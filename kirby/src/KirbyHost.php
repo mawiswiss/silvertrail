@@ -32,9 +32,6 @@ final class KirbyHost implements Host {
 		'silvertrail_reopen_icon'   => array( 'silvertrail.reopenIcon', 'icon', array() ),
 	);
 
-	/** @var list<array{0: string, 1: string}> */
-	private static array $problems = array();
-
 	/** @var array<string, array<string, string>> */
 	private array $strings = array();
 
@@ -47,19 +44,6 @@ final class KirbyHost implements Host {
 	private ?array $config = null;
 
 	public function __construct( private readonly App $kirby ) {
-	}
-
-	/**
-	 * What the config got wrong on this request.
-	 *
-	 * @return list<array{0: string, 1: string}>
-	 */
-	public static function problems(): array {
-		return self::$problems;
-	}
-
-	public static function reset(): void {
-		self::$problems = array();
 	}
 
 	public function filter( string $hook, mixed $value, mixed ...$args ): mixed {
@@ -155,6 +139,15 @@ final class KirbyHost implements Host {
 
 	public function locale(): string {
 		return $this->forced ?? $this->kirby->language()?->code() ?? (string) $this->setting( 'locale', 'en' );
+	}
+
+	/**
+	 * Every language the site speaks.
+	 *
+	 * @return list<string>
+	 */
+	public function locales(): array {
+		return $this->kirby->multilang() ? array_values( $this->kirby->languages()->codes() ) : array( $this->locale() );
 	}
 
 	public function in_locale( string $locale, callable $callback ): mixed {
@@ -255,8 +248,10 @@ final class KirbyHost implements Host {
 		return (string) ob_get_clean();
 	}
 
+	/**
+	 * Kirby has no notice of its own for this. The Panel tab and kirby silvertrail:validate list core's problems.
+	 */
 	public function wrong( string $source, string $message ): void {
-		self::$problems[] = array( $source, $message );
 	}
 
 	public function ready(): bool {

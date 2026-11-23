@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace Silvertrail\Kirby\Tests;
 
 use Silvertrail\Core\Config;
+use Silvertrail\Core\Core;
 use Silvertrail\Core\Host;
 use Silvertrail\Core\Texts;
 use Silvertrail\Core\Tests\HostContract;
-use Silvertrail\Kirby\KirbyHost;
 
 final class KirbyHostTest extends TestCase {
 
@@ -49,7 +49,6 @@ final class KirbyHostTest extends TestCase {
 	}
 
 	protected function assert_contract_wrong( string $source, string $message ): void {
-		$this->assertContains( array( $source, $message ), KirbyHost::problems() );
 	}
 
 	public function test_german_comes_with_the_plugin_and_follows_the_language(): void {
@@ -92,7 +91,7 @@ final class KirbyHostTest extends TestCase {
 		$this->assertSame( 'G-CODE1', $services['google-analytics']['tag_id'] );
 		$this->assertSame( 'social', $services['mastodon']['group'] );
 		$this->assertArrayNotHasKey( 'vimeo', $services );
-		$this->assertSame( array(), KirbyHost::problems() );
+		$this->assertSame( array(), Core::problems() );
 	}
 
 	public function test_the_revision_rises_when_the_services_change_as_in_wordpress(): void {

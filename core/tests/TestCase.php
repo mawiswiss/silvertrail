@@ -15,5 +15,6 @@ abstract class TestCase extends Base {
 		parent::setUp();
 		$this->host = new FakeHost();
 		Core::boot( $this->host );
+		Core::reset();
 	}
 }

@@ -102,6 +102,9 @@ final class Panel {
 
 	private const LONG_TEXTS = array( 'intro', 'preferences_intro', 'embed_text', 'gpc' );
 
+	/** @var list<string>|null */
+	private ?array $problems = null;
+
 	public function __construct( private readonly App $kirby, private readonly KirbyHost $host ) {
 	}
 
@@ -220,10 +223,8 @@ final class Panel {
 	 * @return list<array<string, string>>
 	 */
 	private function reports(): array {
+		$problems = count( $this->problems() );
 		$services = Config::get()['services'];
-		Settings::all();
-		Texts::all();
-		$problems = count( KirbyHost::problems() );
 		$layout   = (string) Settings::get( 'layout' );
 		return array(
 			array(
@@ -409,13 +410,13 @@ final class Panel {
 	 */
 	private function about(): array {
 		$fields   = array();
-		$problems = KirbyHost::problems();
+		$problems = $this->problems();
 		if ( array() !== $problems ) {
 			$fields[ self::FIELD . 'problems' ] = array(
 				'type'  => 'info',
 				'label' => 'To fix in the config',
 				'theme' => 'negative',
-				'text'  => implode( "\n", array_map( static fn( array $problem ): string => '- ' . $problem[1], $problems ) ),
+				'text'  => implode( "\n", array_map( static fn( string $problem ): string => '- ' . $problem, $problems ) ),
 			);
 		}
 
@@ -444,6 +445,15 @@ final class Panel {
 			'text'  => Core::license() . ' [Support Silvertrail](' . Core::LICENSE_URL . ')',
 		);
 		return $fields;
+	}
+
+	/**
+	 * What core's check finds wrong, in every language of the site.
+	 *
+	 * @return list<string>
+	 */
+	private function problems(): array {
+		return $this->problems ??= Core::check( $this->host->locales() )['problems'];
 	}
 
 	/**

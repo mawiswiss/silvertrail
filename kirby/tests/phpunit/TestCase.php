@@ -8,10 +8,7 @@ use Kirby\Cms\App;
 use Kirby\Cms\Blueprint;
 use Kirby\Filesystem\Dir;
 use PHPUnit\Framework\TestCase as Base;
-use Silvertrail\Core\Config;
 use Silvertrail\Core\Core;
-use Silvertrail\Core\Settings;
-use Silvertrail\Core\Texts;
 use Silvertrail\Kirby\KirbyHost;
 
 /**
@@ -68,10 +65,8 @@ abstract class TestCase extends Base {
 
 	private static function reset(): void {
 		Blueprint::$loaded = array();
-		foreach ( array( Config::class, Settings::class, Texts::class, KirbyHost::class ) as $cached ) {
-			if ( class_exists( $cached, false ) ) {
-				$cached::reset();
-			}
+		if ( class_exists( Core::class, false ) ) {
+			Core::reset();
 		}
 	}
 }

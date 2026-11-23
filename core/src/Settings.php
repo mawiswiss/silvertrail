@@ -266,7 +266,7 @@ final class Settings {
 			return;
 		}
 		self::$reported[ $key ] = true;
-		Core::host()->wrong( 'silvertrail_settings', $message );
+		Core::wrong( 'silvertrail_settings', $message );
 	}
 
 	public static function reset(): void {

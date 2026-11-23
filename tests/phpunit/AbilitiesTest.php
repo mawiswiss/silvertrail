@@ -144,7 +144,6 @@ final class AbilitiesTest extends WP_UnitTestCase {
 		$this->assertTrue( $clean['valid'] );
 		$this->assertStringContainsString( SILVERTRAIL_LICENSE_URL, $clean['support'] );
 
-		$this->setExpectedIncorrectUsage( 'silvertrail_settings' );
 		add_filter(
 			'silvertrail_settings',
 			static function ( array $settings ): array {
