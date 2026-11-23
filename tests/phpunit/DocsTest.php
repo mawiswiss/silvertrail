@@ -9,7 +9,7 @@ use ReflectionMethod;
 use Silvertrail\Cli;
 use Silvertrail\Core\Presets;
 use Silvertrail\Core\Settings;
-use Silvertrail\Texts;
+use Silvertrail\Core\Texts;
 use WP_UnitTestCase;
 
 final class DocsTest extends WP_UnitTestCase {

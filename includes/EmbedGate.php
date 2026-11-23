@@ -8,6 +8,7 @@ declare(strict_types=1);
 namespace Silvertrail;
 
 use Silvertrail\Core\Config;
+use Silvertrail\Core\Texts;
 use WP_HTML_Tag_Processor;
 
 defined( 'ABSPATH' ) || exit;

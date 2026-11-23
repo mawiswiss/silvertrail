@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Silvertrail\Tests;
 
 use Silvertrail\Core\Settings;
-use Silvertrail\Texts;
+use Silvertrail\Core\Texts;
 use WP_UnitTestCase;
 
 final class TextsTest extends WP_UnitTestCase {

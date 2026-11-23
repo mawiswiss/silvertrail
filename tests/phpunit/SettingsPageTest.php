@@ -11,7 +11,7 @@ use Silvertrail\Design;
 use Silvertrail\Plugin;
 use Silvertrail\Core\Presets;
 use Silvertrail\Core\Settings;
-use Silvertrail\Texts;
+use Silvertrail\Core\Texts;
 use WP_Privacy_Policy_Content;
 use WP_UnitTestCase;
 

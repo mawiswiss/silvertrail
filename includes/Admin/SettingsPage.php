@@ -13,7 +13,7 @@ use Silvertrail\Plugin;
 use Silvertrail\Core\Presets;
 use Silvertrail\Scan;
 use Silvertrail\Core\Settings;
-use Silvertrail\Texts;
+use Silvertrail\Core\Texts;
 
 defined( 'ABSPATH' ) || exit;
 

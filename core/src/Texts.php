@@ -5,11 +5,7 @@
 
 declare(strict_types=1);
 
-namespace Silvertrail;
-
-use Silvertrail\Core\Settings;
-
-defined( 'ABSPATH' ) || exit;
+namespace Silvertrail\Core;
 
 /**
  * Texts stack up from the English source with its official translation, through the
@@ -67,13 +63,13 @@ final class Texts {
 	 * @return array<string, string>
 	 */
 	public static function all( string $locale = '' ): array {
-		$locale = '' !== $locale ? $locale : determine_locale();
+		$locale = '' !== $locale ? $locale : Core::host()->locale();
 		$texts  = array_replace( self::base( $locale ), self::custom( $locale ) );
 
 		/**
 		 * @param array<string, string> $texts
 		 */
-		$filtered = apply_filters( 'silvertrail_texts', $texts );
+		$filtered = Core::host()->filter( 'silvertrail_texts', $texts );
 		return is_array( $filtered ) ? array_map( 'strval', $filtered + $texts ) : $texts;
 	}
 
@@ -83,21 +79,22 @@ final class Texts {
 	 * @return array<string, string>
 	 */
 	public static function base( string $locale ): array {
-		$switched = switch_to_locale( $locale );
-		$texts    = self::defaults();
-		$source   = self::translation( $locale );
-		if ( null !== $source ) {
-			list( $valid, $problems ) = self::validate( $source['texts'] );
-			foreach ( $problems as $problem ) {
-				/* translators: 1: where the translation comes from, 2: what is wrong */
-				self::report( sprintf( __( 'The Silvertrail translation from %1$s: %2$s', 'silvertrail' ), $source['from'], $problem ) );
+		return Core::host()->in_locale(
+			$locale,
+			static function () use ( $locale ): array {
+				$texts  = self::defaults();
+				$source = self::translation( $locale );
+				if ( null !== $source ) {
+					list( $valid, $problems ) = self::validate( $source['texts'] );
+					foreach ( $problems as $problem ) {
+						/* translators: 1: where the translation comes from, 2: what is wrong */
+						self::report( sprintf( __( 'The Silvertrail translation from %1$s: %2$s', 'silvertrail' ), $source['from'], $problem ) );
+					}
+					$texts = array_replace( $texts, $valid );
+				}
+				return $texts;
 			}
-			$texts = array_replace( $texts, $valid );
-		}
-		if ( $switched ) {
-			restore_previous_locale();
-		}
-		return $texts;
+		);
 	}
 
 	/**
@@ -123,7 +120,7 @@ final class Texts {
 		 * @param string|array<string, string> $translation The theme's silvertrail/texts-{locale}.json or silvertrail/texts.json, or ''.
 		 * @param string                       $locale
 		 */
-		$translation = apply_filters( 'silvertrail_translation', locate_template( array( "silvertrail/texts-{$locale}.json", 'silvertrail/texts.json' ) ), $locale );
+		$translation = Core::host()->filter( 'silvertrail_translation', Core::host()->file( array( "texts-{$locale}.json", 'texts.json' ) ), $locale );
 		if ( is_array( $translation ) ) {
 			return array() === $translation ? null : array(
 				'from'  => 'silvertrail_translation',
@@ -134,7 +131,7 @@ final class Texts {
 			return null;
 		}
 		if ( ! array_key_exists( $translation, self::$files ) ) {
-			$decoded                     = json_decode( (string) file_get_contents( $translation ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local file.
+			$decoded                     = json_decode( (string) file_get_contents( $translation ), true );
 			self::$files[ $translation ] = is_array( $decoded ) ? $decoded : null;
 		}
 		if ( null === self::$files[ $translation ] ) {
@@ -201,6 +198,6 @@ final class Texts {
 			return;
 		}
 		self::$reported[ $message ] = true;
-		_doing_it_wrong( __CLASS__, esc_html( $message ), '1.0.0' );
+		Core::host()->wrong( __CLASS__, $message );
 	}
 }

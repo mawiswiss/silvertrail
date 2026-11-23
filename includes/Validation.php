@@ -9,6 +9,7 @@ namespace Silvertrail;
 
 use Silvertrail\Core\Config;
 use Silvertrail\Core\Settings;
+use Silvertrail\Core\Texts;
 
 defined( 'ABSPATH' ) || exit;
 
