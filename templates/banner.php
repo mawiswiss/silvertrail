@@ -4,7 +4,15 @@
  * silvertrail/banner.php and keep the data-silvertrail-* attributes.
  *
  * @package Silvertrail
- *
+ */
+
+namespace Silvertrail\Core;
+
+if ( ! defined( 'ABSPATH' ) ) {
+	defined( 'SILVERTRAIL_CORE' ) || exit;
+}
+
+/**
  * @var array{
  *     layout: 'modal'|'box'|'bar',
  *     position: 'top'|'bottom',
@@ -16,8 +24,6 @@
  *     imprint_url: string
  * } $args
  */
-
-defined( 'ABSPATH' ) || exit;
 
 $silvertrail_texts = $args['texts'];
 $silvertrail_links = array_filter(

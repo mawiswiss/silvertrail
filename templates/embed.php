@@ -6,11 +6,17 @@
  * attribute of the element with data-silvertrail-embed.
  *
  * @package Silvertrail
- *
- * @var array{service: string, name: string, texts: array<string, string>, theme: string, actions: list<array{label: string, grant: list<string>}>} $args
  */
 
-defined( 'ABSPATH' ) || exit;
+namespace Silvertrail\Core;
+
+if ( ! defined( 'ABSPATH' ) ) {
+	defined( 'SILVERTRAIL_CORE' ) || exit;
+}
+
+/**
+ * @var array{service: string, name: string, texts: array<string, string>, theme: string, actions: list<array{label: string, grant: list<string>}>} $args
+ */
 
 $silvertrail_texts = $args['texts'];
 ?>
