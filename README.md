@@ -51,3 +51,7 @@ npm run test:php
 npx playwright test
 composer lint && composer analyse
 ```
+
+## Licence
+
+The WordPress plugin is GPL-2.0-or-later. `core/`, `assets/`, `templates/`, `testing/` and `docs/` are MIT, each with its own `LICENSE`, so the Kirby plugin built from them is MIT throughout.
