@@ -99,7 +99,19 @@ final class PanelTest extends TestCase {
 					'mawiswiss.silvertrail' => array(
 						'layout'   => 'bar',
 						'revision' => 4,
-						'services' => array( 'google-analytics' => array( 'tag_id' => 'G-CODE1' ) ),
+						'services' => array(
+							'google-analytics' => array( 'tag_id' => 'G-CODE1' ),
+							'openstreetmap'    => array(
+								'group' => 'external-media',
+								'name'  => 'OpenStreetMap',
+								'hosts' => array( 'openstreetmap.org' ),
+							),
+							'hubspot'          => array(
+								'group' => 'marketing',
+								'name'  => 'HubSpot',
+								'hosts' => array( 'js.hs-scripts.com' ),
+							),
+						),
 					),
 				),
 			)
@@ -111,6 +123,9 @@ final class PanelTest extends TestCase {
 		$this->assertEquals( 4, $shown['silvertrail_revision'] );
 		$this->assertTrue( $shown['silvertrail_youtube'], 'An embed nobody saved shows that it is on.' );
 		$this->assertFalse( $shown['silvertrail_vimeo'] );
+		$this->assertTrue( $shown['silvertrail_openstreetmap'], 'An embed from code is listed with the presets.' );
+		$this->assertTrue( self::fields()['silvertrail_openstreetmap']['disabled'] );
+		$this->assertArrayNotHasKey( 'silvertrail_hubspot', self::fields(), 'A service of another group is no embed.' );
 
 		$app->impersonate( 'kirby', static fn() => Changes::publish( $app->site(), array( 'silvertrail_layout' => 'modal' ) ) );
 		$content = $app->site()->content();

@@ -334,21 +334,35 @@ final class Panel {
 	 */
 	private function embeds(): array {
 		$fields = array();
+		$groups = array();
 		foreach ( Presets::all() as $id => $preset ) {
 			if ( isset( $preset['tag_id'] ) ) {
 				continue;
 			}
-			$fields[ self::FIELD . self::preset( $id ) ] = array(
-				'type'      => 'silvertrail-toggle',
-				'label'     => '',
-				'text'      => $preset['service']['name'],
-				'shown'     => isset( Config::get()['services'][ $id ] ),
-				'disabled'  => $this->locked( $id ),
-				'help'      => $this->locked( $id ) ? 'Set in code.' : '',
-				'translate' => false,
-			);
+			$groups[]                                    = $preset['service']['group'];
+			$fields[ self::FIELD . self::preset( $id ) ] = self::embed( $preset['service']['name'], isset( Config::get()['services'][ $id ] ), $this->locked( $id ) );
+		}
+		foreach ( Config::get()['services'] as $id => $service ) {
+			if ( in_array( $service['group'], $groups, true ) && ! isset( Presets::all()[ $id ] ) ) {
+				$fields[ self::FIELD . self::preset( $id ) ] = self::embed( $service['name'], true, true );
+			}
 		}
 		return $fields;
+	}
+
+	/**
+	 * @return array<string, mixed>
+	 */
+	private static function embed( string $name, bool $on, bool $locked ): array {
+		return array(
+			'type'      => 'silvertrail-toggle',
+			'label'     => '',
+			'text'      => $name,
+			'shown'     => $on,
+			'disabled'  => $locked,
+			'help'      => $locked ? 'Set in code.' : '',
+			'translate' => false,
+		);
 	}
 
 	/**

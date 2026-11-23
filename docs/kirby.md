@@ -34,7 +34,7 @@ The tab holds the decisions, in five sections that each start with a short intro
 
 - **Banner:** whether Silvertrail runs, light or dark, the layout, whether a visitor must choose first, the floating button, and the privacy and imprint pages.
 - **Trackers:** one field per tracker preset. Its ID turns the tracker on, and an empty field leaves it off.
-- **Embeds:** a switch each for YouTube, Vimeo and Google Maps, on until an editor turns it off.
+- **Embeds:** a switch each for YouTube, Vimeo and Google Maps, on until an editor turns it off. A service the config adds to their group, External media, is listed with them and locked.
 - **Consent:** the revision, how long a choice lasts, Global Privacy Control, the trail, consent records and WebMCP.
 - **Texts:** every text of the banner, in each language.
 
