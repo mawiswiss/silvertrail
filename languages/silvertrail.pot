@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-22T13:14:03+00:00\n"
+"POT-Creation-Date: 2026-11-23T10:07:06+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: silvertrail\n"
@@ -39,139 +39,457 @@ msgstr ""
 msgid "https://marcwieland.name"
 msgstr ""
 
-#: includes/Abilities.php:43
+#: core/src/Config.php:195
+msgid "The registered services flipped back and forth within a minute. They must not depend on the current request, or visitors are asked again on every page."
+msgstr ""
+
+#: core/src/Config.php:244
+msgid "Read the Silvertrail config on init or later."
+msgstr ""
+
+#. translators: 1: config or google, 2: list of keys
+#: core/src/Config.php:290
+#, php-format
+msgid "The %1$s array has unknown keys: %2$s."
+msgstr ""
+
+#: core/src/Config.php:295
+msgid "The Consent Mode must be basic or advanced, so Silvertrail uses basic."
+msgstr ""
+
+#: core/src/Config.php:301
+msgid "Skipped a group with an invalid ID."
+msgstr ""
+
+#. translators: 1: group ID, 2: list of keys
+#: core/src/Config.php:307
+#, php-format
+msgid "The group \"%1$s\" has unknown keys: %2$s."
+msgstr ""
+
+#: core/src/Config.php:322
+msgid "Skipped a service with an invalid ID."
+msgstr ""
+
+#. translators: 1: service ID, 2: list of keys
+#: core/src/Config.php:328
+#, php-format
+msgid "The service \"%1$s\" has unknown keys: %2$s."
+msgstr ""
+
+#. translators: 1: service ID, 2: group ID
+#: core/src/Config.php:333
+#, php-format
+msgid "Skipped the service \"%1$s\" because its group \"%2$s\" does not exist."
+msgstr ""
+
+#. translators: 1: service ID, 2: group ID
+#: core/src/Config.php:338
+#, php-format
+msgid "The service \"%1$s\" loads scripts, but its group \"%2$s\" asks in place, so no banner asks for it. Move it to another group."
+msgstr ""
+
+#. translators: %s: service ID
+#: core/src/Config.php:342
+#, php-format
+msgid "The service \"%s\" sets consent to neither required nor exempt, so it needs consent."
+msgstr ""
+
+#. translators: 1: service ID, 2: tag ID, 3: example ID
+#: core/src/Config.php:348
+#, php-format
+msgid "The service \"%1$s\" has the tag ID \"%2$s\", which does not look like %3$s, so its tag is not printed."
+msgstr ""
+
+#. translators: 1: service ID, 2: list of consent types
+#: core/src/Config.php:354
+#, php-format
+msgid "The service \"%1$s\" names unknown Consent Mode types: %2$s."
+msgstr ""
+
+#: core/src/Config.php:389
+msgid "Essential"
+msgstr ""
+
+#: core/src/Config.php:390
+msgid "Needed for the site to work. They are always on."
+msgstr ""
+
+#: core/src/Config.php:396
+msgid "Preferences"
+msgstr ""
+
+#: core/src/Config.php:397
+msgid "Remember your settings, such as a language or a filled-in form."
+msgstr ""
+
+#: core/src/Config.php:403
+msgid "Statistics"
+msgstr ""
+
+#: core/src/Config.php:404
+msgid "Show us how visitors use this site, so we can improve it."
+msgstr ""
+
+#: core/src/Config.php:410
+msgid "Marketing"
+msgstr ""
+
+#: core/src/Config.php:411
+msgid "Measure ads and show you ads that fit your interests, also on other sites."
+msgstr ""
+
+#: core/src/Config.php:417
+msgid "External media"
+msgstr ""
+
+#: core/src/Config.php:418
+msgid "Videos, maps and posts embedded from other platforms. The platform can see your visit when they load."
+msgstr ""
+
+#: core/src/Config.php:434
+msgid "The owner of this site"
+msgstr ""
+
+#: core/src/Config.php:435
+msgid "Stores your consent choices."
+msgstr ""
+
+#. translators: %d: number of months
+#: core/src/Config.php:439
+#, php-format
+msgid "%d month"
+msgid_plural "%d months"
+msgstr[0] ""
+msgstr[1] ""
+
+#: core/src/Core.php:33
+msgid "Silvertrail is free. When you are paid to put it on a client’s site, consider supporting its development with a site license."
+msgstr ""
+
+#: core/src/Presets.php:32
+msgid "Loads the tags configured in this site’s Google Tag Manager container."
+msgstr ""
+
+#: core/src/Presets.php:38
+msgid "Container ID"
+msgstr ""
+
+#: core/src/Presets.php:48
+msgid "Measures how visitors use this site."
+msgstr ""
+
+#: core/src/Presets.php:54
+msgid "Measurement ID"
+msgstr ""
+
+#: core/src/Presets.php:64
+msgid "Measures ad conversions and builds audiences for advertising."
+msgstr ""
+
+#: core/src/Presets.php:70
+msgid "Conversion ID"
+msgstr ""
+
+#: core/src/Presets.php:80
+msgid "Measures conversions and builds audiences for LinkedIn ads."
+msgstr ""
+
+#: core/src/Presets.php:85
+msgid "Partner ID"
+msgstr ""
+
+#: core/src/Presets.php:95
+msgid "Measures conversions and builds audiences for Facebook and Instagram ads."
+msgstr ""
+
+#: core/src/Presets.php:100
+msgid "Pixel ID"
+msgstr ""
+
+#: core/src/Presets.php:110
+msgid "Shows embedded YouTube videos."
+msgstr ""
+
+#: core/src/Presets.php:121
+msgid "Shows embedded Vimeo videos."
+msgstr ""
+
+#: core/src/Presets.php:132
+msgid "Shows embedded maps."
+msgstr ""
+
+#. translators: %s: setting key
+#: core/src/Settings.php:186
+#, php-format
+msgid "The silvertrail_settings filter cannot set \"%s\"."
+msgstr ""
+
+#. translators: 1: setting key, 2: the value used instead
+#: core/src/Settings.php:191
+#, php-format
+msgid "The silvertrail_settings filter returned an invalid \"%1$s\", so Silvertrail uses %2$s."
+msgstr ""
+
+#: core/src/Texts.php:33
+#: core/src/Texts.php:53
+#: blocks/editor.js:3
+msgid "Privacy settings"
+msgstr ""
+
+#: core/src/Texts.php:34
+msgid "We use cookies and similar technologies. Some are needed for this site to work. Everything else only runs if you agree."
+msgstr ""
+
+#: core/src/Texts.php:35
+msgid "Accept all"
+msgstr ""
+
+#: core/src/Texts.php:36
+msgid "Only essential"
+msgstr ""
+
+#: core/src/Texts.php:37
+msgid "Choose"
+msgstr ""
+
+#: core/src/Texts.php:38
+msgid "Choose what may run on this site. You can change it at any time."
+msgstr ""
+
+#: core/src/Texts.php:39
+msgid "Save choices"
+msgstr ""
+
+#: core/src/Texts.php:40
+msgid "Close"
+msgstr ""
+
+#: core/src/Texts.php:41
+msgid "Provider"
+msgstr ""
+
+#: core/src/Texts.php:42
+msgid "Purpose"
+msgstr ""
+
+#: core/src/Texts.php:43
+msgid "Cookies"
+msgstr ""
+
+#: core/src/Texts.php:44
+msgid "Lifetime"
+msgstr ""
+
+#: core/src/Texts.php:45
+#: core/src/Texts.php:46
+#: includes/Admin/tabs/texts.php:129
+msgid "Privacy policy"
+msgstr ""
+
+#: core/src/Texts.php:47
+msgid "Imprint"
+msgstr ""
+
+#. translators: %s: service name
+#: core/src/Texts.php:49
+#, php-format
+msgid "This content comes from %s. Loading it tells them about your visit."
+msgstr ""
+
+#: core/src/Texts.php:50
+msgid "Load content"
+msgstr ""
+
+#. translators: %s: service name
+#: core/src/Texts.php:52
+#, php-format
+msgid "Always allow %s"
+msgstr ""
+
+#: core/src/Texts.php:54
+msgid "Your browser sends Global Privacy Control, so only essential services run unless you allow more here."
+msgstr ""
+
+#: core/src/Texts.php:55
+msgid "Loaded on this page"
+msgstr ""
+
+#: core/src/Texts.php:56
+msgid "Held back on this page"
+msgstr ""
+
+#: core/src/Texts.php:57
+msgid "not listed here"
+msgstr ""
+
+#: core/src/Texts.php:58
+msgid "Nothing from other sites."
+msgstr ""
+
+#. translators: 1: where the translation comes from, 2: what is wrong
+#: core/src/Texts.php:91
+#, php-format
+msgid "The Silvertrail translation from %1$s: %2$s"
+msgstr ""
+
+#. translators: %s: file path
+#: core/src/Texts.php:139
+#, php-format
+msgid "The Silvertrail translation %s is not a JSON object."
+msgstr ""
+
+#. translators: %s: text key
+#: core/src/Texts.php:161
+#, php-format
+msgid "%s is not a Silvertrail text."
+msgstr ""
+
+#. translators: %s: text key
+#: core/src/Texts.php:166
+#, php-format
+msgid "%s must be a string."
+msgstr ""
+
+#. translators: %s: text key
+#: core/src/Texts.php:174
+#, php-format
+msgid "%s needs exactly one %%s where the service name goes, and no other %% sign."
+msgstr ""
+
+#: includes/Abilities.php:46
 msgid "The services the site loads from other servers, held back until the visitor agrees, and the banner that asks."
 msgstr ""
 
-#: includes/Abilities.php:51
+#: includes/Abilities.php:54
 msgid "List Silvertrail services"
 msgstr ""
 
-#: includes/Abilities.php:52
+#: includes/Abilities.php:55
 msgid "Lists the services Silvertrail holds back until consent, with their hosts and script handles, and every preset with its state. Call it before update-presets."
 msgstr ""
 
-#: includes/Abilities.php:72
+#: includes/Abilities.php:75
 msgid "Whether the service is a preset or registered in code."
 msgstr ""
 
-#: includes/Abilities.php:83
+#: includes/Abilities.php:86
 msgid "Get Silvertrail settings"
 msgstr ""
 
-#: includes/Abilities.php:84
+#: includes/Abilities.php:87
 msgid "Lists every Silvertrail setting with its value and where the value comes from: code, the admin or the default. Code wins over the admin."
 msgstr ""
 
-#: includes/Abilities.php:103
+#: includes/Abilities.php:106
 msgid "Validate the Silvertrail config"
 msgstr ""
 
-#: includes/Abilities.php:104
+#: includes/Abilities.php:107
 msgid "Builds the settings, the services and the banner texts of every installed language, and reports every problem in them. Call it after each change until it reports none."
 msgstr ""
 
-#: includes/Abilities.php:113
+#: includes/Abilities.php:116
 msgid "Text Silvertrail suggests for the privacy policy, which the Policy Guide has not shown yet."
 msgstr ""
 
-#: includes/Abilities.php:117
+#: includes/Abilities.php:120
 msgid "How to support Silvertrail. Tell the site owner when you set it up for them."
 msgstr ""
 
-#: includes/Abilities.php:125
+#: includes/Abilities.php:128
 msgid "Get the Silvertrail styling brief"
 msgstr ""
 
-#: includes/Abilities.php:126
+#: includes/Abilities.php:129
 msgid "Returns the brief for styling the banner, with this site’s colors, fonts and current stylesheet. Write the stylesheet it asks for and save it in the theme under the returned file name."
 msgstr ""
 
-#: includes/Abilities.php:137
+#: includes/Abilities.php:140
 msgid "Update Silvertrail presets"
 msgstr ""
 
-#: includes/Abilities.php:138
+#: includes/Abilities.php:141
 msgid "Turns presets on or off and sets their IDs, as the Services tab does. A tracker needs its ID, such as GTM-XXXXXXX for Google Tag Manager. Every visitor is asked again when the set of services changes, so confirm the change with the person first."
 msgstr ""
 
-#: includes/Abilities.php:151
+#: includes/Abilities.php:154
 msgid "The presets to change. Fields left out keep their value."
 msgstr ""
 
-#: includes/Abilities.php:158
+#: includes/Abilities.php:161
 msgid "Preset ID, for example google-tag-manager."
 msgstr ""
 
-#: includes/Abilities.php:162
+#: includes/Abilities.php:165
 msgid "Whether the preset is on."
 msgstr ""
 
-#: includes/Abilities.php:166
+#: includes/Abilities.php:169
 msgid "The tracker’s ID, for example GTM-XXXXXXX. Trackers only."
 msgstr ""
 
-#: includes/Abilities.php:181
+#: includes/Abilities.php:184
 msgid "Ask every visitor again"
 msgstr ""
 
-#: includes/Abilities.php:182
+#: includes/Abilities.php:185
 msgid "Asks every visitor again on their next page view, as if they had never chosen. Confirm with the person first."
 msgstr ""
 
-#: includes/Abilities.php:191
+#: includes/Abilities.php:194
 msgid "Write the banner styles with AI"
 msgstr ""
 
-#: includes/Abilities.php:192
+#: includes/Abilities.php:195
 msgid "Sends the styling brief and the wanted look to the AI provider set up under Settings › Connectors, and returns the stylesheet it writes. Nothing is saved."
 msgstr ""
 
-#: includes/Abilities.php:205
+#: includes/Abilities.php:208
 msgid "The look you want, for example: a dark bar with rounded buttons in the theme’s accent color."
 msgstr ""
 
 #. translators: %s: service name
-#: includes/Abilities.php:310
+#: includes/Abilities.php:313
 #, php-format
 msgid "Code turns %s on, so change it there."
 msgstr ""
 
 #. translators: %s: service name
-#: includes/Abilities.php:318
+#: includes/Abilities.php:321
 #, php-format
 msgid "%s takes no ID."
 msgstr ""
 
 #. translators: 1: label of the ID, 2: service name, 3: example ID
-#: includes/Abilities.php:321
+#: includes/Abilities.php:324
 #, php-format
 msgid "The %1$s of %2$s looks like %3$s."
 msgstr ""
 
 #. translators: 1: service name, 2: label of the ID, 3: example ID
-#: includes/Abilities.php:324
+#: includes/Abilities.php:327
 #, php-format
 msgid "%1$s needs its %2$s, such as %3$s."
 msgstr ""
 
-#: includes/Abilities.php:376
+#: includes/Abilities.php:379
 msgid "Set up an AI provider under Settings › Connectors first."
 msgstr ""
 
-#: includes/Abilities.php:384
+#: includes/Abilities.php:387
 msgid "The answer held no stylesheet. Try again, or describe the look in other words."
 msgstr ""
 
-#: includes/Abilities.php:432
+#: includes/Abilities.php:435
 msgid "Whether the admin turned it on."
 msgstr ""
 
-#: includes/Abilities.php:436
+#: includes/Abilities.php:439
 msgid "Whether the site runs it, after code had its say."
 msgstr ""
 
-#: includes/Abilities.php:441
+#: includes/Abilities.php:444
 msgid "What code does to it: nothing, turns it on, removes it or changes it."
 msgstr ""
 
@@ -524,8 +842,8 @@ msgid "Code sets this, so it cannot be changed here."
 msgstr ""
 
 #: includes/Admin/SettingsPage.php:214
-#: includes/Scan.php:144
 #: includes/Scan.php:147
+#: includes/Scan.php:150
 msgid "Services"
 msgstr ""
 
@@ -540,7 +858,7 @@ msgstr ""
 #: includes/Admin/SettingsPage.php:234
 #: includes/Admin/SettingsPage.php:407
 #: includes/Admin/status.php:82
-#: includes/Scan.php:119
+#: includes/Scan.php:122
 msgid "Support Silvertrail"
 msgstr ""
 
@@ -557,7 +875,7 @@ msgstr ""
 #: includes/Admin/SettingsPage.php:365
 #: includes/Admin/SettingsPage.php:375
 #: includes/Admin/SettingsPage.php:384
-#: includes/Records.php:200
+#: includes/Records.php:202
 msgid "You are not allowed to do this."
 msgstr ""
 
@@ -624,14 +942,14 @@ msgstr ""
 
 #: includes/Admin/tabs/agents.php:45
 #: includes/Admin/tabs/design.php:291
-#: includes/Scan.php:213
+#: includes/Scan.php:216
 msgid "Copy prompt"
 msgstr ""
 
 #: includes/Admin/tabs/agents.php:46
 #: includes/Admin/tabs/design.php:292
 #: includes/Admin/tabs/design.php:365
-#: includes/Scan.php:214
+#: includes/Scan.php:217
 msgid "Copied"
 msgstr ""
 
@@ -960,7 +1278,7 @@ msgid "Save its answer in the theme as %s."
 msgstr ""
 
 #: includes/Admin/tabs/design.php:312
-#: includes/Scan.php:211
+#: includes/Scan.php:214
 msgid "Prompt for an AI assistant"
 msgstr ""
 
@@ -1027,7 +1345,7 @@ msgstr ""
 #: includes/Admin/tabs/services.php:59
 #: includes/Admin/tabs/services.php:104
 #: includes/Admin/tabs/services.php:149
-#: includes/Scan.php:154
+#: includes/Scan.php:157
 msgid "Service"
 msgstr ""
 
@@ -1141,12 +1459,6 @@ msgstr ""
 msgid "Code changes some texts after these, through the %s filter."
 msgstr ""
 
-#: includes/Admin/tabs/texts.php:129
-#: includes/Texts.php:47
-#: includes/Texts.php:48
-msgid "Privacy policy"
-msgstr ""
-
 #: includes/Admin/tabs/texts.php:134
 msgid "None published"
 msgstr ""
@@ -1162,7 +1474,7 @@ msgid "Imprint page"
 msgstr ""
 
 #: includes/Admin/tabs/texts.php:156
-#: includes/Scan.php:151
+#: includes/Scan.php:154
 msgid "None"
 msgstr ""
 
@@ -1214,7 +1526,7 @@ msgid "The check runs in this browser and needs JavaScript."
 msgstr ""
 
 #: includes/Admin/tabs/tools-check.php:20
-#: includes/Scan.php:143
+#: includes/Scan.php:146
 msgid "Pages"
 msgstr ""
 
@@ -1310,532 +1622,352 @@ msgstr ""
 msgid "Developer help"
 msgstr ""
 
-#: includes/Config.php:190
-msgid "The registered services flipped back and forth within a minute. They must not depend on the current request, or visitors are asked again on every page."
-msgstr ""
-
-#: includes/Config.php:240
-msgid "Read the Silvertrail config on init or later."
-msgstr ""
-
-#. translators: 1: config or google, 2: list of keys
-#: includes/Config.php:286
-#, php-format
-msgid "The %1$s array has unknown keys: %2$s."
-msgstr ""
-
-#: includes/Config.php:291
-msgid "The Consent Mode must be basic or advanced, so Silvertrail uses basic."
-msgstr ""
-
-#: includes/Config.php:297
-msgid "Skipped a group with an invalid ID."
-msgstr ""
-
-#. translators: 1: group ID, 2: list of keys
-#: includes/Config.php:303
-#, php-format
-msgid "The group \"%1$s\" has unknown keys: %2$s."
-msgstr ""
-
-#: includes/Config.php:318
-msgid "Skipped a service with an invalid ID."
-msgstr ""
-
-#. translators: 1: service ID, 2: list of keys
-#: includes/Config.php:324
-#, php-format
-msgid "The service \"%1$s\" has unknown keys: %2$s."
-msgstr ""
-
-#. translators: 1: service ID, 2: group ID
-#: includes/Config.php:329
-#, php-format
-msgid "Skipped the service \"%1$s\" because its group \"%2$s\" does not exist."
-msgstr ""
-
-#. translators: 1: service ID, 2: group ID
-#: includes/Config.php:334
-#, php-format
-msgid "The service \"%1$s\" loads scripts, but its group \"%2$s\" asks in place, so no banner asks for it. Move it to another group."
-msgstr ""
-
-#. translators: %s: service ID
-#: includes/Config.php:338
-#, php-format
-msgid "The service \"%s\" sets consent to neither required nor exempt, so it needs consent."
-msgstr ""
-
-#. translators: 1: service ID, 2: tag ID, 3: example ID
-#: includes/Config.php:344
-#, php-format
-msgid "The service \"%1$s\" has the tag ID \"%2$s\", which does not look like %3$s, so its tag is not printed."
-msgstr ""
-
-#. translators: 1: service ID, 2: list of consent types
-#: includes/Config.php:350
-#, php-format
-msgid "The service \"%1$s\" names unknown Consent Mode types: %2$s."
-msgstr ""
-
-#: includes/Config.php:385
-msgid "Essential"
-msgstr ""
-
-#: includes/Config.php:386
-msgid "Needed for the site to work. They are always on."
-msgstr ""
-
-#: includes/Config.php:392
-msgid "Preferences"
-msgstr ""
-
-#: includes/Config.php:393
-msgid "Remember your settings, such as a language or a filled-in form."
-msgstr ""
-
-#: includes/Config.php:399
-msgid "Statistics"
-msgstr ""
-
-#: includes/Config.php:400
-msgid "Show us how visitors use this site, so we can improve it."
-msgstr ""
-
-#: includes/Config.php:406
-msgid "Marketing"
-msgstr ""
-
-#: includes/Config.php:407
-msgid "Measure ads and show you ads that fit your interests, also on other sites."
-msgstr ""
-
-#: includes/Config.php:413
-msgid "External media"
-msgstr ""
-
-#: includes/Config.php:414
-msgid "Videos, maps and posts embedded from other platforms. The platform can see your visit when they load."
-msgstr ""
-
-#: includes/Config.php:430
-msgid "The owner of this site"
-msgstr ""
-
-#: includes/Config.php:431
-msgid "Stores your consent choices."
-msgstr ""
-
-#. translators: %d: number of months
-#: includes/Config.php:435
-#, php-format
-msgid "%d month"
-msgid_plural "%d months"
-msgstr[0] ""
-msgstr[1] ""
-
-#: includes/Gpc.php:55
+#: includes/Gpc.php:53
 msgid "If your browser sends Global Privacy Control, we treat it as a refusal of every service that needs consent and load only essential ones, even if you allowed more before. You can still allow more in the privacy settings, and we keep that choice."
 msgstr ""
 
-#: includes/Plugin.php:93
-msgid "Silvertrail is free. When you are paid to put it on a client’s site, consider supporting its development with a site license."
-msgstr ""
-
-#: includes/Presets.php:34
-msgid "Loads the tags configured in this site’s Google Tag Manager container."
-msgstr ""
-
-#: includes/Presets.php:40
-msgid "Container ID"
-msgstr ""
-
-#: includes/Presets.php:50
-msgid "Measures how visitors use this site."
-msgstr ""
-
-#: includes/Presets.php:56
-msgid "Measurement ID"
-msgstr ""
-
-#: includes/Presets.php:66
-msgid "Measures ad conversions and builds audiences for advertising."
-msgstr ""
-
-#: includes/Presets.php:72
-msgid "Conversion ID"
-msgstr ""
-
-#: includes/Presets.php:82
-msgid "Measures conversions and builds audiences for LinkedIn ads."
-msgstr ""
-
-#: includes/Presets.php:87
-msgid "Partner ID"
-msgstr ""
-
-#: includes/Presets.php:97
-msgid "Measures conversions and builds audiences for Facebook and Instagram ads."
-msgstr ""
-
-#: includes/Presets.php:102
-msgid "Pixel ID"
-msgstr ""
-
-#: includes/Presets.php:112
-msgid "Shows embedded YouTube videos."
-msgstr ""
-
-#: includes/Presets.php:123
-msgid "Shows embedded Vimeo videos."
-msgstr ""
-
-#: includes/Presets.php:134
-msgid "Shows embedded maps."
-msgstr ""
-
-#: includes/Records.php:218
+#: includes/Records.php:220
 msgid "When you make a choice in the privacy settings, we store a random consent ID, the choices, the version of the settings and the time. We store no IP address and no browser details. The record lets us show that you consented, and we delete it after the retention period."
 msgstr ""
 
-#: includes/Reopen.php:56
+#: includes/Reopen.php:60
 msgid "Add to Menu"
 msgstr ""
 
-#: includes/Scan.php:120
+#: includes/Scan.php:123
 msgid "Scanning. Each page takes a few seconds, and each service a few more."
 msgstr ""
 
 #. translators: 1: page number, 2: number of pages
-#: includes/Scan.php:122
+#: includes/Scan.php:125
 #, php-format
 msgid "Page %1$s of %2$s"
 msgstr ""
 
-#: includes/Scan.php:123
+#: includes/Scan.php:126
 msgid "Opening the page as a first-time visitor"
 msgstr ""
 
-#: includes/Scan.php:124
+#: includes/Scan.php:127
 msgid "Notes each server it contacts and each cookie it sets before a choice."
 msgstr ""
 
-#: includes/Scan.php:125
+#: includes/Scan.php:128
 msgid "Declining everything"
 msgstr ""
 
-#: includes/Scan.php:126
+#: includes/Scan.php:129
 msgid "Watches for anything that still contacts another server."
 msgstr ""
 
-#: includes/Scan.php:127
+#: includes/Scan.php:130
 msgid "Agreeing to everything"
 msgstr ""
 
-#: includes/Scan.php:128
+#: includes/Scan.php:131
 msgid "Checks that each service starts at once."
 msgstr ""
 
-#: includes/Scan.php:129
+#: includes/Scan.php:132
 msgid "Loading the page again"
 msgstr ""
 
-#: includes/Scan.php:130
+#: includes/Scan.php:133
 msgid "Finds services that start only after a reload."
 msgstr ""
 
 #. translators: %s: service name
-#: includes/Scan.php:132
+#: includes/Scan.php:135
 #, php-format
 msgid "Agreeing to %s alone"
 msgstr ""
 
-#: includes/Scan.php:133
+#: includes/Scan.php:136
 msgid "Checks that it starts no other service."
 msgstr ""
 
-#: includes/Scan.php:134
+#: includes/Scan.php:137
 msgid "Scan cancelled. The cookies of this browser are as they were before."
 msgstr ""
 
-#: includes/Scan.php:135
+#: includes/Scan.php:138
 msgid "Only pages of this site can be scanned."
 msgstr ""
 
-#: includes/Scan.php:136
+#: includes/Scan.php:139
 msgid "Could not read that page. It may refuse to be shown in a frame, or Silvertrail does not run on it."
 msgstr ""
 
-#: includes/Scan.php:137
+#: includes/Scan.php:140
 msgid "No leaks found"
 msgstr ""
 
-#: includes/Scan.php:138
+#: includes/Scan.php:141
 msgid "Nothing contacts another server before the visitor agrees, and nothing waits for a reload once they do."
 msgstr ""
 
-#: includes/Scan.php:139
+#: includes/Scan.php:142
 msgid "Something runs without consent"
 msgstr ""
 
-#: includes/Scan.php:140
+#: includes/Scan.php:143
 msgid "Each line below says what to do."
 msgstr ""
 
-#: includes/Scan.php:141
+#: includes/Scan.php:144
 msgid "Some services wait for a reload"
 msgstr ""
 
-#: includes/Scan.php:142
+#: includes/Scan.php:145
 msgid "Nothing runs without consent, but some services start only after the page loads again. Each line below says what to do."
 msgstr ""
 
-#: includes/Scan.php:145
+#: includes/Scan.php:148
 msgid "Page loads"
 msgstr ""
 
-#: includes/Scan.php:146
+#: includes/Scan.php:149
 msgid "Needs guarding"
 msgstr ""
 
-#: includes/Scan.php:148
+#: includes/Scan.php:151
 msgid "What to do"
 msgstr ""
 
-#: includes/Scan.php:149
+#: includes/Scan.php:152
 msgid "Contacted after agreeing, listed by no service"
 msgstr ""
 
-#: includes/Scan.php:150
+#: includes/Scan.php:153
 msgid "Cookies and storage the page set before a choice"
 msgstr ""
 
 #. translators: %s: page addresses
-#: includes/Scan.php:153
+#: includes/Scan.php:156
 #, php-format
 msgid "On %s."
 msgstr ""
 
-#: includes/Scan.php:155
+#: includes/Scan.php:158
 msgid "Set in"
 msgstr ""
 
-#: includes/Scan.php:156
+#: includes/Scan.php:159
 msgid "Before a choice"
 msgstr ""
 
-#: includes/Scan.php:157
+#: includes/Scan.php:160
 msgid "After declining"
 msgstr ""
 
-#: includes/Scan.php:158
+#: includes/Scan.php:161
 msgid "After agreeing"
 msgstr ""
 
-#: includes/Scan.php:159
+#: includes/Scan.php:162
 msgid "Services tab"
 msgstr ""
 
-#: includes/Scan.php:160
+#: includes/Scan.php:163
 msgid "Code"
 msgstr ""
 
-#: includes/Scan.php:161
+#: includes/Scan.php:164
 msgid "Quiet"
 msgstr ""
 
-#: includes/Scan.php:162
+#: includes/Scan.php:165
 msgid "Contacts its servers"
 msgstr ""
 
-#: includes/Scan.php:163
+#: includes/Scan.php:166
 msgid "Cookieless pings"
 msgstr ""
 
-#: includes/Scan.php:164
+#: includes/Scan.php:167
 msgid "Always on"
 msgstr ""
 
-#: includes/Scan.php:165
+#: includes/Scan.php:168
 msgid "Starts at once"
 msgstr ""
 
-#: includes/Scan.php:166
+#: includes/Scan.php:169
 msgid "Only after a reload"
 msgstr ""
 
-#: includes/Scan.php:167
+#: includes/Scan.php:170
 msgid "No request to its hosts"
 msgstr ""
 
-#: includes/Scan.php:168
+#: includes/Scan.php:171
 msgid "Not on these pages"
 msgstr ""
 
-#: includes/Scan.php:169
+#: includes/Scan.php:172
 msgid "Starts with any choice"
 msgstr ""
 
 #. translators: %s: service names
-#: includes/Scan.php:171
+#: includes/Scan.php:174
 #, php-format
 msgid "Also starts %s"
 msgstr ""
 
 #. translators: %s: service name
-#: includes/Scan.php:173
+#: includes/Scan.php:176
 #, php-format
 msgid "%s loads before the visitor chooses. The theme or another plugin adds it directly, so Silvertrail cannot hold it back."
 msgstr ""
 
 #. translators: %s: service name
-#: includes/Scan.php:175
+#: includes/Scan.php:178
 #, php-format
 msgid "%s is contacted after the visitor declines. Its code reacts to the choice without checking it."
 msgstr ""
 
 #. translators: %s: service name
-#: includes/Scan.php:177
+#: includes/Scan.php:180
 #, php-format
 msgid "%s starts when the visitor agrees to any service. Its code reacts to the choice without checking it."
 msgstr ""
 
 #. translators: 1: service name, 2: other service name, 3: Consent Mode types
-#: includes/Scan.php:179
+#: includes/Scan.php:182
 #, php-format
 msgid "Agreeing to %1$s also starts %2$s, because both grant the Consent Mode type %3$s. Narrow the google types of %1$s in code, or ask for the consent in the container."
 msgstr ""
 
 #. translators: 1: service name, 2: other service name
-#: includes/Scan.php:181
+#: includes/Scan.php:184
 #, php-format
 msgid "Agreeing to %1$s also starts %2$s. Its code or container loads %2$s without checking the consent for it."
 msgstr ""
 
 #. translators: %s: service name
-#: includes/Scan.php:183
+#: includes/Scan.php:186
 #, php-format
 msgid "%s starts only after the page loads again. Gate it in the browser with data-silvertrail or its script handle instead of silvertrail_has(), and start it without waiting for the page to load."
 msgstr ""
 
 #. translators: %s: host
-#: includes/Scan.php:185
+#: includes/Scan.php:188
 #, php-format
 msgid "%s is contacted only after the page loads again. Something on the server checks the consent, so a visitor who agrees misses it until the next page."
 msgstr ""
 
-#: includes/Scan.php:186
+#: includes/Scan.php:189
 msgid "Contacted after the visitor declines. A script reacts to the choice without checking it."
 msgstr ""
 
 #. translators: %s: service names
-#: includes/Scan.php:188
+#: includes/Scan.php:191
 #, php-format
 msgid "Contacted when the visitor agrees to any of %s, whatever they agreed to. Tie it to one service."
 msgstr ""
 
 #. translators: 1: service name, 2: host
-#: includes/Scan.php:190
+#: includes/Scan.php:193
 #, php-format
 msgid "Seems to belong to %1$s. Add %2$s to its hosts, so the banner and the trail name it."
 msgstr ""
 
-#: includes/Scan.php:191
+#: includes/Scan.php:194
 msgid "Contacted once the visitor agrees to everything. The check could not tie it to one service."
 msgstr ""
 
 #. translators: %s: service name
-#: includes/Scan.php:193
+#: includes/Scan.php:196
 #, php-format
 msgid "Looks like %s. Turn it on under Services, and a placeholder shows until the visitor agrees."
 msgstr ""
 
 #. translators: %s: service name
-#: includes/Scan.php:195
+#: includes/Scan.php:198
 #, php-format
 msgid "Looks like %s, added by the theme or another plugin. Remove that code, then turn it on under Services with your ID, so Silvertrail holds it back."
 msgstr ""
 
 #. translators: %s: service name
-#: includes/Scan.php:197
+#: includes/Scan.php:200
 #, php-format
 msgid "Turn on %s"
 msgstr ""
 
 #. translators: %s: script handle
-#: includes/Scan.php:199
+#: includes/Scan.php:202
 #, php-format
 msgid "A script that WordPress loads as “%s”. Register a service in code with this script handle, and it waits for consent."
 msgstr ""
 
-#: includes/Scan.php:200
+#: includes/Scan.php:203
 msgid "A script written straight into the page. Mark it with data-silvertrail, as Developer help › Gate a script shows, and it waits for consent."
 msgstr ""
 
-#: includes/Scan.php:201
+#: includes/Scan.php:204
 msgid "An embedded frame. Register its host as a service in code, and a placeholder shows until the visitor agrees."
 msgstr ""
 
-#: includes/Scan.php:202
+#: includes/Scan.php:205
 msgid "Fonts or styles. They cannot wait for consent, so host them on this site instead."
 msgstr ""
 
-#: includes/Scan.php:203
+#: includes/Scan.php:206
 msgid "Images. They cannot wait for consent, so host them on this site instead."
 msgstr ""
 
-#: includes/Scan.php:204
+#: includes/Scan.php:207
 msgid "Requested by another script on the page. Hold back that script, and this waits too."
 msgstr ""
 
-#: includes/Scan.php:205
+#: includes/Scan.php:208
 msgid "script"
 msgstr ""
 
-#: includes/Scan.php:206
+#: includes/Scan.php:209
 msgid "embedded frame"
 msgstr ""
 
-#: includes/Scan.php:207
+#: includes/Scan.php:210
 msgid "fonts or styles"
 msgstr ""
 
-#: includes/Scan.php:208
+#: includes/Scan.php:211
 msgid "images"
 msgstr ""
 
-#: includes/Scan.php:209
+#: includes/Scan.php:212
 msgid "requested by another script"
 msgstr ""
 
-#: includes/Scan.php:210
+#: includes/Scan.php:213
 msgid "contacted after agreeing"
 msgstr ""
 
-#: includes/Scan.php:212
+#: includes/Scan.php:215
 msgid "Paste it into ChatGPT or another assistant to get the provider, purpose and privacy policy of each service for the banner."
 msgstr ""
 
 #. translators: 1: site name, 2: site address, 3: page addresses
-#: includes/Scan.php:216
+#: includes/Scan.php:219
 #, php-format
 msgid "My website %1$s (%2$s) has a cookie banner that lists each service with its provider, purpose and privacy policy. Opening %3$s as a first-time visitor found the following."
 msgstr ""
 
-#: includes/Scan.php:217
+#: includes/Scan.php:220
 msgid "Connections to other servers"
 msgstr ""
 
-#: includes/Scan.php:218
+#: includes/Scan.php:221
 msgid "Services that wait for consent and still lack details"
 msgstr ""
 
-#: includes/Scan.php:219
+#: includes/Scan.php:222
 msgid "Cookies and storage the page set"
 msgstr ""
 
 #. translators: %s: language code such as de-CH
-#: includes/Scan.php:221
+#: includes/Scan.php:224
 #, php-format
 msgid ""
 "For each service behind these entries, give me these three lines. Group entries that belong to the same service.\n"
@@ -1852,150 +1984,18 @@ msgid ""
 "If you cannot tell what an entry is, say so instead of guessing. Write the purpose in the language %s."
 msgstr ""
 
-#. translators: %s: setting key
-#: includes/Settings.php:188
-#, php-format
-msgid "The silvertrail_settings filter cannot set \"%s\"."
-msgstr ""
-
-#. translators: 1: setting key, 2: the value used instead
-#: includes/Settings.php:193
-#, php-format
-msgid "The silvertrail_settings filter returned an invalid \"%1$s\", so Silvertrail uses %2$s."
-msgstr ""
-
-#: includes/Texts.php:35
-#: includes/Texts.php:55
-#: blocks/editor.js:3
-msgid "Privacy settings"
-msgstr ""
-
-#: includes/Texts.php:36
-msgid "We use cookies and similar technologies. Some are needed for this site to work. Everything else only runs if you agree."
-msgstr ""
-
-#: includes/Texts.php:37
-msgid "Accept all"
-msgstr ""
-
-#: includes/Texts.php:38
-msgid "Only essential"
-msgstr ""
-
-#: includes/Texts.php:39
-msgid "Choose"
-msgstr ""
-
-#: includes/Texts.php:40
-msgid "Choose what may run on this site. You can change it at any time."
-msgstr ""
-
-#: includes/Texts.php:41
-msgid "Save choices"
-msgstr ""
-
-#: includes/Texts.php:42
-msgid "Close"
-msgstr ""
-
-#: includes/Texts.php:43
-msgid "Provider"
-msgstr ""
-
-#: includes/Texts.php:44
-msgid "Purpose"
-msgstr ""
-
-#: includes/Texts.php:45
-msgid "Cookies"
-msgstr ""
-
-#: includes/Texts.php:46
-msgid "Lifetime"
-msgstr ""
-
-#: includes/Texts.php:49
-msgid "Imprint"
-msgstr ""
-
-#. translators: %s: service name
-#: includes/Texts.php:51
-#, php-format
-msgid "This content comes from %s. Loading it tells them about your visit."
-msgstr ""
-
-#: includes/Texts.php:52
-msgid "Load content"
-msgstr ""
-
-#. translators: %s: service name
-#: includes/Texts.php:54
-#, php-format
-msgid "Always allow %s"
-msgstr ""
-
-#: includes/Texts.php:56
-msgid "Your browser sends Global Privacy Control, so only essential services run unless you allow more here."
-msgstr ""
-
-#: includes/Texts.php:57
-msgid "Loaded on this page"
-msgstr ""
-
-#: includes/Texts.php:58
-msgid "Held back on this page"
-msgstr ""
-
-#: includes/Texts.php:59
-msgid "not listed here"
-msgstr ""
-
-#: includes/Texts.php:60
-msgid "Nothing from other sites."
-msgstr ""
-
-#. translators: 1: where the translation comes from, 2: what is wrong
-#: includes/Texts.php:91
-#, php-format
-msgid "The Silvertrail translation from %1$s: %2$s"
-msgstr ""
-
-#. translators: %s: file path
-#: includes/Texts.php:140
-#, php-format
-msgid "The Silvertrail translation %s is not a JSON object."
-msgstr ""
-
-#. translators: %s: text key
-#: includes/Texts.php:162
-#, php-format
-msgid "%s is not a Silvertrail text."
-msgstr ""
-
-#. translators: %s: text key
-#: includes/Texts.php:167
-#, php-format
-msgid "%s must be a string."
-msgstr ""
-
-#. translators: %s: text key
-#: includes/Texts.php:175
-#, php-format
-msgid "%s needs exactly one %%s where the service name goes, and no other %% sign."
-msgstr ""
-
-#: includes/WebMcp.php:85
+#: includes/WebMcp.php:87
 msgid "Silvertrail cannot read a WebMCP trial token, so it cannot tell when the token expires."
 msgstr ""
 
 #. translators: 1: origin of the token, 2: date
-#: includes/WebMcp.php:89
+#: includes/WebMcp.php:91
 #, php-format
 msgid "The WebMCP trial token for %1$s expired on %2$s. Renew it or remove it."
 msgstr ""
 
 #. translators: 1: origin of the token, 2: origin of this site
-#: includes/WebMcp.php:93
+#: includes/WebMcp.php:95
 #, php-format
 msgid "The WebMCP trial token is for %1$s, not for this site at %2$s."
 msgstr ""
