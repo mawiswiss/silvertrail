@@ -18,6 +18,7 @@ use Silvertrail\Kirby\KirbyHost;
 use Silvertrail\Kirby\LeakCheck;
 use Silvertrail\Kirby\Output;
 use Silvertrail\Kirby\Records;
+use Silvertrail\Kirby\StylingBrief;
 use Silvertrail\Kirby\Visitor;
 
 const SILVERTRAIL_CORE = true;
@@ -220,6 +221,16 @@ Kirby::plugin(
 					$cli->out( 'This reads the HTML only, so it cannot see what scripts load once they run. The Leak check in a browser can: ' . rtrim( $kirby->url( 'index' ), '/' ) . '/silvertrail/leak-check' );
 					if ( 0 === $total ) {
 						$cli->success( 'Nothing in the HTML loads from another host before consent.' );
+					}
+				},
+			),
+			'silvertrail:styling-brief' => array(
+				'description' => 'Prints a brief for an AI to write site/silvertrail/silvertrail.css. Add what you want at its end.',
+				'args'        => array(),
+				'command'     => function ( $cli ): void {
+					$host = Core::host();
+					if ( $host instanceof KirbyHost ) {
+						$cli->out( ( new StylingBrief( $host, new Output( $cli->kirby(), $host ) ) )->text() );
 					}
 				},
 			),

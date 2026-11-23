@@ -10,5 +10,6 @@ rsync -a --exclude tests --exclude demo --exclude playwright.config.js --exclude
 rsync -a core/src core/LICENSE "$out/core/"
 cp assets/silvertrail.js assets/silvertrail.css assets/webmcp.js assets/scan-findings.js assets/scan.js assets/admin.css "$out/assets/"
 rsync -a testing/ "$out/testing/"
+mkdir -p "$out/docs" && cp docs/styling.md "$out/docs/"
 cp templates/banner.php templates/embed.php templates/reopen-button.php "$out/templates/"
 echo "Built $out"

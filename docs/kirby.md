@@ -131,7 +131,7 @@ Silvertrail's filters are Kirby hooks. Each one gets the value under the name sh
 
 ## Change the look and the texts
 
-The stylesheet uses the same custom properties as in WordPress, listed in [Styling](styling.md). The `design` option sets them, and the `silvertrail.design` hook changes them, as the design filter does in WordPress: Silvertrail picks a readable text colour for a new accent, and a dark background makes the banner dark unless `appearance` says otherwise. The site's own CSS can set them too. To change the markup, copy `templates/banner.php`, `templates/embed.php` or `templates/reopen-button.php` from the plugin to `site/silvertrail/` and keep every `data-silvertrail-*` attribute.
+The stylesheet uses the same custom properties as in WordPress, listed in [Styling](styling.md). The `design` option sets them, and the `silvertrail.design` hook changes them, as the design filter does in WordPress: Silvertrail picks a readable text colour for a new accent, and a dark background makes the banner dark unless `appearance` says otherwise. The site's own CSS can set them too, or `site/silvertrail/silvertrail.css`, which Silvertrail prints after its own styles, so a rule with the same selector wins. With `load_css` off, that file is the whole stylesheet. `kirby silvertrail:styling-brief` prints a brief for an AI to write the file, with this site's layout, tokens and current file. Add what you want at its end. To change the markup, copy `templates/banner.php`, `templates/embed.php` or `templates/reopen-button.php` from the plugin to `site/silvertrail/` and keep every `data-silvertrail-*` attribute.
 
 The banner speaks English and German. For another language, or other words, put a translation into `site/silvertrail/texts-{language}.json` or `site/silvertrail/texts.json`, with the keys from [Texts](texts.md).
 
@@ -164,13 +164,14 @@ With [Kirby CLI](https://github.com/getkirby/cli) installed:
 | `kirby silvertrail:validate` | Lists what the config gets wrong, or says it is fine. |
 | `kirby silvertrail:services` | Lists the services with their group, consent and hosts. |
 | `kirby silvertrail:settings` | Lists every setting with its value and its source: `code`, `panel` or `default`. |
+| `kirby silvertrail:styling-brief` | Prints a brief for an AI to write `site/silvertrail/silvertrail.css`. |
 | `kirby silvertrail:html-check` | Lists what the HTML of each page loads from other hosts before consent, without running JavaScript. |
 | `kirby silvertrail:records export --file=records.csv` | Exports the consent records as CSV, to the standard output without `--file`. |
 | `kirby silvertrail:records prune` | Drops the records past `retention_days` at once. |
 
 ## What the Kirby plugin leaves out
 
-Write with AI is WordPress only, because Kirby has no AI client of its own. Kirby has no theme.json, so the design comes from the `design` option instead. The WP Consent API exists only in WordPress.
+Write with AI is WordPress only, because Kirby has no AI client of its own. `kirby silvertrail:styling-brief` hands the same brief to an agent instead. Kirby has no theme.json, so the design comes from the `design` option instead. The WP Consent API exists only in WordPress.
 
 ## Free, with an honour licence
 
