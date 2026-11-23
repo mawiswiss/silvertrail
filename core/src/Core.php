@@ -11,6 +11,8 @@ use LogicException;
 
 final class Core {
 
+	public const LICENSE_URL = 'https://marcwieland.name/support/';
+
 	private static ?Host $host = null;
 
 	public static function boot( Host $host ): void {
@@ -22,5 +24,12 @@ final class Core {
 			throw new LogicException( 'Call Silvertrail\Core\Core::boot() with a Host first.' );
 		}
 		return self::$host;
+	}
+
+	/**
+	 * The one sentence that asks for the honour licence, shown with LICENSE_URL.
+	 */
+	public static function license(): string {
+		return __( 'Silvertrail is free. When you are paid to put it on a client’s site, consider supporting its development with a site license.', 'silvertrail' );
 	}
 }

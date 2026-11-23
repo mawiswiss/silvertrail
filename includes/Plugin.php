@@ -7,6 +7,7 @@ declare(strict_types=1);
 
 namespace Silvertrail;
 
+use Silvertrail\Core\Core;
 use Silvertrail\Core\Settings;
 use WP_CLI;
 
@@ -91,6 +92,6 @@ final class Plugin {
 	}
 
 	public static function license(): string {
-		return __( 'Silvertrail is free. When you are paid to put it on a client’s site, consider supporting its development with a site license.', 'silvertrail' );
+		return Core::license();
 	}
 }

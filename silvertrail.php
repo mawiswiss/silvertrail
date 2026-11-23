@@ -19,9 +19,8 @@ declare(strict_types=1);
 
 defined( 'ABSPATH' ) || exit;
 
-const SILVERTRAIL_VERSION     = '1.4.1';
-const SILVERTRAIL_FILE        = __FILE__;
-const SILVERTRAIL_LICENSE_URL = 'https://marcwieland.name/support/';
+const SILVERTRAIL_VERSION = '1.4.1';
+const SILVERTRAIL_FILE    = __FILE__;
 
 spl_autoload_register(
 	static function ( string $class_name ): void {
@@ -37,6 +36,8 @@ spl_autoload_register(
 		}
 	}
 );
+
+const SILVERTRAIL_LICENSE_URL = Silvertrail\Core\Core::LICENSE_URL;
 
 require __DIR__ . '/core/src/functions.php';
 require __DIR__ . '/includes/functions.php';
