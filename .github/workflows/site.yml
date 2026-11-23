@@ -10,6 +10,7 @@ permissions:
 
 jobs:
   deploy:
+    if: ${{ github.event_name != 'release' || !startsWith(github.event.release.tag_name, 'kirby-') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
