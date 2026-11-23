@@ -99,9 +99,6 @@ final class Panel {
 		'google-ads'         => 'google',
 		'linkedin-insight'   => 'linkedin',
 		'meta-pixel'         => 'facebook',
-		'youtube'            => 'youtube',
-		'vimeo'              => 'vimeo',
-		'google-maps'        => 'map',
 	);
 
 	private const LONG_TEXTS = array( 'intro', 'preferences_intro', 'embed_text', 'gpc' );
@@ -207,7 +204,7 @@ final class Panel {
 					'sections' => array(
 						'silvertrail_banner'   => $this->section( 'Banner', 'How the banner looks and behaves. An empty choice keeps the default, which shows in grey or in the help below it.', $this->banner() ),
 						'silvertrail_trackers' => $this->section( 'Trackers', 'Enter an ID to turn a tracker on. Silvertrail prints the provider’s official tag and holds it back until the visitor agrees. Clear the ID to turn the tracker off.', $this->trackers() ),
-						'silvertrail_embeds'   => $this->section( 'Embeds', 'Videos and maps from these services wait behind a placeholder until the visitor agrees. All three are on by default, and a service the site never embeds costs nothing.', $this->embeds() ),
+						'silvertrail_embeds'   => $this->section( 'Embeds', 'Videos and maps from these services wait behind a placeholder until the visitor agrees. A service the site never embeds costs nothing.', $this->embeds() ),
 						'silvertrail_consent'  => $this->section( 'Consent', 'How long a choice lasts, and what else Silvertrail does with it.', $this->consent() ),
 						'silvertrail_wording'  => $this->section( 'Texts', 'Every text of the banner, in each language. An empty field keeps the text shown in grey.', $this->texts() ),
 					),
@@ -323,9 +320,8 @@ final class Panel {
 				'width'       => '1/2',
 			);
 			if ( $this->locked( $id ) ) {
-				$tag_id            = Config::get()['services'][ $id ]['tag_id'] ?? '';
-				$field['disabled'] = true;
-				$field['help']     = 'Set in code: ' . ( '' === $tag_id ? 'off' : $tag_id ) . '.';
+				$tag_id = (string) ( Config::get()['services'][ $id ]['tag_id'] ?? '' );
+				$field  = self::locked_to( $field, $tag_id, '' === $tag_id ? 'Off, set in code.' : 'Set in code.' );
 				unset( $field['placeholder'] );
 			}
 			$fields[ self::FIELD . self::preset( $id ) ] = $field;
@@ -343,25 +339,13 @@ final class Panel {
 				continue;
 			}
 			$fields[ self::FIELD . self::preset( $id ) ] = array(
-				'type'      => 'toggles',
-				'label'     => $preset['service']['name'],
-				'options'   => array(
-					array(
-						'value' => 'true',
-						'text'  => 'On',
-						'icon'  => self::ICONS[ $id ] ?? 'check',
-					),
-					array(
-						'value' => 'false',
-						'text'  => 'Off',
-						'icon'  => 'cancel',
-					),
-				),
-				'reset'     => true,
+				'type'      => 'silvertrail-toggle',
+				'label'     => '',
+				'text'      => $preset['service']['name'],
+				'shown'     => isset( Config::get()['services'][ $id ] ),
 				'disabled'  => $this->locked( $id ),
-				'help'      => $this->locked( $id ) ? 'Set in code: ' . ( isset( Config::get()['services'][ $id ] ) ? 'on' : 'off' ) . '.' : '',
+				'help'      => $this->locked( $id ) ? 'Set in code.' : '',
 				'translate' => false,
-				'width'     => '1/3',
 			);
 		}
 		return $fields;
@@ -457,33 +441,36 @@ final class Panel {
 	private function setting( string $key, array $field ): array {
 		$field['translate'] = false;
 		$in_code            = array_key_exists( $key, Settings::defaults() ) ? Settings::in_code( $key ) : null !== $this->host->setting( $key );
-		if ( $in_code ) {
-			$field['disabled'] = true;
-			$field['help']     = 'Set in code: ' . $this->current( $key ) . '.';
+		if ( ! $in_code ) {
+			return $field;
 		}
-		return $field;
+		if ( 'pages' === $field['type'] ) {
+			$field['disabled'] = true;
+			$field['help']     = 'Set in code: ' . ( 'privacy' === $key ? $this->host->privacy_url() : $this->host->imprint_url() ) . '.';
+			return $field;
+		}
+		$value = 'revision' === $key ? Config::revision() : Settings::get( $key );
+		if ( isset( self::SWITCHES[ $key ] ) ) {
+			$value = $value ? 'true' : 'false';
+		} elseif ( 'require_choice' === $key ) {
+			$value = $value ? 'yes' : 'no';
+		}
+		return self::locked_to( $field, is_int( $value ) ? $value : (string) $value, 'Set in code.' );
 	}
 
 	/**
-	 * What code set, in the words of the tab, because a locked field still shows what the tab saved.
+	 * A field of the types in fields.php, which shows the value from code and cannot change it.
+	 *
+	 * @param array<string, mixed> $field
+	 * @return array<string, mixed>
 	 */
-	private function current( string $key ): string {
-		$value = match ( $key ) {
-			'revision' => (string) Config::revision(),
-			'privacy'  => $this->host->privacy_url(),
-			'imprint'  => $this->host->imprint_url(),
-			default    => Settings::get( $key ),
-		};
-		if ( isset( self::SWITCHES[ $key ] ) ) {
-			return strtolower( $value ? self::SWITCHES[ $key ][2] : self::SWITCHES[ $key ][3] );
-		}
-		if ( 'require_choice' === $key ) {
-			$value = $value ? 'yes' : 'no';
-		}
-		if ( isset( self::CHOICES[ $key ] ) ) {
-			return strtolower( self::CHOICES[ $key ][2][ (string) $value ][0] ?? (string) $value );
-		}
-		return is_scalar( $value ) ? (string) $value : '';
+	private static function locked_to( array $field, int|string $value, string $help ): array {
+		return array(
+			'type'     => 'silvertrail-' . $field['type'],
+			'shown'    => $value,
+			'disabled' => true,
+			'help'     => $help,
+		) + $field;
 	}
 
 	/**
@@ -494,8 +481,6 @@ final class Panel {
 	}
 
 	/**
-	 * Two buttons rather than a toggle, because a toggle shows off until someone saves it, even where the default is on.
-	 *
 	 * @return array<string, mixed>
 	 */
 	private function switch( string $key, string $width ): array {

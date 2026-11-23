@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Silvertrail\Kirby\Tests;
 
+use Kirby\Api\Controller\Changes;
 use Kirby\Cms\Blueprint;
 use Silvertrail\Core\Config;
 use Silvertrail\Core\Settings;
@@ -75,10 +76,46 @@ final class PanelTest extends TestCase {
 
 		$fields = self::fields();
 		$this->assertTrue( $fields['silvertrail_layout']['disabled'] ?? false );
+		$this->assertSame( 'bar', $fields['silvertrail_layout']['shown'] );
 		$this->assertTrue( $fields['silvertrail_google_analytics']['disabled'] );
-		$this->assertSame( 'Set in code: G-CODE1.', $fields['silvertrail_google_analytics']['help'] );
+		$this->assertSame( 'G-CODE1', $fields['silvertrail_google_analytics']['shown'] );
 		$this->assertFalse( $fields['silvertrail_youtube']['disabled'] );
 		$this->assertArrayNotHasKey( 'disabled', $fields['silvertrail_bar_position'] );
+		$this->assertSame( 'toggles', $fields['silvertrail_bar_position']['type'], 'A field the config leaves alone stays a plain Kirby field.' );
+	}
+
+	public function test_a_locked_field_shows_the_code_value_and_keeps_the_stored_one(): void {
+		$app = $this->app(
+			array(
+				'blueprints' => array( 'site' => array( 'tabs' => array( 'silvertrail' => array( 'extends' => 'silvertrail/tab' ) ) ) ),
+				'site'       => array(
+					'content' => array(
+						'silvertrail_layout'           => 'box',
+						'silvertrail_google_analytics' => 'G-PANEL1',
+						'silvertrail_vimeo'            => 'false',
+					),
+				),
+				'options' => array(
+					'mawiswiss.silvertrail' => array(
+						'layout'   => 'bar',
+						'revision' => 4,
+						'services' => array( 'google-analytics' => array( 'tag_id' => 'G-CODE1' ) ),
+					),
+				),
+			)
+		);
+
+		$shown = $app->site()->panel()->versions()['latest'];
+		$this->assertSame( 'bar', $shown['silvertrail_layout'] );
+		$this->assertSame( 'G-CODE1', $shown['silvertrail_google_analytics'] );
+		$this->assertEquals( 4, $shown['silvertrail_revision'] );
+		$this->assertTrue( $shown['silvertrail_youtube'], 'An embed nobody saved shows that it is on.' );
+		$this->assertFalse( $shown['silvertrail_vimeo'] );
+
+		$app->impersonate( 'kirby', static fn() => Changes::publish( $app->site(), array( 'silvertrail_layout' => 'modal' ) ) );
+		$content = $app->site()->content();
+		$this->assertSame( 'box', $content->get( 'silvertrail_layout' )->value(), 'Saving neither takes the edit nor writes the code value.' );
+		$this->assertSame( 'G-PANEL1', $content->get( 'silvertrail_google_analytics' )->value() );
 	}
 
 	public function test_settings_and_presets_from_hooks_are_locked_too(): void {
@@ -103,7 +140,8 @@ final class PanelTest extends TestCase {
 		$this->assertTrue( $fields['silvertrail_layout']['disabled'] ?? false );
 		$this->assertTrue( $fields['silvertrail_meta_pixel']['disabled'] );
 		$this->assertTrue( $fields['silvertrail_vimeo']['disabled'], 'A preset code removes is locked as well.' );
-		$this->assertSame( 'Set in code: off.', $fields['silvertrail_vimeo']['help'] );
+		$this->assertFalse( $fields['silvertrail_vimeo']['shown'] );
+		$this->assertSame( 'box', $fields['silvertrail_layout']['shown'] );
 		$this->assertFalse( $fields['silvertrail_youtube']['disabled'] );
 		$this->assertArrayNotHasKey( 'disabled', $fields['silvertrail_appearance'] );
 	}

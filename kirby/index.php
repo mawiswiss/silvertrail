@@ -107,6 +107,7 @@ Kirby::plugin(
 				},
 			),
 		),
+		'fields'     => require __DIR__ . '/fields.php',
 		'blueprints' => array(
 			'silvertrail/tab' => function (): array {
 				$host = Core::host();
