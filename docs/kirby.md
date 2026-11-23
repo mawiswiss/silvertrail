@@ -95,7 +95,7 @@ After a page renders, Silvertrail goes through its `<script>` and `<iframe>` tag
 
 - An iframe whose `src` matches a service's `hosts` goes into a placeholder, as in WordPress. Kirby's `(video:)` tag is covered too.
 
-Scripts of essential and exempt services, and scripts with another type, such as JSON-LD, stay as they are. Kirby's page cache keeps the finished page, so a cached page waits for consent too. The banner and the scripts are the same as in WordPress, so [the JavaScript API](api.md) and [Google Consent Mode](consent-signals.md) work unchanged.
+Scripts of essential and exempt services, and scripts with another type, such as JSON-LD, stay as they are. Kirby's page cache keeps the finished page, so a cached page waits for consent too. Empty it after updating Silvertrail, because a cached page still links to the old script, which Kirby no longer serves. The banner and the scripts are the same as in WordPress, so [the JavaScript API](api.md) and [Google Consent Mode](consent-signals.md) work unchanged.
 
 ## Reopen the settings
 
