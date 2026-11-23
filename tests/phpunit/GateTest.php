@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Silvertrail\Tests;
 
 use Silvertrail\Core\Config;
+use Silvertrail\Core\Gate;
 use Silvertrail\EmbedGate;
 use Silvertrail\Frontend;
 use WP_HTML_Tag_Processor;
@@ -219,5 +220,41 @@ final class GateTest extends WP_UnitTestCase {
 			}
 		}
 		$this->fail( "No script with id {$id}." );
+	}
+
+	/**
+	 * Kirby and other hosts without embed hooks use core's gate. It must build what WordPress builds.
+	 *
+	 * @dataProvider embeds
+	 */
+	public function test_core_builds_the_same_placeholder( string $iframe ): void {
+		add_filter(
+			'silvertrail_embed_actions',
+			static fn(): array => array(
+				array(
+					'label' => 'All media',
+					'grant' => array( 'external-media' ),
+				),
+				array(
+					'label' => 'Settings',
+					'open'  => true,
+				),
+			)
+		);
+
+		$this->assertSame( EmbedGate::wrap( $iframe, 'video' ), Gate::wrap( $iframe, 'video', Frontend::appearance() ) );
+	}
+
+	/**
+	 * @return array<string, array{string}>
+	 */
+	public static function embeds(): array {
+		return array(
+			'attributes'   => array( '<iframe title="A" width="500" height="281" src="https://video.example.test/1" allowfullscreen></iframe>' ),
+			'style'        => array( '<iframe src="https://video.example.test/2" width="600" height="400" style="border:0;width:100%" loading="lazy"></iframe>' ),
+			'aspect ratio' => array( "<iframe src='https://video.example.test/3' style='aspect-ratio: 16 / 9; width: 40rem'></iframe>" ),
+			'no size'      => array( '<IFRAME SRC="https://video.example.test/4"></IFRAME>' ),
+			'two iframes'  => array( '<figure><iframe src="https://video.example.test/5" width="50%"></iframe><iframe src="https://video.example.test/6"></iframe></figure>' ),
+		);
 	}
 }
