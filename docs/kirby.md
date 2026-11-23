@@ -66,7 +66,7 @@ return [
 | `privacy` | `''` | The privacy policy, as a page ID or a URL. The banner links to it, and Silvertrail's own service names it. Without it, the page picked in the Panel counts. |
 | `imprint` | `''` | The imprint, as a page ID or a URL. Without it, the page picked in the Panel counts. |
 | `locale` | `'en'` | The language of a site without Kirby languages. A multi-language site uses the current language. |
-| `gpcSince` | none | The date Global Privacy Control applies from, as `YYYY-MM-DD`, for `/.well-known/gpc.json`. |
+| `gpc_since` | none | The date Global Privacy Control applies from, as `YYYY-MM-DD`, for `/.well-known/gpc.json`. |
 | `records_root` | `site/logs/silvertrail` | The folder that keeps the consent records. |
 | `design` | `[]` | Design tokens by name, as in [the design filter](styling.md), such as `['background' => '#101820', 'accent' => '#ffcc00']`. |
 
@@ -171,7 +171,7 @@ With [Kirby CLI](https://github.com/getkirby/cli) installed:
 
 ## What the Kirby plugin leaves out
 
-Write with AI is WordPress only, because Kirby has no AI client of its own. `kirby silvertrail:styling-brief` hands the same brief to an agent instead. Kirby has no theme.json, so the design comes from the `design` option instead. The WP Consent API exists only in WordPress.
+Write with AI is WordPress only, because Kirby has no AI client of its own. `kirby silvertrail:styling-brief` hands the same brief to an agent. Kirby has no theme.json, so the `design` option takes its place. The WP Consent API exists only in WordPress.
 
 ## Free, with an honour licence
 

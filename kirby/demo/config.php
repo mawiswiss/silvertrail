@@ -11,7 +11,7 @@ return array(
 	'mawiswiss.silvertrail' => array(
 		'layout'   => 'modal',
 		'privacy'  => 'https://example.com/privacy',
-		'gpcSince' => '2026-11-23',
+		'gpc_since' => '2026-11-23',
 		'services' => array(
 			'google-analytics' => array( 'tag_id' => 'G-SAMPLE0001' ),
 			'confetti'         => array(

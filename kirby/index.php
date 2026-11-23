@@ -99,7 +99,7 @@ Kirby::plugin(
 						return $this->next();
 					}
 					$resource = array( 'gpc' => true );
-					$since    = kirby()->option( KirbyHost::PREFIX . '.gpcSince' );
+					$since    = kirby()->option( KirbyHost::PREFIX . '.gpc_since' );
 					if ( is_string( $since ) && 1 === preg_match( '/^\d{4}-\d{2}-\d{2}$/', $since ) ) {
 						$resource['lastUpdate'] = $since;
 					}

@@ -14,7 +14,7 @@
 - `core/` is the part every CMS shares: services, consent, texts, settings and the banner's data. It is MIT licensed and calls only PHP and the `Host` interface, which each CMS implements. A class moves into core only when it then calls nothing else, and `core/phpstan.neon.dist` loads no WordPress stubs, so a WordPress call there fails `composer analyse`.
 - The WordPress plugin is the repository root, GPL-2.0-or-later, with `includes/WordPressHost.php` as its host. Hooks, the admin, the shell, abilities, records and the leak check stay WordPress code.
 - `templates/` and `assets/` are shared, and the WordPress paths stay as `docs/` names them.
-- `kirby/` is the Kirby plugin, MIT, with `KirbyHost` as its host. `scripts/build-kirby.sh` builds it with core, the assets and the shared templates into `build/silvertrail-kirby`, and `scripts/kirby-demo.sh` serves it in Kirby's Plainkit on http://127.0.0.1:8895. `npx playwright test -c kirby/playwright.config.js` tests it there.
+- `kirby/` is the Kirby plugin, MIT, with `KirbyHost` as its host. `scripts/build-kirby.sh` builds it with core, the assets and the shared templates into `build/silvertrail-kirby`, and `scripts/kirby-demo.sh` serves it in Kirby's Plainkit on http://127.0.0.1:8895. `composer test:kirby` sets that site up and runs the Kirby PHPUnit suite against Kirby itself, and `npx playwright test -c kirby/playwright.config.js` tests it in a browser. Every host passes the shared contract in `core/tests/HostContract.php`.
 
 ## Conventions
 
@@ -35,4 +35,4 @@
 
 ## Quality Assurance
 
-Run `composer lint`, `composer analyse`, `composer test:core`, `npm run test:php` and `npx playwright test` before every commit. The last two need `npx wp-env start`. A change to `core/`, `kirby/`, `assets/` or the shared templates also runs `npx playwright test -c kirby/playwright.config.js`.
+Run `composer lint`, `composer analyse`, `composer test:core`, `npm run test:php` and `npx playwright test` before every commit. The last two need `npx wp-env start`. A change to `core/`, `kirby/`, `assets/` or the shared templates also runs `composer test:kirby` and `npx playwright test -c kirby/playwright.config.js`.

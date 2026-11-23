@@ -26,7 +26,7 @@ return [
 ];
 ```
 
-Put `<?php snippet('silvertrail/reopen') ?>` in the footer, so visitors can change their choice. Run `kirby silvertrail:validate` to check the config.
+Add `silvertrail: extends: silvertrail/tab` to the tabs of `site/blueprints/site.yml`, and editors pick the layout, the presets and the texts in the Panel, while the config still wins. Put `<?php snippet('silvertrail/reopen') ?>` in the footer, so visitors can change their choice. Run `kirby silvertrail:validate` to check the config, and open `/silvertrail/leak-check` from the Panel to see what loads before consent.
 
 The [documentation](https://silvertrail.marcwieland.name/docs/kirby/) covers every option, the hooks and how scripts and embeds are held back.
 
