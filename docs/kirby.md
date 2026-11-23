@@ -30,7 +30,15 @@ tabs:
     extends: silvertrail/tab
 ```
 
-The tab holds the decisions: whether Silvertrail runs, the layout and colours, the floating button, the privacy and imprint pages, which presets are on with their IDs, the revision, how long a choice lasts, Global Privacy Control, the trail, consent records, WebMCP and every text in each language. A field left empty keeps its default, which its help names. A setting the config sets is locked in the tab and marked "Set in code", because the config wins. The side column lists the services, any mistake in the config, a link to the Leak check and the honour licence.
+The tab holds the decisions, in five sections that each start with a short introduction:
+
+- **Banner:** whether Silvertrail runs, light or dark, the layout, whether a visitor must choose first, the floating button, and the privacy and imprint pages.
+- **Trackers:** one field per tracker preset. Its ID turns the tracker on, and an empty field leaves it off.
+- **Embeds:** YouTube, Vimeo and Google Maps, each on or off.
+- **Consent:** the revision, how long a choice lasts, Global Privacy Control, the trail, consent records and WebMCP.
+- **Texts:** every text of the banner, in each language.
+
+A field left empty keeps its default, which its help names. No field shows or hides another, so nothing moves while an editor works. A setting the config sets is locked in the tab, and its help shows the value from code, because the config wins. Cards at the top count the services, say whether and how the banner shows, count the mistakes in the config and link to the Leak check. The side column lists those mistakes, the services by group and the honour licence.
 
 Kirby empties its page cache when the tab is saved, so the next visitor gets the change.
 

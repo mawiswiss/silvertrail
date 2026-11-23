@@ -21,8 +21,8 @@ final class PanelTest extends TestCase {
 						'silvertrail_records'             => 'false',
 						'silvertrail_trail'               => 'false',
 						'silvertrail_expiry_months'       => '3',
-						'silvertrail_google_analytics'    => 'true',
-						'silvertrail_google_analytics_id' => 'G-PANEL1',
+						'silvertrail_google_analytics'    => 'G-PANEL1',
+						'silvertrail_google_ads'          => 'false',
 						'silvertrail_youtube'             => 'false',
 						'silvertrail_texts'               => "accept_all: Sure\nintro: ''\n",
 					),
@@ -40,6 +40,7 @@ final class PanelTest extends TestCase {
 
 		$services = Config::get()['services'];
 		$this->assertSame( 'G-PANEL1', $services['google-analytics']['tag_id'] );
+		$this->assertArrayNotHasKey( 'google-ads', $services, 'Anything but a valid ID leaves a tracker off.' );
 		$this->assertArrayNotHasKey( 'youtube', $services );
 		$this->assertArrayHasKey( 'vimeo', $services );
 
@@ -53,7 +54,7 @@ final class PanelTest extends TestCase {
 				'site'    => array(
 					'content' => array(
 						'silvertrail_layout'           => 'box',
-						'silvertrail_google_analytics' => 'true',
+						'silvertrail_google_analytics' => 'G-PANEL1',
 						'silvertrail_texts'            => "accept_all: From the Panel\n",
 					),
 				),
@@ -72,9 +73,10 @@ final class PanelTest extends TestCase {
 		$this->assertSame( 'G-CODE1', Config::get()['services']['google-analytics']['tag_id'] );
 		$this->assertSame( 'From the config', Texts::all()['accept_all'] );
 
-		$fields = Blueprint::find( 'silvertrail/tab' )['columns'][0]['sections']['silvertrail_settings']['fields'];
+		$fields = self::fields();
 		$this->assertTrue( $fields['silvertrail_layout']['disabled'] ?? false );
 		$this->assertTrue( $fields['silvertrail_google_analytics']['disabled'] );
+		$this->assertSame( 'Set in code: G-CODE1.', $fields['silvertrail_google_analytics']['help'] );
 		$this->assertFalse( $fields['silvertrail_youtube']['disabled'] );
 		$this->assertArrayNotHasKey( 'disabled', $fields['silvertrail_bar_position'] );
 	}
@@ -97,10 +99,11 @@ final class PanelTest extends TestCase {
 			)
 		);
 
-		$fields = Blueprint::find( 'silvertrail/tab' )['columns'][0]['sections']['silvertrail_settings']['fields'];
+		$fields = self::fields();
 		$this->assertTrue( $fields['silvertrail_layout']['disabled'] ?? false );
 		$this->assertTrue( $fields['silvertrail_meta_pixel']['disabled'] );
 		$this->assertTrue( $fields['silvertrail_vimeo']['disabled'], 'A preset code removes is locked as well.' );
+		$this->assertSame( 'Set in code: off.', $fields['silvertrail_vimeo']['help'] );
 		$this->assertFalse( $fields['silvertrail_youtube']['disabled'] );
 		$this->assertArrayNotHasKey( 'disabled', $fields['silvertrail_appearance'] );
 	}
@@ -186,12 +189,17 @@ final class PanelTest extends TestCase {
 			)
 		);
 
-		$status = Blueprint::find( 'silvertrail/tab' )['columns'][1]['sections']['silvertrail_status']['fields']['silvertrail_status'];
-		$this->assertSame( 'notice', $status['theme'] );
-		$this->assertStringContainsString( '**External media:** YouTube, Vimeo, Google Maps', $status['text'] );
-		$this->assertStringContainsString( 'Skipped the service "broken"', $status['text'] );
-		$this->assertStringContainsString( '/silvertrail/leak-check', $status['text'] );
-		$this->assertStringContainsString( 'Silvertrail is free.', $status['text'] );
+		$tab     = Blueprint::find( 'silvertrail/tab' );
+		$reports = array_column( $tab['columns'][0]['sections']['silvertrail_overview']['reports'], null, 'label' );
+		$fields  = self::fields();
+
+		$this->assertSame( '4', $reports['Services']['value'] );
+		$this->assertSame( '1 mistake', $reports['Config']['value'] );
+		$this->assertSame( 'negative', $reports['Config']['theme'] );
+		$this->assertSame( 'http://127.0.0.1:8895/silvertrail/leak-check', $reports['Leak check']['link'] );
+		$this->assertStringContainsString( 'Skipped the service "broken"', $fields['silvertrail_problems']['text'] );
+		$this->assertStringContainsString( '**External media**<br>YouTube, Vimeo, Google Maps', $fields['silvertrail_services_list']['text'] );
+		$this->assertStringContainsString( 'Silvertrail is free.', $fields['silvertrail_licence']['text'] );
 	}
 
 	public function test_a_panel_save_empties_the_page_cache(): void {
@@ -202,5 +210,29 @@ final class PanelTest extends TestCase {
 		$app->impersonate( 'kirby', static fn() => $app->site()->update( array( 'silvertrail_layout' => 'bar' ) ) );
 
 		$this->assertNull( $cache->get( 'home' ) );
+	}
+
+	public function test_no_field_shows_or_hides_another(): void {
+		$this->app();
+
+		foreach ( self::fields() as $name => $field ) {
+			$this->assertArrayNotHasKey( 'when', $field, "{$name} must not move other fields." );
+		}
+		$this->assertSame( 'text', self::fields()['silvertrail_meta_pixel']['type'], 'A tracker is one ID field.' );
+	}
+
+	/**
+	 * Every field of the tab, across its sections.
+	 *
+	 * @return array<string, array<string, mixed>>
+	 */
+	private static function fields(): array {
+		$fields = array();
+		foreach ( Blueprint::find( 'silvertrail/tab' )['columns'] as $column ) {
+			foreach ( $column['sections'] as $section ) {
+				$fields += $section['fields'] ?? array();
+			}
+		}
+		return $fields;
 	}
 }

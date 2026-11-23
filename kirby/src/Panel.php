@@ -14,45 +14,94 @@ use Silvertrail\Core\Texts;
 
 /**
  * The Silvertrail tab of the site blueprint, and what editors save in it. The config wins over the tab.
+ * No field shows or hides another, so nothing moves while an editor works in the tab.
  */
 final class Panel {
 
 	public const FIELD = 'silvertrail_';
 
+	/**
+	 * Setting => label, help, and value => button text and icon.
+	 */
 	private const CHOICES = array(
 		'layout'            => array(
-			'modal' => 'In the middle, over the page',
-			'box'   => 'Box in a corner',
-			'bar'   => 'Bar across the page',
-		),
-		'bar_position'      => array(
-			'top'    => 'Top',
-			'bottom' => 'Bottom',
-		),
-		'require_choice'    => array(
-			'yes' => 'Visitors choose before they go on',
-			'no'  => 'Visitors may close it without choosing',
+			'Layout',
+			'',
+			array(
+				'modal' => array( 'Middle', 'window' ),
+				'box'   => array( 'Corner', 'grid-bottom-right' ),
+				'bar'   => array( 'Bar', 'layout-bottom' ),
+			),
 		),
 		'appearance'        => array(
-			'light' => 'Light',
-			'dark'  => 'Dark',
+			'Colours',
+			'Without a choice, a dark background in the design option makes it dark.',
+			array(
+				'light' => array( 'Light', 'sun' ),
+				'dark'  => array( 'Dark', 'moon' ),
+			),
+		),
+		'bar_position'      => array(
+			'Bar position',
+			'Only for the bar.',
+			array(
+				'top'    => array( 'Top', 'layout-top' ),
+				'bottom' => array( 'Bottom', 'layout-bottom' ),
+			),
+		),
+		'require_choice'    => array(
+			'Closing',
+			'By default, only the banner in the middle asks for a choice first.',
+			array(
+				'yes' => array( 'Choice first', 'lock' ),
+				'no'  => array( 'May close', 'unlock' ),
+			),
 		),
 		'floating_button'   => array(
-			'never'  => 'Never',
-			'auto'   => 'When the page has no link to the privacy settings',
-			'always' => 'Always',
+			'Floating button',
+			'Auto leaves it out on pages with a link to the privacy settings.',
+			array(
+				'never'  => array( 'Never', 'cancel' ),
+				'auto'   => array( 'Auto', 'wand' ),
+				'always' => array( 'Always', 'check' ),
+			),
 		),
 		'floating_position' => array(
-			'left'  => 'Bottom left',
-			'right' => 'Bottom right',
+			'Button corner',
+			'',
+			array(
+				'left'  => array( 'Left', 'grid-bottom-left' ),
+				'right' => array( 'Right', 'grid-bottom-right' ),
+			),
 		),
 	);
 
-	private const SWITCHES = array( 'enabled', 'gpc', 'trail', 'records', 'webmcp' );
+	/**
+	 * Setting => label, help, the two button texts, and the default.
+	 */
+	private const SWITCHES = array(
+		'enabled' => array( 'Silvertrail', 'Off shows no banner and holds nothing back.', 'On', 'Off', true ),
+		'gpc'     => array( 'Global Privacy Control', 'Such a browser gets only essential services, without a banner.', 'Honour', 'Ignore', true ),
+		'trail'   => array( 'Trail', 'The settings list what a page loaded from other sites.', 'Show', 'Hide', true ),
+		'records' => array( 'Consent records', 'A random ID per browser, with no IP address.', 'Keep', 'Off', false ),
+		'webmcp'  => array( 'WebMCP', 'Tools for agents that work in the browser.', 'On', 'Off', true ),
+	);
 
 	private const NUMBERS = array(
-		'expiry_months'  => array( 1, 13 ),
-		'retention_days' => array( 30, 3650 ),
+		'revision'       => array( 'Revision', 'Raise it to ask every visitor again.', '', 1, null ),
+		'expiry_months'  => array( 'Ask again after', '', 'months', 1, 13 ),
+		'retention_days' => array( 'Keep records for', 'Only with records kept.', 'days', 30, 3650 ),
+	);
+
+	private const ICONS = array(
+		'google-tag-manager' => 'google',
+		'google-analytics'   => 'chart',
+		'google-ads'         => 'google',
+		'linkedin-insight'   => 'linkedin',
+		'meta-pixel'         => 'facebook',
+		'youtube'            => 'youtube',
+		'vimeo'              => 'vimeo',
+		'google-maps'        => 'map',
 	);
 
 	private const LONG_TEXTS = array( 'intro', 'preferences_intro', 'embed_text', 'gpc' );
@@ -68,19 +117,19 @@ final class Panel {
 	public function settings(): array {
 		$content  = $this->content( $this->kirby->defaultLanguage()?->code() );
 		$settings = array();
-		foreach ( self::SWITCHES as $key ) {
+		foreach ( array_keys( self::SWITCHES ) as $key ) {
 			$value = $this->value( $content, $key );
 			if ( null !== $value ) {
 				$settings[ $key ] = 'true' === $value;
 			}
 		}
-		foreach ( self::CHOICES as $key => $choices ) {
+		foreach ( self::CHOICES as $key => $choice ) {
 			$value = $this->value( $content, $key );
-			if ( null !== $value && isset( $choices[ $value ] ) ) {
+			if ( null !== $value && isset( $choice[2][ $value ] ) ) {
 				$settings[ $key ] = 'require_choice' === $key ? 'yes' === $value : $value;
 			}
 		}
-		foreach ( array_keys( self::NUMBERS ) as $key ) {
+		foreach ( array( 'expiry_months', 'retention_days' ) as $key ) {
 			$value = $this->value( $content, $key );
 			if ( null !== $value && is_numeric( $value ) ) {
 				$settings[ $key ] = (int) $value;
@@ -89,18 +138,16 @@ final class Panel {
 
 		$presets = array();
 		foreach ( Presets::all() as $id => $preset ) {
-			$entry = array();
-			$on    = $this->value( $content, self::preset( $id, false ) );
-			if ( null !== $on ) {
-				$entry['enabled'] = 'true' === $on;
+			$value = $this->value( $content, self::preset( $id ) );
+			if ( null === $value || ( isset( $preset['tag_id'] ) && 1 !== preg_match( '/' . $preset['tag_id']['pattern'] . '/', $value ) ) ) {
+				continue;
 			}
-			$tag_id = isset( $preset['tag_id'] ) ? $this->value( $content, self::preset( $id, false ) . '_id' ) : null;
-			if ( null !== $tag_id ) {
-				$entry['tag_id'] = $tag_id;
-			}
-			if ( array() !== $entry ) {
-				$presets[ $id ] = $entry;
-			}
+			$presets[ $id ] = isset( $preset['tag_id'] )
+				? array(
+					'enabled' => true,
+					'tag_id'  => $value,
+				)
+				: array( 'enabled' => 'true' === $value );
 		}
 		if ( array() !== $presets ) {
 			$settings['presets'] = $presets;
@@ -139,33 +186,38 @@ final class Panel {
 	 * @return array<string, mixed>
 	 */
 	public function tab(): array {
-		$status = $this->status();
+		$reports = $this->reports();
 		return array(
 			'label'   => 'Privacy',
 			'icon'    => 'shield',
 			'columns' => array(
 				array(
+					'width'    => '1/1',
+					'sections' => array(
+						'silvertrail_overview' => array(
+							'type'    => 'stats',
+							'label'   => 'Overview',
+							'size'    => 'small',
+							'reports' => $reports,
+						),
+					),
+				),
+				array(
 					'width'    => '2/3',
 					'sections' => array(
-						'silvertrail_settings' => array(
-							'type'   => 'fields',
-							'fields' => $this->fields(),
-						),
+						'silvertrail_banner'   => $this->section( 'Banner', 'How the banner looks and behaves. An empty choice keeps the default, which shows in grey or in the help below it.', $this->banner() ),
+						'silvertrail_trackers' => $this->section( 'Trackers', 'Enter an ID to turn a tracker on. Silvertrail prints the provider’s official tag and holds it back until the visitor agrees. Clear the ID to turn the tracker off.', $this->trackers() ),
+						'silvertrail_embeds'   => $this->section( 'Embeds', 'Videos and maps from these services wait behind a placeholder until the visitor agrees. All three are on by default, and a service the site never embeds costs nothing.', $this->embeds() ),
+						'silvertrail_consent'  => $this->section( 'Consent', 'How long a choice lasts, and what else Silvertrail does with it.', $this->consent() ),
+						'silvertrail_wording'  => $this->section( 'Texts', 'Every text of the banner, in each language. An empty field keeps the text shown in grey.', $this->texts() ),
 					),
 				),
 				array(
 					'width'    => '1/3',
 					'sections' => array(
-						'silvertrail_status' => array(
+						'silvertrail_about' => array(
 							'type'   => 'fields',
-							'fields' => array(
-								self::FIELD . 'status' => array(
-									'type'  => 'info',
-									'label' => 'Silvertrail',
-									'theme' => array() === KirbyHost::problems() ? 'positive' : 'notice',
-									'text'  => $status,
-								),
-							),
+							'fields' => $this->about(),
 						),
 					),
 				),
@@ -174,75 +226,166 @@ final class Panel {
 	}
 
 	/**
+	 * @return list<array<string, string>>
+	 */
+	private function reports(): array {
+		$services = Config::get()['services'];
+		Settings::all();
+		Texts::all();
+		$problems = count( KirbyHost::problems() );
+		$layout   = (string) Settings::get( 'layout' );
+		return array(
+			array(
+				'label' => 'Services',
+				'value' => (string) count( $services ),
+				'info'  => count( Config::consent_ids() ) . ' need consent',
+				'icon'  => 'shield',
+			),
+			array(
+				'label' => 'Banner',
+				'value' => Settings::get( 'enabled' ) ? ( Config::needs_banner() ? self::CHOICES['layout'][2][ $layout ][0] ?? 'Shown' : 'Not needed' ) : 'Off',
+				'info'  => Config::needs_banner() ? 'Asks every new visitor' : 'Only embeds ask, on their placeholder',
+				'icon'  => self::CHOICES['layout'][2][ $layout ][1] ?? 'window',
+			),
+			array(
+				'label' => 'Config',
+				'value' => 0 === $problems ? 'Fine' : $problems . ( 1 === $problems ? ' mistake' : ' mistakes' ),
+				'info'  => 0 === $problems ? 'Nothing to fix' : 'Listed on the right',
+				'theme' => 0 === $problems ? 'positive' : 'negative',
+				'icon'  => 0 === $problems ? 'check' : 'alert',
+			),
+			array(
+				'label' => 'Leak check',
+				'value' => 'Run it',
+				'info'  => 'What loads before consent',
+				'link'  => rtrim( $this->kirby->url( 'index' ), '/' ) . '/silvertrail/leak-check',
+				'icon'  => 'search',
+			),
+		);
+	}
+
+	/**
+	 * @param array<string, array<string, mixed>> $fields
+	 * @return array<string, mixed>
+	 */
+	private function section( string $title, string $intro, array $fields ): array {
+		$key = self::FIELD . strtolower( $title );
+		return array(
+			'type'   => 'fields',
+			'fields' => array(
+				$key . '_title' => array(
+					'type'  => 'headline',
+					'label' => $title,
+				),
+				$key . '_intro' => array(
+					'type'  => 'info',
+					'label' => '',
+					'theme' => 'none',
+					'text'  => $intro,
+				),
+			) + $fields,
+		);
+	}
+
+	/**
 	 * @return array<string, array<string, mixed>>
 	 */
-	private function fields(): array {
-		$fields = array(
-			self::FIELD . 'banner'            => array(
-				'type'  => 'headline',
-				'label' => 'Banner',
-			),
-			self::FIELD . 'enabled'           => $this->setting( 'enabled', self::switch( 'Silvertrail', 'On', 'Off: no banner, nothing held back', true ) ),
-			self::FIELD . 'layout'            => $this->choice( 'layout', 'Layout', 'In the middle' ),
-			self::FIELD . 'bar_position'      => $this->choice( 'bar_position', 'Bar position', 'Top' ) + array( 'when' => array( self::FIELD . 'layout' => 'bar' ) ),
-			self::FIELD . 'require_choice'    => $this->choice( 'require_choice', 'Closing', 'Only the banner in the middle needs a choice' ),
-			self::FIELD . 'appearance'        => $this->choice( 'appearance', 'Colours', 'Light' ),
-			self::FIELD . 'floating_button'   => $this->choice( 'floating_button', 'Floating button', 'Never' ),
-			self::FIELD . 'floating_position' => $this->choice( 'floating_position', 'Floating button position', 'Bottom left' ),
+	private function banner(): array {
+		return array(
+			self::FIELD . 'enabled'           => $this->switch( 'enabled', '1/2' ),
+			self::FIELD . 'appearance'        => $this->choice( 'appearance', '1/2' ),
+			self::FIELD . 'layout'            => $this->choice( 'layout', '1/1' ),
+			self::FIELD . 'bar_position'      => $this->choice( 'bar_position', '1/2' ),
+			self::FIELD . 'require_choice'    => $this->choice( 'require_choice', '1/2' ),
+			self::FIELD . 'floating_button'   => $this->choice( 'floating_button', '1/2' ),
+			self::FIELD . 'floating_position' => $this->choice( 'floating_position', '1/2' ),
 			self::FIELD . 'privacy'           => $this->page_field( 'privacy', 'Privacy policy' ),
 			self::FIELD . 'imprint'           => $this->page_field( 'imprint', 'Imprint' ),
-			self::FIELD . 'services'          => array(
-				'type'  => 'headline',
-				'label' => 'Services',
-			),
 		);
+	}
 
-		$code = (array) $this->host->setting( 'services', array() );
+	/**
+	 * @return array<string, array<string, mixed>>
+	 */
+	private function trackers(): array {
+		$fields = array();
 		foreach ( Presets::all() as $id => $preset ) {
-			$locked = isset( $code[ $id ] ) || '' !== Presets::code_state( $id );
-			$field  = self::switch( $preset['service']['name'], 'On', 'Off', ! empty( $preset['on_by_default'] ) );
-
-			$field['help']      = $locked ? 'Set in code.' : $preset['service']['purpose'] . ' ' . $field['help'];
-			$field['disabled']  = $locked;
-			$field['translate'] = false;
-			$field['width']     = isset( $preset['tag_id'] ) ? '1/2' : '1/3';
-
-			$fields[ self::preset( $id ) ] = $field;
-			if ( isset( $preset['tag_id'] ) ) {
-				$fields[ self::preset( $id ) . '_id' ] = array(
-					'type'        => 'text',
-					'label'       => $preset['tag_id']['label'],
-					'placeholder' => $preset['tag_id']['example'],
-					'pattern'     => trim( $preset['tag_id']['pattern'], '^$' ),
-					'disabled'    => $locked,
-					'translate'   => false,
-					'width'       => '1/2',
-					'when'        => array( self::preset( $id ) => 'true' ),
-				);
+			if ( ! isset( $preset['tag_id'] ) ) {
+				continue;
 			}
+			$field = array(
+				'type'        => 'text',
+				'label'       => $preset['service']['name'],
+				'placeholder' => $preset['tag_id']['example'],
+				'pattern'     => trim( $preset['tag_id']['pattern'], '^$' ),
+				'icon'        => self::ICONS[ $id ] ?? 'code',
+				'translate'   => false,
+				'width'       => '1/2',
+			);
+			if ( $this->locked( $id ) ) {
+				$tag_id            = Config::get()['services'][ $id ]['tag_id'] ?? '';
+				$field['disabled'] = true;
+				$field['help']     = 'Set in code: ' . ( '' === $tag_id ? 'off' : $tag_id ) . '.';
+				unset( $field['placeholder'] );
+			}
+			$fields[ self::FIELD . self::preset( $id ) ] = $field;
 		}
+		return $fields;
+	}
 
-		$fields[ self::FIELD . 'consent' ]        = array(
-			'type'  => 'headline',
-			'label' => 'Consent',
-		);
-		$fields[ self::FIELD . 'revision' ]       = $this->setting(
-			'revision',
-			array(
-				'type'        => 'number',
-				'label'       => 'Revision',
-				'help'        => 'Raise it to ask every visitor again, for example after adding a service.',
-				'min'         => 1,
-				'placeholder' => '1',
-			)
-		);
-		$fields[ self::FIELD . 'expiry_months' ]  = $this->number( 'expiry_months', 'Ask again after months', '6' );
-		$fields[ self::FIELD . 'gpc' ]            = $this->setting( 'gpc', self::switch( 'Global Privacy Control', 'Honoured: such a browser gets only essential services, without a banner', 'Ignored', true ) );
-		$fields[ self::FIELD . 'trail' ]          = $this->setting( 'trail', self::switch( 'Trail', 'Shown: the settings list what the page loaded from other sites', 'Hidden', true ) );
-		$fields[ self::FIELD . 'records' ]        = $this->setting( 'records', self::switch( 'Consent records', 'Kept: each choice with a random ID, without IP address or browser details', 'Off', false ) );
-		$fields[ self::FIELD . 'retention_days' ] = $this->number( 'retention_days', 'Keep records for days', '365' ) + array( 'when' => array( self::FIELD . 'records' => 'true' ) );
-		$fields[ self::FIELD . 'webmcp' ]         = $this->setting( 'webmcp', self::switch( 'WebMCP', 'On: agents in the browser get tools to choose and check', 'Off', true ) );
+	/**
+	 * @return array<string, array<string, mixed>>
+	 */
+	private function embeds(): array {
+		$fields = array();
+		foreach ( Presets::all() as $id => $preset ) {
+			if ( isset( $preset['tag_id'] ) ) {
+				continue;
+			}
+			$fields[ self::FIELD . self::preset( $id ) ] = array(
+				'type'      => 'toggles',
+				'label'     => $preset['service']['name'],
+				'options'   => array(
+					array(
+						'value' => 'true',
+						'text'  => 'On',
+						'icon'  => self::ICONS[ $id ] ?? 'check',
+					),
+					array(
+						'value' => 'false',
+						'text'  => 'Off',
+						'icon'  => 'cancel',
+					),
+				),
+				'reset'     => true,
+				'disabled'  => $this->locked( $id ),
+				'help'      => $this->locked( $id ) ? 'Set in code: ' . ( isset( Config::get()['services'][ $id ] ) ? 'on' : 'off' ) . '.' : '',
+				'translate' => false,
+				'width'     => '1/3',
+			);
+		}
+		return $fields;
+	}
 
+	/**
+	 * @return array<string, array<string, mixed>>
+	 */
+	private function consent(): array {
+		return array(
+			self::FIELD . 'revision'       => $this->number( 'revision' ),
+			self::FIELD . 'expiry_months'  => $this->number( 'expiry_months' ),
+			self::FIELD . 'gpc'            => $this->switch( 'gpc', '1/2' ),
+			self::FIELD . 'trail'          => $this->switch( 'trail', '1/2' ),
+			self::FIELD . 'records'        => $this->switch( 'records', '1/2' ),
+			self::FIELD . 'retention_days' => $this->number( 'retention_days' ),
+			self::FIELD . 'webmcp'         => $this->switch( 'webmcp', '1/2' ),
+		);
+	}
+
+	/**
+	 * @return array<string, array<string, mixed>>
+	 */
+	private function texts(): array {
 		$texts = array();
 		foreach ( Texts::defaults() as $key => $default ) {
 			$texts[ $key ] = array(
@@ -253,64 +396,56 @@ final class Panel {
 				'size'        => 'small',
 			);
 		}
-		$fields[ self::FIELD . 'texts' ] = array(
-			'type'   => 'object',
-			'label'  => 'Texts',
-			'help'   => array() === (array) $this->host->setting( 'texts', array() ) ? 'Empty fields keep the text shown in grey, in each language.' : 'The config sets some texts, and they win over these.',
-			'fields' => $texts,
+		return array(
+			self::FIELD . 'texts' => array(
+				'type'   => 'object',
+				'label'  => 'Banner texts',
+				'help'   => array() === (array) $this->host->setting( 'texts', array() ) ? '' : 'The config sets some texts, and they win over these.',
+				'fields' => $texts,
+			),
 		);
-		return $fields;
 	}
 
 	/**
-	 * Two buttons rather than a toggle, because a toggle shows off until someone saves it, even where the default is on.
-	 *
-	 * @return array<string, mixed>
+	 * @return array<string, array<string, mixed>>
 	 */
-	private static function switch( string $label, string $on, string $off, bool $default ): array {
-		return array(
-			'type'    => 'toggles',
-			'label'   => $label,
-			'options' => array(
-				array(
-					'value' => 'true',
-					'text'  => $on,
-				),
-				array(
-					'value' => 'false',
-					'text'  => $off,
-				),
-			),
-			'reset'   => true,
-			'help'    => 'Default: ' . lcfirst( strtok( $default ? $on : $off, ':' ) ) . '.',
-		);
-	}
+	private function about(): array {
+		$fields   = array();
+		$problems = KirbyHost::problems();
+		if ( array() !== $problems ) {
+			$fields[ self::FIELD . 'problems' ] = array(
+				'type'  => 'info',
+				'label' => 'To fix in the config',
+				'theme' => 'negative',
+				'text'  => implode( "\n", array_map( static fn( array $problem ): string => '- ' . $problem[1], $problems ) ),
+			);
+		}
 
-	private function status(): string {
-		$services = Config::get()['services'];
-		$groups   = Config::get()['groups'];
-		$lines    = array( sprintf( '%d services, %s of them need consent.', count( $services ), count( Config::consent_ids() ) ) );
-		foreach ( $groups as $id => $group ) {
+		$lines = array();
+		foreach ( Config::get()['groups'] as $id => $group ) {
 			$names = array();
-			foreach ( $services as $service ) {
+			foreach ( Config::get()['services'] as $service ) {
 				if ( $service['group'] === $id ) {
 					$names[] = $service['name'];
 				}
 			}
 			if ( array() !== $names ) {
-				$lines[] = '- **' . $group['name'] . ':** ' . implode( ', ', $names );
+				$lines[] = '**' . $group['name'] . '**<br>' . implode( ', ', $names );
 			}
 		}
-		Settings::all();
-		Texts::all();
-		foreach ( KirbyHost::problems() as $problem ) {
-			$lines[] = '- ' . $problem[1];
-		}
-		$lines[] = '';
-		$lines[] = '[Run the Leak check](' . rtrim( $this->kirby->url( 'index' ), '/' ) . '/silvertrail/leak-check)';
-		$lines[] = '';
-		$lines[] = Core::license() . ' [Support Silvertrail](' . Core::LICENSE_URL . ')';
-		return implode( "\n", $lines );
+		$fields[ self::FIELD . 'services_list' ] = array(
+			'type'  => 'info',
+			'label' => 'Services on this site',
+			'theme' => 'text',
+			'text'  => implode( "\n\n", $lines ),
+		);
+		$fields[ self::FIELD . 'licence' ]       = array(
+			'type'  => 'info',
+			'label' => 'Honour licence',
+			'theme' => 'none',
+			'text'  => Core::license() . ' [Support Silvertrail](' . Core::LICENSE_URL . ')',
+		);
+		return $fields;
 	}
 
 	/**
@@ -324,30 +459,67 @@ final class Panel {
 		$in_code            = array_key_exists( $key, Settings::defaults() ) ? Settings::in_code( $key ) : null !== $this->host->setting( $key );
 		if ( $in_code ) {
 			$field['disabled'] = true;
-			$field['help']     = 'Set in code.';
+			$field['help']     = 'Set in code: ' . $this->current( $key ) . '.';
 		}
 		return $field;
 	}
 
 	/**
+	 * What code set, in the words of the tab, because a locked field still shows what the tab saved.
+	 */
+	private function current( string $key ): string {
+		$value = match ( $key ) {
+			'revision' => (string) Config::revision(),
+			'privacy'  => $this->host->privacy_url(),
+			'imprint'  => $this->host->imprint_url(),
+			default    => Settings::get( $key ),
+		};
+		if ( isset( self::SWITCHES[ $key ] ) ) {
+			return strtolower( $value ? self::SWITCHES[ $key ][2] : self::SWITCHES[ $key ][3] );
+		}
+		if ( 'require_choice' === $key ) {
+			$value = $value ? 'yes' : 'no';
+		}
+		if ( isset( self::CHOICES[ $key ] ) ) {
+			return strtolower( self::CHOICES[ $key ][2][ (string) $value ][0] ?? (string) $value );
+		}
+		return is_scalar( $value ) ? (string) $value : '';
+	}
+
+	/**
+	 * Whether code turned the preset on, off or changed it, so the tab cannot.
+	 */
+	private function locked( string $id ): bool {
+		return isset( ( (array) $this->host->setting( 'services', array() ) )[ $id ] ) || '' !== Presets::code_state( $id );
+	}
+
+	/**
+	 * Two buttons rather than a toggle, because a toggle shows off until someone saves it, even where the default is on.
+	 *
 	 * @return array<string, mixed>
 	 */
-	private function choice( string $key, string $label, string $default ): array {
-		$options = array();
-		foreach ( self::CHOICES[ $key ] as $value => $text ) {
-			$options[] = array(
-				'value' => $value,
-				'text'  => $text,
-			);
-		}
+	private function switch( string $key, string $width ): array {
+		[ $label, $help, $on, $off, $default ] = self::SWITCHES[ $key ];
 		return $this->setting(
 			$key,
 			array(
-				'type'        => 'select',
-				'label'       => $label,
-				'options'     => $options,
-				'placeholder' => 'Default: ' . $default,
-				'width'       => '1/2',
+				'type'    => 'toggles',
+				'label'   => $label,
+				'options' => array(
+					array(
+						'value' => 'true',
+						'text'  => $on,
+						'icon'  => 'check',
+					),
+					array(
+						'value' => 'false',
+						'text'  => $off,
+						'icon'  => 'cancel',
+					),
+				),
+				'reset'   => true,
+				'help'    => trim( $help . ' Default: ' . strtolower( $default ? $on : $off ) . '.' ),
+				'width'   => $width,
 			)
 		);
 	}
@@ -355,16 +527,53 @@ final class Panel {
 	/**
 	 * @return array<string, mixed>
 	 */
-	private function number( string $key, string $label, string $default ): array {
+	private function choice( string $key, string $width ): array {
+		[ $label, $help, $choices ] = self::CHOICES[ $key ];
+		$options                    = array();
+		foreach ( $choices as $value => [ $text, $icon ] ) {
+			$options[] = array(
+				'value' => $value,
+				'text'  => $text,
+				'icon'  => $icon,
+			);
+		}
+		$default = Settings::defaults()[ $key ] ?? null;
+		if ( is_string( $default ) && isset( $choices[ $default ] ) ) {
+			$help = trim( $help . ' Default: ' . strtolower( $choices[ $default ][0] ) . '.' );
+		}
 		return $this->setting(
 			$key,
 			array(
-				'type'        => 'number',
-				'label'       => $label,
-				'min'         => self::NUMBERS[ $key ][0],
-				'max'         => self::NUMBERS[ $key ][1],
-				'placeholder' => $default,
-				'width'       => '1/2',
+				'type'    => 'toggles',
+				'label'   => $label,
+				'options' => $options,
+				'reset'   => true,
+				'help'    => $help,
+				'width'   => $width,
+			)
+		);
+	}
+
+	/**
+	 * @return array<string, mixed>
+	 */
+	private function number( string $key ): array {
+		[ $label, $help, $unit, $min, $max ] = self::NUMBERS[ $key ];
+		$default                             = 'revision' === $key ? 1 : Settings::defaults()[ $key ];
+		return $this->setting(
+			$key,
+			array_filter(
+				array(
+					'type'        => 'number',
+					'label'       => $label,
+					'help'        => $help,
+					'after'       => $unit,
+					'min'         => $min,
+					'max'         => $max,
+					'placeholder' => (string) $default,
+					'width'       => '1/2',
+				),
+				static fn( mixed $value ): bool => null !== $value && '' !== $value
 			)
 		);
 	}
@@ -400,7 +609,7 @@ final class Panel {
 		return $this->kirby->multilang() ? array_values( $this->kirby->languages()->codes() ) : array( null );
 	}
 
-	private static function preset( string $id, bool $field = true ): string {
-		return ( $field ? self::FIELD : '' ) . str_replace( '-', '_', $id );
+	private static function preset( string $id ): string {
+		return str_replace( '-', '_', $id );
 	}
 }
