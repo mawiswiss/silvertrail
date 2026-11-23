@@ -88,7 +88,6 @@ final class Panel {
 	);
 
 	private const NUMBERS = array(
-		'revision'       => array( 'Revision', 'Raise it to ask every visitor again.', '', 1, null ),
 		'expiry_months'  => array( 'Ask again after', '', 'months', 1, 13 ),
 		'retention_days' => array( 'Keep records for', 'Only with records kept.', 'days', 30, 3650 ),
 	);
@@ -170,11 +169,6 @@ final class Panel {
 	public function page( string $key ): string {
 		$page = $this->content( $this->kirby->defaultLanguage()?->code() )->get( self::FIELD . $key )->toPage();
 		return null === $page ? '' : $page->url();
-	}
-
-	public function revision(): ?int {
-		$value = $this->value( $this->content( $this->kirby->defaultLanguage()?->code() ), 'revision' );
-		return null !== $value && is_numeric( $value ) ? max( 1, (int) $value ) : null;
 	}
 
 	/**
@@ -370,7 +364,13 @@ final class Panel {
 	 */
 	private function consent(): array {
 		return array(
-			self::FIELD . 'revision'       => $this->number( 'revision' ),
+			self::FIELD . 'revision'       => array(
+				'type'     => 'silvertrail-revision',
+				'label'    => 'Consent revision',
+				'revision' => Config::revision(),
+				'help'     => 'Goes up when services are added or removed, and with Ask everyone again. A visitor whose cookie holds a lower number is asked again.',
+				'width'    => '1/2',
+			),
 			self::FIELD . 'expiry_months'  => $this->number( 'expiry_months' ),
 			self::FIELD . 'gpc'            => $this->switch( 'gpc', '1/2' ),
 			self::FIELD . 'trail'          => $this->switch( 'trail', '1/2' ),
@@ -463,7 +463,7 @@ final class Panel {
 			$field['help']     = 'Set in code: ' . ( 'privacy' === $key ? $this->host->privacy_url() : $this->host->imprint_url() ) . '.';
 			return $field;
 		}
-		$value = 'revision' === $key ? Config::revision() : Settings::get( $key );
+		$value = Settings::get( $key );
 		if ( isset( self::SWITCHES[ $key ] ) ) {
 			$value = $value ? 'true' : 'false';
 		} elseif ( 'require_choice' === $key ) {
@@ -558,7 +558,7 @@ final class Panel {
 	 */
 	private function number( string $key ): array {
 		[ $label, $help, $unit, $min, $max ] = self::NUMBERS[ $key ];
-		$default                             = 'revision' === $key ? 1 : Settings::defaults()[ $key ];
+		$default                             = Settings::defaults()[ $key ];
 		return $this->setting(
 			$key,
 			array_filter(

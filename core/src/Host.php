@@ -29,12 +29,16 @@ interface Host {
 
 	public function option( string $name, mixed $fallback = null ): mixed;
 
+	/**
+	 * Keeps a value for option() across requests and deploys.
+	 */
 	public function save( string $name, mixed $value, bool $autoload ): void;
 
 	/**
-	 * A consent revision the site sets itself, or null to let core count changes in its options.
+	 * The lowest consent revision, or 0. A site whose stored counter was lost sets its last one here,
+	 * so visitors who chose under a higher one are still asked again when the services change.
 	 */
-	public function revision(): ?int;
+	public function min_revision(): int;
 
 	public function translate( string $text ): string;
 

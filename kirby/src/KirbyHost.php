@@ -104,21 +104,45 @@ final class KirbyHost implements Host {
 	}
 
 	/**
-	 * The stored settings are what editors saved in the Panel's Silvertrail tab.
+	 * The stored settings are what editors saved in the Panel's tab. What core keeps itself, such as the
+	 * revision counter, is a JSON file in the data folder, because a write to the content would empty the page cache.
 	 */
 	public function option( string $name, mixed $fallback = null ): mixed {
-		if ( Settings::OPTION !== $name ) {
-			return $fallback;
+		if ( Settings::OPTION === $name ) {
+			return $this->stored ??= $this->panel()->settings();
 		}
-		return $this->stored ??= $this->panel()->settings();
+		$file  = $this->stored_file( $name );
+		$value = is_file( $file ) ? json_decode( (string) file_get_contents( $file ), true ) : null;
+		return $value ?? $fallback;
 	}
 
 	public function save( string $name, mixed $value, bool $autoload ): void {
+		$file = $this->stored_file( $name );
+		if ( ! is_dir( dirname( $file ) ) ) {
+			mkdir( dirname( $file ), 0775, true );
+		}
+		file_put_contents( $file, (string) json_encode( $value ), LOCK_EX );
 	}
 
-	public function revision(): ?int {
-		$code = $this->setting( 'revision' );
-		return null !== $code ? max( 1, (int) $code ) : $this->panel()->revision() ?? 1;
+	public function min_revision(): int {
+		return max( 0, (int) $this->setting( 'revision', 0 ) );
+	}
+
+	/**
+	 * Raises the revision and empties the page cache, whose pages still carry the old one.
+	 */
+	public function ask_again(): int {
+		$revision = Config::ask_again();
+		$this->kirby->cache( 'pages' )->flush();
+		return $revision;
+	}
+
+	/**
+	 * Where Silvertrail keeps its records and its revision counter. Kirby's .htaccess keeps the site folder private.
+	 */
+	public function folder(): string {
+		$folder = $this->setting( 'data_root' );
+		return is_string( $folder ) && '' !== $folder ? rtrim( $folder, '/' ) : $this->kirby->root( 'logs' ) . '/silvertrail';
 	}
 
 	public function translate( string $text ): string {
@@ -261,6 +285,10 @@ final class KirbyHost implements Host {
 			}
 		}
 		return $settings;
+	}
+
+	private function stored_file( string $name ): string {
+		return $this->folder() . '/' . preg_replace( '/[^a-z0-9_-]/', '', strtolower( $name ) ) . '.json';
 	}
 
 	/**

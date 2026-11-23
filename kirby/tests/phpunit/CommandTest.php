@@ -72,6 +72,16 @@ final class CommandTest extends TestCase {
 		$this->assertSame( 'youtube.com youtube-nocookie.com youtu.be ytimg.com', $rows['youtube']['hosts'] );
 	}
 
+	public function test_ask_again_raises_the_revision_and_empties_the_page_cache(): void {
+		$app = $this->app( array( 'options' => array( 'cache' => array( 'pages' => array( 'active' => true ) ) ) ) );
+		$app->cache( 'pages' )->set( 'home', 'cached' );
+
+		$this->run_command( 'silvertrail:ask-again' );
+
+		$this->assertSame( array( 'success', 'Revision is now 2.' ), $this->said[0] );
+		$this->assertNull( $app->cache( 'pages' )->get( 'home' ) );
+	}
+
 	public function test_records_export_to_a_file_or_say_they_are_off(): void {
 		$this->app();
 		$this->run_command( 'silvertrail:records' );

@@ -77,7 +77,7 @@ final class RecordsTest extends TestCase {
 					'mawiswiss.silvertrail' => array(
 						'records'        => true,
 						'retention_days' => 30,
-						'records_root'   => $this->root . '/private',
+						'data_root'      => $this->root . '/private',
 					),
 				),
 			)

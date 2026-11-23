@@ -46,7 +46,7 @@ final class FakeHost implements Host {
 
 	public bool $scan = false;
 
-	public ?int $fixed = null;
+	public int $minimum = 0;
 
 	public function filter( string $hook, mixed $value, mixed ...$args ): mixed {
 		foreach ( $this->filters[ $hook ] ?? array() as $callback ) {
@@ -73,8 +73,8 @@ final class FakeHost implements Host {
 		$this->options[ $name ] = $value;
 	}
 
-	public function revision(): ?int {
-		return $this->fixed;
+	public function min_revision(): int {
+		return $this->minimum;
 	}
 
 	public function translate( string $text ): string {

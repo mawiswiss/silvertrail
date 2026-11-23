@@ -36,8 +36,8 @@ final class WordPressHost implements Host {
 		update_option( $name, $value, $autoload );
 	}
 
-	public function revision(): ?int {
-		return null;
+	public function min_revision(): int {
+		return 0;
 	}
 
 	public function translate( string $text ): string {

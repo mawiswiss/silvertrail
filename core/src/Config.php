@@ -171,22 +171,19 @@ final class Config {
 	}
 
 	/**
-	 * The consent counter. A cookie with a lower number is outdated.
+	 * The consent counter. It rises when the services that need consent change, and with ask_again().
+	 * A cookie with a lower number is outdated.
 	 */
 	public static function revision(): int {
 		if ( null !== self::$revision ) {
 			return self::$revision;
-		}
-		$fixed = Core::host()->revision();
-		if ( null !== $fixed ) {
-			self::$revision = $fixed;
-			return $fixed;
 		}
 
 		$ids = self::consent_ids();
 		sort( $ids );
 		$hash   = substr( md5( implode( ',', $ids ) ), 0, 12 );
 		$stored = self::stored_version();
+		$floor  = Core::host()->min_revision();
 
 		if ( $stored['hash'] !== $hash ) {
 			if ( $stored['previous'] === $hash && time() - $stored['changed'] < 60 ) {
@@ -198,24 +195,24 @@ final class Config {
 			$stored = array(
 				'hash'     => $hash,
 				'previous' => $stored['hash'],
-				'n'        => '' === $stored['hash'] ? 1 : $stored['n'] + 1,
+				'n'        => '' === $stored['hash'] ? max( 1, $floor ) : max( $stored['n'], $floor ) + 1,
 				'changed'  => time(),
 			);
 			Core::host()->save( self::VERSION_OPTION, $stored, true );
 		}
 
-		self::$revision = $stored['n'];
+		self::$revision = max( $stored['n'], $floor );
 		return self::$revision;
 	}
 
 	public static function stored_revision(): int {
-		return self::stored_version()['n'];
+		return max( self::stored_version()['n'], Core::host()->min_revision() );
 	}
 
 	public static function ask_again(): int {
 		self::revision();
-		$stored       = self::stored_version();
-		$stored['n'] += 1;
+		$stored      = self::stored_version();
+		$stored['n'] = max( $stored['n'], Core::host()->min_revision() ) + 1;
 		Core::host()->save( self::VERSION_OPTION, $stored, true );
 		self::$revision = $stored['n'];
 		return $stored['n'];

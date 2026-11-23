@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use Kirby\Cms\App as Kirby;
+use Kirby\Exception\PermissionException;
 use Kirby\Http\Response;
 use Silvertrail\Core\Config;
 use Silvertrail\Core\Core;
@@ -107,6 +108,36 @@ Kirby::plugin(
 				},
 			),
 		),
+		'areas'      => array(
+			'site' => function (): array {
+				return array(
+					'dialogs' => array(
+						'silvertrail/ask-again' => array(
+							'load'   => function (): array {
+								return array(
+									'component' => 'k-text-dialog',
+									'props'     => array(
+										'text'         => 'Every visitor is asked again on their next page view, as if they had never chosen. Silvertrail does this by itself when services are added or removed. Use this after changing what a service does.',
+										'submitButton' => array(
+											'text'  => 'Ask everyone again',
+											'icon'  => 'refresh',
+											'theme' => 'notice',
+										),
+									),
+								);
+							},
+							'submit' => function (): array {
+								$host = Core::host();
+								if ( ! $host instanceof KirbyHost || ! kirby()->site()->permissions()->can( 'update' ) ) {
+									throw new PermissionException( message: 'You are not allowed to do this.' );
+								}
+								return array( 'message' => sprintf( 'Revision is now %d.', $host->ask_again() ) );
+							},
+						),
+					),
+				);
+			},
+		),
 		'fields'     => require __DIR__ . '/fields.php',
 		'blueprints' => array(
 			'silvertrail/tab' => function (): array {
@@ -150,6 +181,16 @@ Kirby::plugin(
 						);
 					}
 					$cli->table( $rows );
+				},
+			),
+			'silvertrail:ask-again' => array(
+				'description' => 'Asks every visitor again on their next page view.',
+				'args'        => array(),
+				'command'     => function ( $cli ): void {
+					$host = Core::host();
+					if ( $host instanceof KirbyHost ) {
+						$cli->success( sprintf( 'Revision is now %d.', $host->ask_again() ) );
+					}
 				},
 			),
 			'silvertrail:records' => array(

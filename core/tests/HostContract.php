@@ -61,17 +61,28 @@ trait HostContract {
 		$this->assertSame( 1, $ran );
 	}
 
-	public function test_contract_settings_are_an_array_and_unknown_options_fall_back(): void {
+	public function test_contract_keeps_what_core_saves_and_settings_are_an_array(): void {
 		$host = $this->contract_host();
 
 		$this->assertIsArray( $host->option( Settings::OPTION, array() ) );
-		if ( null === $host->revision() ) {
-			$host->save( 'silvertrail_contract', array( 'n' => 3 ), false );
-			$this->assertSame( array( 'n' => 3 ), $host->option( 'silvertrail_contract' ) );
-		} else {
-			$this->assertGreaterThanOrEqual( 1, $host->revision() );
-			$this->assertSame( 'fallback', $host->option( 'silvertrail_contract', 'fallback' ) );
-		}
+		$this->assertSame( 'fallback', $host->option( 'silvertrail_contract', 'fallback' ) );
+		$host->save(
+			'silvertrail_contract',
+			array(
+				'hash' => 'abc',
+				'n'    => 3,
+			),
+			false
+		);
+		$this->assertSame(
+			array(
+				'hash' => 'abc',
+				'n'    => 3,
+			),
+			$this->contract_host()->option( 'silvertrail_contract' ),
+			'A new request finds what an earlier one saved.'
+		);
+		$this->assertGreaterThanOrEqual( 0, $host->min_revision() );
 	}
 
 	public function test_contract_text_without_a_translation_comes_back_as_it_is(): void {

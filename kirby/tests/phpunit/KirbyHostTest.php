@@ -95,10 +95,33 @@ final class KirbyHostTest extends TestCase {
 		$this->assertSame( array(), KirbyHost::problems() );
 	}
 
-	public function test_the_revision_comes_from_the_config(): void {
-		$this->app( array( 'options' => array( 'mawiswiss.silvertrail' => array( 'revision' => 4 ) ) ) );
+	public function test_the_revision_rises_when_the_services_change_as_in_wordpress(): void {
+		$this->app();
+		$this->assertSame( 1, Config::revision() );
 
-		$this->assertSame( 4, Config::revision() );
+		$this->app( array( 'options' => array( 'mawiswiss.silvertrail' => array( 'services' => array( 'google-analytics' => array( 'tag_id' => 'G-NEW1' ) ) ) ) ) );
+		$this->assertSame( 2, Config::revision(), 'A new service asks every visitor again.' );
+		$this->assertFileExists( $this->root . '/logs/silvertrail/silvertrail_version.json', 'The counter sits beside the records.' );
+
+		$this->app( array( 'options' => array( 'mawiswiss.silvertrail' => array( 'services' => array( 'google-analytics' => array( 'tag_id' => 'G-NEW1' ) ) ) ) ) );
+		$this->assertSame( 2, Config::revision(), 'The next request reads the same count.' );
+	}
+
+	public function test_the_revision_in_the_config_is_the_lowest_one(): void {
+		$this->app( array( 'options' => array( 'mawiswiss.silvertrail' => array( 'revision' => 4 ) ) ) );
+		$this->assertSame( 4, Config::revision(), 'A site that lost its data folder starts at the revision it names.' );
+
+		$this->app(
+			array(
+				'options' => array(
+					'mawiswiss.silvertrail' => array(
+						'revision' => 4,
+						'services' => array( 'google-analytics' => array( 'tag_id' => 'G-NEW1' ) ),
+					),
+				),
+			)
+		);
+		$this->assertSame( 5, Config::revision() );
 	}
 
 	public function test_reading_the_cookie_tells_the_page_cache(): void {

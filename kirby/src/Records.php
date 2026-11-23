@@ -29,12 +29,8 @@ final class Records {
 		return self::enabled() || array() !== ( $this->kirby->extensions( 'hooks' )['silvertrail.recorded'] ?? array() );
 	}
 
-	/**
-	 * Kirby's .htaccess keeps the site folder private. On nginx, deny it as Kirby's docs show, or move the records.
-	 */
 	public function folder(): string {
-		$folder = $this->host->setting( 'records_root' );
-		return is_string( $folder ) && '' !== $folder ? rtrim( $folder, '/' ) : $this->kirby->root( 'logs' ) . '/silvertrail';
+		return $this->host->folder();
 	}
 
 	public function file(): string {

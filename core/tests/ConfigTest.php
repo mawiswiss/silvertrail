@@ -64,12 +64,20 @@ final class ConfigTest extends TestCase {
 		$this->assertSame( $first + 2, Config::ask_again() );
 	}
 
-	public function test_a_revision_the_site_sets_wins_and_is_not_saved(): void {
-		$this->host->fixed = 4;
-		Config::register_service( 'stats', array( 'group' => 'statistics' ) );
+	public function test_the_minimum_revision_lifts_the_counter_and_changes_rise_above_it(): void {
+		$this->host->minimum = 4;
+		$this->assertSame( 4, Config::revision(), 'A site that lost its counter starts at its last revision.' );
 
-		$this->assertSame( 4, Config::revision() );
-		$this->assertArrayNotHasKey( Config::VERSION_OPTION, $this->host->options );
+		Config::register_service( 'stats', array( 'group' => 'statistics' ) );
+		Config::rebuild();
+		$this->assertSame( 5, Config::revision() );
+		$this->assertSame( 6, Config::ask_again() );
+
+		$this->host->options[ Config::VERSION_OPTION ]['n'] = 2;
+		$this->host->minimum                                = 9;
+		Config::rebuild();
+		$this->assertSame( 9, Config::revision(), 'A stored count below the minimum never counts.' );
+		$this->assertSame( 10, Config::ask_again() );
 	}
 
 	public function test_the_cookie_follows_the_host(): void {

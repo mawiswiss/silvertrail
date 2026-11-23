@@ -2,6 +2,7 @@
 /**
  * Kirby's toggles, toggle, number and text fields, with a `shown` value for a field that is locked or was never saved.
  * Kirby shows only what the content holds, so a locked field would show the Panel's value rather than the one from code.
+ * The revision field shows the live revision and opens the Ask everyone again dialog.
  *
  * @package Silvertrail
  */
@@ -40,5 +41,14 @@ foreach ( array( 'toggles', 'toggle', 'number', 'text' ) as $base ) {
 		},
 	);
 }
+
+$types['silvertrail-revision'] = array(
+	'props' => array(
+		'revision' => function ( int $revision = 1 ): int {
+			return $revision;
+		},
+	),
+	'save'  => false,
+);
 
 return $types;

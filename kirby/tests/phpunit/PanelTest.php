@@ -6,6 +6,7 @@ namespace Silvertrail\Kirby\Tests;
 
 use Kirby\Api\Controller\Changes;
 use Kirby\Cms\Blueprint;
+use Kirby\Exception\PermissionException;
 use Silvertrail\Core\Config;
 use Silvertrail\Core\Settings;
 use Silvertrail\Core\Texts;
@@ -120,7 +121,7 @@ final class PanelTest extends TestCase {
 		$shown = $app->site()->panel()->versions()['latest'];
 		$this->assertSame( 'bar', $shown['silvertrail_layout'] );
 		$this->assertSame( 'G-CODE1', $shown['silvertrail_google_analytics'] );
-		$this->assertEquals( 4, $shown['silvertrail_revision'] );
+		$this->assertSame( 4, self::fields()['silvertrail_revision']['revision'], 'The tab shows the live revision.' );
 		$this->assertTrue( $shown['silvertrail_youtube'], 'An embed nobody saved shows that it is on.' );
 		$this->assertFalse( $shown['silvertrail_vimeo'] );
 		$this->assertTrue( $shown['silvertrail_openstreetmap'], 'An embed from code is listed with the presets.' );
@@ -198,7 +199,7 @@ final class PanelTest extends TestCase {
 		$this->assertSame( 'Auswahl speichern', Texts::all( 'de' )['save'], 'German defaults fill what the Panel leaves empty.' );
 	}
 
-	public function test_pages_and_the_revision_come_from_the_panel_unless_the_config_sets_them(): void {
+	public function test_pages_come_from_the_panel_unless_the_config_sets_them(): void {
 		$this->app(
 			array(
 				'site' => array(
@@ -207,30 +208,37 @@ final class PanelTest extends TestCase {
 						array( 'slug' => 'imprint' ),
 					),
 					'content'  => array(
-						'silvertrail_privacy'  => '- privacy',
-						'silvertrail_imprint'  => '- imprint',
-						'silvertrail_revision' => '3',
+						'silvertrail_privacy' => '- privacy',
+						'silvertrail_imprint' => '- imprint',
 					),
 				),
 			)
 		);
 		$this->assertSame( 'http://127.0.0.1:8895/privacy', $this->host()->privacy_url() );
 		$this->assertSame( 'http://127.0.0.1:8895/imprint', $this->host()->imprint_url() );
-		$this->assertSame( 3, Config::revision() );
 
-		$this->app(
+		$this->app( array( 'options' => array( 'mawiswiss.silvertrail' => array( 'privacy' => 'https://example.test/privacy' ) ) ) );
+		$this->assertSame( 'https://example.test/privacy', $this->host()->privacy_url() );
+	}
+
+	public function test_ask_everyone_again_in_the_panel_needs_the_right_to_update_the_site(): void {
+		$app    = $this->app(
 			array(
-				'site'    => array( 'content' => array( 'silvertrail_revision' => '3' ) ),
-				'options' => array(
-					'mawiswiss.silvertrail' => array(
-						'revision' => 5,
-						'privacy'  => 'https://example.test/privacy',
+				'users' => array(
+					array(
+						'email' => 'editor@example.test',
+						'role'  => 'admin',
 					),
 				),
 			)
 		);
-		$this->assertSame( 5, Config::revision() );
-		$this->assertSame( 'https://example.test/privacy', $this->host()->privacy_url() );
+		$dialog = $app->extensions( 'areas' )['site'][0]()['dialogs']['silvertrail/ask-again'];
+
+		$this->assertSame( 'k-text-dialog', $dialog['load']()['component'] );
+		$this->assertSame( array( 'message' => 'Revision is now 2.' ), $app->impersonate( 'editor@example.test', $dialog['submit'] ) );
+
+		$this->expectException( PermissionException::class );
+		$app->impersonate( 'nobody', $dialog['submit'] );
 	}
 
 	public function test_the_status_lists_services_problems_and_the_licence(): void {

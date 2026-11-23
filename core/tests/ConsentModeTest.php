@@ -60,8 +60,8 @@ final class ConsentModeTest extends TestCase {
 
 	public function test_the_revision_the_cookie_name_and_the_gpc_flag_appear(): void {
 		$this->enable( array( 'google-analytics' ) );
-		$this->host->fixed  = 7;
-		$this->host->suffix = '_3';
+		$this->host->minimum = 7;
+		$this->host->suffix  = '_3';
 
 		$this->assertStringContainsString( '})("silvertrail_3",7,{"analytics_storage":["google-analytics"]},["silvertrail"],1);', ConsentMode::script() );
 	}
@@ -69,7 +69,7 @@ final class ConsentModeTest extends TestCase {
 	public function test_the_gpc_flag_is_off_when_the_site_ignores_global_privacy_control(): void {
 		$this->enable( array( 'google-analytics' ) );
 		$this->host->options[ Settings::OPTION ]['gpc'] = false;
-		$this->host->fixed                              = 2;
+		$this->host->minimum                            = 2;
 
 		$this->assertStringContainsString( ',["silvertrail"],0);', ConsentMode::script() );
 	}
