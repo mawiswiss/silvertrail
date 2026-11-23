@@ -7,6 +7,7 @@ namespace Silvertrail\Kirby;
 use Kirby\Cms\App;
 use Silvertrail\Core\Banner;
 use Silvertrail\Core\ConsentMode;
+use Silvertrail\Core\Design;
 use Silvertrail\Core\Gate;
 use Silvertrail\Core\Payload;
 use Silvertrail\Core\Reopen;
@@ -41,9 +42,15 @@ final class Output {
 		return substr_replace( $html, $this->banner( $appearance ), false === $body ? strlen( $html ) : $body, 0 );
 	}
 
+	/**
+	 * The appearance set in code or the Panel, else the one the design's background makes.
+	 */
 	public function appearance(): string {
 		$appearance = Settings::get( 'appearance' );
-		return in_array( $appearance, array( 'light', 'dark' ), true ) ? (string) $appearance : 'light';
+		if ( in_array( $appearance, array( 'light', 'dark' ), true ) ) {
+			return (string) $appearance;
+		}
+		return 'dark' === Design::finish( array(), array(), '' )[1] ? 'dark' : 'light';
 	}
 
 	private function consent_mode(): string {
@@ -57,7 +64,9 @@ final class Output {
 			$html .= '<meta http-equiv="origin-trial" content="' . $this->host->attr( $token ) . '">';
 		}
 		if ( Settings::get( 'load_css' ) ) {
-			$html .= '<link rel="stylesheet" href="' . $this->host->attr( $this->asset( 'silvertrail.css' ) ) . '">';
+			$html  .= '<link rel="stylesheet" href="' . $this->host->attr( $this->asset( 'silvertrail.css' ) ) . '">';
+			$design = Design::css( ...Design::finish( array(), array(), $this->appearance() ) );
+			$html  .= '' === $design ? '' : '<style id="silvertrail-design">' . $design . '</style>';
 		}
 		$webmcp = Settings::get( 'webmcp' ) ? $this->asset( 'webmcp.js' ) : '';
 		$html  .= '<script>window.silvertrailConfig = ' . json_encode( Payload::data( array(), $webmcp ), JSON_HEX_TAG | JSON_HEX_AMP ) . ';</script>';

@@ -64,6 +64,8 @@ final class KirbyHost implements Host {
 	public function filter( string $hook, mixed $value, mixed ...$args ): mixed {
 		if ( 'silvertrail_settings' === $hook && is_array( $value ) ) {
 			$value = array_replace( $value, $this->code_settings() );
+		} elseif ( 'silvertrail_design' === $hook && is_array( $value ) ) {
+			$value = array_replace( $value, (array) $this->setting( 'design', array() ) );
 		} elseif ( 'silvertrail_texts' === $hook && is_array( $value ) ) {
 			$texts = (array) $this->setting( 'texts', array() );
 			$value = array_replace( $value, array_filter( (array) ( $texts[ $this->locale() ] ?? array() ), 'is_string' ) );

@@ -96,6 +96,27 @@ final class OutputTest extends TestCase {
 		$this->assertStringContainsString( 'webmcp.js","layout"', $html );
 	}
 
+	public function test_design_tokens_from_the_config_style_the_banner(): void {
+		$this->app(
+			array(
+				'options' => array(
+					'mawiswiss.silvertrail' => array(
+						'design' => array(
+							'background' => '#101820',
+							'accent'     => '#ffcc00',
+							'radius'     => '0; } body { display: none',
+						),
+					),
+				),
+			)
+		);
+
+		$html = $this->output( self::PAGE );
+
+		$this->assertStringContainsString( '<style id="silvertrail-design">.silvertrail,.silvertrail-embed,.silvertrail-reopen{--silvertrail-background:#101820;--silvertrail-accent:#ffcc00;--silvertrail-on-accent:#111111;color-scheme:dark}</style>', $html );
+		$this->assertStringContainsString( 'data-silvertrail-appearance="dark"', $html, 'A dark background makes the banner dark.' );
+	}
+
 	private function output( string $html ): string {
 		return ( new Output( kirby(), $this->host() ) )->page( $html );
 	}

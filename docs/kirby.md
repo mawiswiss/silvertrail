@@ -67,6 +67,7 @@ return [
 | `imprint` | `''` | The imprint, as a page ID or a URL. Without it, the page picked in the Panel counts. |
 | `locale` | `'en'` | The language of a site without Kirby languages. A multi-language site uses the current language. |
 | `gpcSince` | none | The date Global Privacy Control applies from, as `YYYY-MM-DD`, for `/.well-known/gpc.json`. |
+| `design` | `[]` | Design tokens by name, as in [the design filter](styling.md), such as `['background' => '#101820', 'accent' => '#ffcc00']`. |
 
 These settings work as in WordPress, under the same names: `enabled`, `layout`, `bar_position`, `require_choice`, `appearance` (`light` or `dark`, anything else is light), `texts`, `load_css`, `expiry_months`, `gpc`, `trail`, `floating_button`, `floating_position`, `webmcp` and `webmcp_tokens`. [Settings](settings.md) describes them. `texts` is keyed by language code, such as `de`.
 
@@ -114,6 +115,7 @@ Silvertrail's filters are Kirby hooks. Each one gets the value under the name sh
 | `silvertrail.translation` | `$translation`, `$locale` | `silvertrail_translation` |
 | `silvertrail.embedActions` | `$actions`, `$service` | `silvertrail_embed_actions` |
 | `silvertrail.reopenIcon` | `$icon` | `silvertrail_reopen_icon` |
+| `silvertrail.design` | `$design`, `$mode` | `silvertrail_design` |
 
 ```php
 'hooks' => [
@@ -128,7 +130,7 @@ Silvertrail's filters are Kirby hooks. Each one gets the value under the name sh
 
 ## Change the look and the texts
 
-The stylesheet uses the same custom properties as in WordPress, listed in [Styling](styling.md). Set them in the site's own CSS. To change the markup, copy `templates/banner.php` or `templates/embed.php` from the plugin to `site/silvertrail/` and keep every `data-silvertrail-*` attribute.
+The stylesheet uses the same custom properties as in WordPress, listed in [Styling](styling.md). The `design` option sets them, and the `silvertrail.design` hook changes them, as the design filter does in WordPress: Silvertrail picks a readable text colour for a new accent, and a dark background makes the banner dark unless `appearance` says otherwise. The site's own CSS can set them too. To change the markup, copy `templates/banner.php`, `templates/embed.php` or `templates/reopen-button.php` from the plugin to `site/silvertrail/` and keep every `data-silvertrail-*` attribute.
 
 The banner speaks English and German. For another language, or other words, put a translation into `site/silvertrail/texts-{language}.json` or `site/silvertrail/texts.json`, with the keys from [Texts](texts.md).
 
@@ -138,7 +140,7 @@ With [Kirby CLI](https://github.com/getkirby/cli) installed, `kirby silvertrail:
 
 ## What the Kirby plugin leaves out
 
-Consent records, the Leak check, Write with AI and design values from the theme are WordPress only for now. The WP Consent API exists only in WordPress.
+Consent records, the Leak check and Write with AI are WordPress only for now. Kirby has no theme.json, so the design comes from the `design` option instead. The WP Consent API exists only in WordPress.
 
 ## Free, with an honour licence
 
