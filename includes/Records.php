@@ -7,7 +7,7 @@ declare(strict_types=1);
 
 namespace Silvertrail;
 
-use Silvertrail\Core\Config;
+use Silvertrail\Core\Records as CoreRecords;
 use Silvertrail\Core\Settings;
 use WP_Error;
 use WP_REST_Request;
@@ -23,9 +23,9 @@ final class Records {
 
 	public const TABLE   = 'silvertrail_records';
 	public const CRON    = 'silvertrail_prune_records';
-	public const SOURCES = array( 'banner', 'embed', 'gpc', 'hook', 'agent' );
+	public const SOURCES = CoreRecords::SOURCES;
 
-	private const MAX_BODY = 4096;
+	private const MAX_BODY = CoreRecords::MAX_BODY;
 
 	public static function register(): void {
 		add_action( 'rest_api_init', array( self::class, 'route' ) );
@@ -125,27 +125,10 @@ final class Records {
 		if ( strlen( (string) $request->get_body() ) > self::MAX_BODY ) {
 			return new WP_Error( 'silvertrail_too_large', 'Too large.', array( 'status' => 413 ) );
 		}
-		$body       = $request->get_json_params();
-		$consent_id = is_array( $body ) && is_string( $body['i'] ?? null ) ? $body['i'] : '';
-		$revision   = is_array( $body ) && is_int( $body['n'] ?? null ) ? $body['n'] : 0;
-		$source     = is_array( $body ) && is_string( $body['source'] ?? null ) ? $body['source'] : '';
-		$choices    = is_array( $body ) && is_array( $body['c'] ?? null ) ? array_filter( $body['c'], 'is_string' ) : null;
-
-		$valid = null !== $choices
-			&& $revision >= 1 && $revision <= Config::revision()
-			&& in_array( $source, self::SOURCES, true )
-			&& ( preg_match( '/^[a-f0-9]{32}$/', $consent_id ) || ( '' === $consent_id && ! self::enabled() ) );
-		if ( ! $valid ) {
+		$record = CoreRecords::parse( $request->get_json_params() );
+		if ( null === $record ) {
 			return new WP_Error( 'silvertrail_invalid', 'Invalid record.', array( 'status' => 400 ) );
 		}
-
-		$record = array(
-			'consent_id' => $consent_id,
-			'revision'   => $revision,
-			'choices'    => array_values( array_intersect( Config::consent_ids(), $choices ) ),
-			'source'     => $source,
-			'created_at' => gmdate( 'Y-m-d H:i:s' ),
-		);
 
 		if ( self::enabled() ) {
 			self::heal();

@@ -15,6 +15,7 @@ use Silvertrail\Core\Settings;
 use Silvertrail\Core\Texts;
 use Silvertrail\Kirby\KirbyHost;
 use Silvertrail\Kirby\Output;
+use Silvertrail\Kirby\Records;
 use Silvertrail\Kirby\Visitor;
 
 const SILVERTRAIL_CORE = true;
@@ -62,6 +63,18 @@ Kirby::plugin(
 			},
 		),
 		'routes'   => array(
+			array(
+				'pattern' => 'silvertrail/record',
+				'method'  => 'POST',
+				'action'  => function () {
+					$host    = Core::host();
+					$records = $host instanceof KirbyHost ? new Records( kirby(), $host ) : null;
+					if ( null === $records || ! $records->listening() ) {
+						return $this->next();
+					}
+					return new Response( '', 'text/plain', $records->receive( kirby()->request()->body()->contents() ) );
+				},
+			),
 			array(
 				'pattern' => '.well-known/gpc.json',
 				'action'  => function () {
@@ -119,6 +132,42 @@ Kirby::plugin(
 						);
 					}
 					$cli->table( $rows );
+				},
+			),
+			'silvertrail:records' => array(
+				'description' => 'Exports the consent records as CSV, or prunes the expired ones.',
+				'args'        => array(
+					'action' => array(
+						'description'  => 'export or prune',
+						'defaultValue' => 'export',
+					),
+					'file'   => array(
+						'longPrefix'  => 'file',
+						'description' => 'Write to this file instead of the standard output.',
+					),
+				),
+				'command'     => function ( $cli ): void {
+					$host = Core::host();
+					if ( ! $host instanceof KirbyHost || ! Records::enabled() ) {
+						$cli->error( 'Records are turned off.' );
+						return;
+					}
+					$records = new Records( $cli->kirby(), $host );
+					if ( 'prune' === $cli->arg( 'action' ) ) {
+						$cli->success( sprintf( 'Pruned %d records.', $records->prune() ) );
+						return;
+					}
+					$file   = is_string( $cli->arg( 'file' ) ) && '' !== $cli->arg( 'file' ) ? $cli->arg( 'file' ) : 'php://stdout';
+					$handle = fopen( $file, 'w' );
+					if ( false === $handle ) {
+						$cli->error( "Cannot write to {$file}." );
+						return;
+					}
+					$count = $records->export( $handle );
+					fclose( $handle );
+					if ( 'php://stdout' !== $file ) {
+						$cli->success( sprintf( 'Exported %d records to %s.', $count, $file ) );
+					}
 				},
 			),
 			'silvertrail:validate' => array(

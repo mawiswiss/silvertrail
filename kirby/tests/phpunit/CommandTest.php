@@ -72,6 +72,24 @@ final class CommandTest extends TestCase {
 		$this->assertSame( 'youtube.com youtube-nocookie.com youtu.be ytimg.com', $rows['youtube']['hosts'] );
 	}
 
+	public function test_records_export_to_a_file_or_say_they_are_off(): void {
+		$this->app();
+		$this->run_command( 'silvertrail:records' );
+		$this->assertSame( array( 'error', 'Records are turned off.' ), $this->said[0] );
+
+		$this->said = array();
+		$this->app( array( 'options' => array( 'mawiswiss.silvertrail' => array( 'records' => true ) ) ) );
+		$this->run_command(
+			'silvertrail:records',
+			array(
+				'action' => 'export',
+				'file'   => $this->root . '/records.csv',
+			)
+		);
+		$this->assertSame( array( 'success', 'Exported 0 records to ' . $this->root . '/records.csv.' ), $this->said[0] );
+		$this->assertSame( "consent_id,revision,choices,source,created_at\n", file_get_contents( $this->root . '/records.csv' ) );
+	}
+
 	/**
 	 * @param array<string, mixed> $args
 	 */

@@ -69,7 +69,8 @@ final class Output {
 			$html  .= '' === $design ? '' : '<style id="silvertrail-design">' . $design . '</style>';
 		}
 		$webmcp = Settings::get( 'webmcp' ) ? $this->asset( 'webmcp.js' ) : '';
-		$html  .= '<script>window.silvertrailConfig = ' . json_encode( Payload::data( array(), $webmcp ), JSON_HEX_TAG | JSON_HEX_AMP ) . ';</script>';
+		$record = ( new Records( $this->kirby, $this->host ) )->listening() ? $this->kirby->url( 'index' ) . '/silvertrail/record' : '';
+		$html  .= '<script>window.silvertrailConfig = ' . json_encode( Payload::data( array(), $webmcp, $record, Records::enabled() ), JSON_HEX_TAG | JSON_HEX_AMP ) . ';</script>';
 		$html .= '<script src="' . $this->host->attr( $this->asset( 'silvertrail.js' ) ) . '" defer></script>';
 		foreach ( Tags::all() as $tag ) {
 			$attributes = $tag['attributes'] + ( '' === $tag['src'] ? array() : array( 'src' => $tag['src'] ) );

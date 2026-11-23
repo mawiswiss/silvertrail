@@ -67,9 +67,10 @@ return [
 | `imprint` | `''` | The imprint, as a page ID or a URL. Without it, the page picked in the Panel counts. |
 | `locale` | `'en'` | The language of a site without Kirby languages. A multi-language site uses the current language. |
 | `gpcSince` | none | The date Global Privacy Control applies from, as `YYYY-MM-DD`, for `/.well-known/gpc.json`. |
+| `records_root` | `site/logs/silvertrail` | The folder that keeps the consent records. |
 | `design` | `[]` | Design tokens by name, as in [the design filter](styling.md), such as `['background' => '#101820', 'accent' => '#ffcc00']`. |
 
-These settings work as in WordPress, under the same names: `enabled`, `layout`, `bar_position`, `require_choice`, `appearance` (`light` or `dark`, anything else is light), `texts`, `load_css`, `expiry_months`, `gpc`, `trail`, `floating_button`, `floating_position`, `webmcp` and `webmcp_tokens`. [Settings](settings.md) describes them. `texts` is keyed by language code, such as `de`.
+These settings work as in WordPress, under the same names: `enabled`, `layout`, `bar_position`, `require_choice`, `appearance` (`light` or `dark`, anything else is light), `texts`, `load_css`, `expiry_months`, `gpc`, `trail`, `floating_button`, `floating_position`, `records`, `retention_days`, `webmcp` and `webmcp_tokens`. [Settings](settings.md) describes them. `texts` is keyed by language code, such as `de`.
 
 Silvertrail does not notice by itself when the services change on Kirby. Raise the revision, in code or in the Panel, when visitors should decide again.
 
@@ -134,6 +135,14 @@ The stylesheet uses the same custom properties as in WordPress, listed in [Styli
 
 The banner speaks English and German. For another language, or other words, put a translation into `site/silvertrail/texts-{language}.json` or `site/silvertrail/texts.json`, with the keys from [Texts](texts.md).
 
+## Consent records
+
+With `records` on, in code or in the Panel, every decision is posted to `/silvertrail/record` and kept as one line of JSON in `site/logs/silvertrail/records.jsonl`, with the columns [Records](records.md#what-is-stored) describes: a random consent ID, the revision, the choices, where the choice was made and the time. No IP address and no browser details. Records older than `retention_days` go once a day as new ones come in.
+
+Kirby's `.htaccess` keeps the `site` folder private. On nginx, deny it as [Kirby's nginx guide](https://getkirby.com/docs/cookbook/setup/nginx) shows, or set `records_root` to a folder outside the web root. The Panel's system view warns when the site folder is public. PHP's built-in server, which `kirby/router.php` drives for local development, serves it anyway.
+
+The `silvertrail.recorded` hook gets each decision as `$record`, also with records off, for a site that keeps them in its own system. The data comes from the browser unverified.
+
 ## On the shell
 
 With [Kirby CLI](https://github.com/getkirby/cli) installed:
@@ -143,10 +152,12 @@ With [Kirby CLI](https://github.com/getkirby/cli) installed:
 | `kirby silvertrail:validate` | Lists what the config gets wrong, or says it is fine. |
 | `kirby silvertrail:services` | Lists the services with their group, consent and hosts. |
 | `kirby silvertrail:settings` | Lists every setting with its value and its source: `code`, `panel` or `default`. |
+| `kirby silvertrail:records export --file=records.csv` | Exports the consent records as CSV, to the standard output without `--file`. |
+| `kirby silvertrail:records prune` | Drops the records past `retention_days` at once. |
 
 ## What the Kirby plugin leaves out
 
-Consent records, the Leak check and Write with AI are WordPress only for now. Kirby has no theme.json, so the design comes from the `design` option instead. The WP Consent API exists only in WordPress.
+The Leak check and Write with AI are WordPress only for now. Kirby has no theme.json, so the design comes from the `design` option instead. The WP Consent API exists only in WordPress.
 
 ## Free, with an honour licence
 
