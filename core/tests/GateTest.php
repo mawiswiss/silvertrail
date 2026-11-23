@@ -47,6 +47,15 @@ final class GateTest extends TestCase {
 		$this->assertSame( $html, Gate::html( $html, 'light' ) );
 	}
 
+	public function test_a_host_that_gates_scripts_itself_gets_only_the_embeds(): void {
+		$html = Gate::html( '<script src="https://stats.example.test/s.js"></script><iframe src="https://www.youtube.com/embed/x"></iframe>', 'light', false );
+
+		$this->assertStringStartsWith( '<script src="https://stats.example.test/s.js"></script>', $html );
+		$this->assertStringContainsString( 'data-silvertrail-embed="youtube"', $html );
+		$this->assertSame( 'youtube', Gate::service( '<blockquote></blockquote><iframe src="https://other.example.test/x"></iframe><iframe src="https://youtu.be/x"></iframe>' ) );
+		$this->assertNull( Gate::service( '<blockquote>No frame</blockquote>' ) );
+	}
+
 	public function test_a_large_inline_script_does_not_let_a_tracker_through(): void {
 		$html = '<script>var big = "' . str_repeat( 'x', 2000000 ) . '";</script><script src="https://stats.example.test/s.js"></script>';
 

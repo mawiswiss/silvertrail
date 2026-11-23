@@ -8,8 +8,8 @@ declare(strict_types=1);
 namespace Silvertrail\Core;
 
 /**
- * Holds back the scripts and iframes of known services on a finished page, for hosts
- * without hooks on single scripts and embeds. Only their opening tags change.
+ * Holds back the scripts and iframes of known services in HTML: a finished page, or a host's content
+ * when it gates scripts in its own way. A script only gets a new opening tag, an iframe a placeholder.
  */
 final class Gate {
 
@@ -20,7 +20,7 @@ final class Gate {
 	/**
 	 * Walks the page with string search, because one pattern over whole elements gives up on a large inline script.
 	 */
-	public static function html( string $html, string $appearance ): string {
+	public static function html( string $html, string $appearance, bool $scripts = true ): string {
 		$out = '';
 		$at  = 0;
 		while ( 1 === preg_match( '#<!--|<(script|iframe|template|textarea)\b#i', $html, $found, PREG_OFFSET_CAPTURE, $at ) ) {
@@ -36,7 +36,7 @@ final class Gate {
 			}
 			$element = substr( $html, $start, $end - $start );
 			$out    .= substr( $html, $at, $start - $at ) . match ( $tag ) {
-				'script' => self::script( $element ),
+				'script' => $scripts ? self::script( $element ) : $element,
 				'iframe' => self::iframe( $element, $appearance ),
 				default  => $element,
 			};
@@ -101,12 +101,26 @@ final class Gate {
 		return '<script' . $added . $rest . substr( $element, strlen( $open ) );
 	}
 
+	/**
+	 * The service of the first iframe from a known host, as in an oEmbed's HTML.
+	 */
+	public static function service( string $html ): ?string {
+		preg_match_all( '#<iframe\b[^>]*>#i', $html, $tags );
+		foreach ( $tags[0] as $tag ) {
+			$src     = self::attributes( $tag )['src'] ?? '';
+			$service = '' === $src ? null : Config::service_for_url( $src );
+			if ( null !== $service ) {
+				return $service;
+			}
+		}
+		return null;
+	}
+
 	private static function iframe( string $element, string $appearance ): string {
 		if ( str_contains( $element, self::MARK ) ) {
 			return $element;
 		}
-		$src     = self::attributes( substr( $element, 0, (int) strpos( $element, '>' ) + 1 ) )['src'] ?? '';
-		$service = '' === $src ? null : Config::service_for_url( $src );
+		$service = self::service( substr( $element, 0, (int) strpos( $element, '>' ) + 1 ) );
 		return null === $service ? $element : self::wrap( $element, $service, $appearance );
 	}
 
