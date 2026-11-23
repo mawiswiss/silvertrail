@@ -18,6 +18,8 @@ interface Host {
 	public function filter( string $hook, mixed $value, mixed ...$args ): mixed;
 
 	/**
+	 * Whether anything listens on the hook, a filter or an action.
+	 *
 	 * @param non-empty-string $hook
 	 */
 	public function has_filter( string $hook ): bool;
@@ -25,7 +27,7 @@ interface Host {
 	/**
 	 * @param non-empty-string $hook
 	 */
-	public function action( string $hook ): void;
+	public function action( string $hook, mixed ...$args ): void;
 
 	public function option( string $name, mixed $fallback = null ): mixed;
 

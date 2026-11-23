@@ -13,11 +13,12 @@ use Kirby\Http\Response;
 use Silvertrail\Core\Config;
 use Silvertrail\Core\Core;
 use Silvertrail\Core\Leaks;
+use Silvertrail\Core\Records;
 use Silvertrail\Core\Settings;
 use Silvertrail\Kirby\KirbyHost;
 use Silvertrail\Kirby\LeakCheck;
 use Silvertrail\Kirby\Output;
-use Silvertrail\Kirby\Records;
+use Silvertrail\Kirby\RecordFile;
 use Silvertrail\Kirby\StylingBrief;
 use Silvertrail\Kirby\Visitor;
 
@@ -84,12 +85,11 @@ Kirby::plugin(
 				'pattern' => 'silvertrail/record',
 				'method'  => 'POST',
 				'action'  => function () {
-					$host    = Core::host();
-					$records = $host instanceof KirbyHost ? new Records( kirby(), $host ) : null;
-					if ( null === $records || ! $records->listening() ) {
+					$host = Core::host();
+					if ( ! $host instanceof KirbyHost || ! Records::listening() ) {
 						return $this->next();
 					}
-					return new Response( '', 'text/plain', $records->receive( kirby()->request()->body()->contents() ) );
+					return new Response( '', 'text/plain', Records::receive( kirby()->request()->body()->contents(), new RecordFile( $host ) ) );
 				},
 			),
 			array(
@@ -210,9 +210,9 @@ Kirby::plugin(
 						$cli->error( 'Records are turned off.' );
 						return;
 					}
-					$records = new Records( $cli->kirby(), $host );
+					$records = new RecordFile( $host );
 					if ( 'prune' === $cli->arg( 'action' ) ) {
-						$cli->success( sprintf( 'Pruned %d records.', $records->prune() ) );
+						$cli->success( sprintf( 'Pruned %d records.', Records::prune( $records ) ) );
 						return;
 					}
 					$file   = is_string( $cli->arg( 'file' ) ) && '' !== $cli->arg( 'file' ) ? $cli->arg( 'file' ) : 'php://stdout';
@@ -221,7 +221,7 @@ Kirby::plugin(
 						$cli->error( "Cannot write to {$file}." );
 						return;
 					}
-					$count = $records->export( $handle );
+					$count = Records::export( $records, $handle );
 					fclose( $handle );
 					if ( 'php://stdout' !== $file ) {
 						$cli->success( sprintf( 'Exported %d records to %s.', $count, $file ) );

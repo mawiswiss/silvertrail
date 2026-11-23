@@ -59,12 +59,12 @@ final class FakeHost implements Host {
 	}
 
 	public function has_filter( string $hook ): bool {
-		return array() !== ( $this->filters[ $hook ] ?? array() );
+		return array() !== ( $this->filters[ $hook ] ?? array() ) || array() !== ( $this->actions[ $hook ] ?? array() );
 	}
 
-	public function action( string $hook ): void {
+	public function action( string $hook, mixed ...$args ): void {
 		foreach ( $this->actions[ $hook ] ?? array() as $callback ) {
-			$callback();
+			$callback( ...$args );
 		}
 	}
 

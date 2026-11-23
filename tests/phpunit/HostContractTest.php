@@ -18,6 +18,7 @@ final class HostContractTest extends WP_UnitTestCase {
 	public function tear_down(): void {
 		remove_all_filters( 'silvertrail_translation' );
 		remove_all_actions( 'silvertrail_register' );
+		remove_all_actions( 'silvertrail_recorded' );
 		unset( $_COOKIE['silvertrail_contract'], $_SERVER['HTTP_SEC_GPC'] );
 		delete_option( 'silvertrail_contract' );
 		remove_all_filters( 'stylesheet_directory' );

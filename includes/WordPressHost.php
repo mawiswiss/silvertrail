@@ -24,8 +24,8 @@ final class WordPressHost implements Host {
 		return (bool) has_filter( $hook );
 	}
 
-	public function action( string $hook ): void {
-		do_action( $hook ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound
+	public function action( string $hook, mixed ...$args ): void {
+		do_action( $hook, ...$args ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound
 	}
 
 	public function option( string $name, mixed $fallback = null ): mixed {

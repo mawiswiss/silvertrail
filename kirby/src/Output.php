@@ -10,6 +10,7 @@ use Silvertrail\Core\ConsentMode;
 use Silvertrail\Core\Design;
 use Silvertrail\Core\Gate;
 use Silvertrail\Core\Payload;
+use Silvertrail\Core\Records;
 use Silvertrail\Core\Reopen;
 use Silvertrail\Core\Settings;
 use Silvertrail\Core\Tags;
@@ -73,7 +74,7 @@ final class Output {
 			$html .= '<style id="silvertrail-site">' . str_replace( '</', '<\\/', (string) file_get_contents( $own ) ) . '</style>';
 		}
 		$webmcp = Settings::get( 'webmcp' ) ? $this->asset( 'webmcp.js' ) : '';
-		$record = ( new Records( $this->kirby, $this->host ) )->listening() ? rtrim( $this->kirby->url( 'index' ), '/' ) . '/silvertrail/record' : '';
+		$record = Records::listening() ? rtrim( $this->kirby->url( 'index' ), '/' ) . '/silvertrail/record' : '';
 		$html  .= '<script>window.silvertrailConfig = ' . json_encode( Payload::data( array(), $webmcp, $record, Records::enabled() ), JSON_HEX_TAG | JSON_HEX_AMP ) . ';</script>';
 		$html .= '<script src="' . $this->host->attr( $this->asset( 'silvertrail.js' ) ) . '" defer></script>';
 		foreach ( Tags::all() as $tag ) {

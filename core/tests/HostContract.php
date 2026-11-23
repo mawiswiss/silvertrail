@@ -49,17 +49,26 @@ trait HostContract {
 		$this->assertSame( array( 'kept' ), $host->filter( 'silvertrail_texts', array( 'kept' ) ) );
 	}
 
-	public function test_contract_an_action_runs_its_callbacks(): void {
-		$ran = 0;
+	public function test_contract_an_action_runs_its_callbacks_with_its_arguments(): void {
+		$ran = array();
 		$this->add_contract_action(
 			'silvertrail_register',
 			static function () use ( &$ran ): void {
-				++$ran;
+				$ran[] = 'registered';
 			}
 		);
-		$this->contract_host()->action( 'silvertrail_register' );
+		$this->add_contract_action(
+			'silvertrail_recorded',
+			static function ( array $record ) use ( &$ran ): void {
+				$ran[] = $record['source'];
+			}
+		);
+		$host = $this->contract_host();
+		$host->action( 'silvertrail_register' );
+		$host->action( 'silvertrail_recorded', array( 'source' => 'banner' ) );
 
-		$this->assertSame( 1, $ran );
+		$this->assertSame( array( 'registered', 'banner' ), $ran );
+		$this->assertTrue( $host->has_filter( 'silvertrail_recorded' ), 'An action counts as something listening.' );
 	}
 
 	public function test_contract_keeps_what_core_saves_and_settings_are_an_array(): void {

@@ -32,6 +32,14 @@ final class KirbyHost implements Host {
 		'silvertrail_reopen_icon'   => array( 'silvertrail.reopenIcon', 'icon', array() ),
 	);
 
+	/**
+	 * Core action => Kirby hook, and the names of its arguments.
+	 */
+	private const ACTIONS = array(
+		'silvertrail_register' => array( 'silvertrail.register', array() ),
+		'silvertrail_recorded' => array( 'silvertrail.recorded', array( 'record' ) ),
+	);
+
 	/** @var array<string, array<string, string>> */
 	private array $strings = array();
 
@@ -59,14 +67,20 @@ final class KirbyHost implements Host {
 	}
 
 	public function has_filter( string $hook ): bool {
-		$hooks = $this->kirby->extensions( 'hooks' );
-		return isset( self::HOOKS[ $hook ] ) && array() !== ( $hooks[ self::HOOKS[ $hook ][0] ] ?? array() );
+		$name = self::HOOKS[ $hook ][0] ?? self::ACTIONS[ $hook ][0] ?? null;
+		return null !== $name && array() !== ( $this->kirby->extensions( 'hooks' )[ $name ] ?? array() );
 	}
 
-	public function action( string $hook ): void {
-		if ( 'silvertrail_register' === $hook ) {
-			$this->kirby->trigger( 'silvertrail.register' );
+	public function action( string $hook, mixed ...$args ): void {
+		if ( ! isset( self::ACTIONS[ $hook ] ) ) {
+			return;
 		}
+		[ $name, $names ] = self::ACTIONS[ $hook ];
+		$arguments        = array();
+		foreach ( $names as $index => $argument ) {
+			$arguments[ $argument ] = $args[ $index ] ?? null;
+		}
+		$this->kirby->trigger( $name, $arguments );
 	}
 
 	/**

@@ -29,8 +29,8 @@ final class KirbyHostTest extends TestCase {
 	}
 
 	protected function add_contract_action( string $hook, callable $callback ): void {
-		$this->hooks[ str_replace( '_', '.', $hook ) ] = function () use ( $callback ): void {
-			$callback();
+		$this->hooks[ str_replace( '_', '.', $hook ) ] = function ( mixed $record = null ) use ( $callback ): void {
+			$callback( ...( null === $record ? array() : array( $record ) ) );
 		};
 	}
 

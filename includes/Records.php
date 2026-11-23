@@ -16,16 +16,13 @@ use WP_REST_Response;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Opt-in records of each decision: a random consent ID, the revision, the choices and
- * the time. No IP address and no browser details.
+ * WordPress's side of the consent records: the table, the daily job, the REST route and the download.
+ * Core checks, stores and exports each record.
  */
 final class Records {
 
-	public const TABLE   = 'silvertrail_records';
-	public const CRON    = 'silvertrail_prune_records';
-	public const SOURCES = CoreRecords::SOURCES;
-
-	private const MAX_BODY = CoreRecords::MAX_BODY;
+	public const TABLE = 'silvertrail_records';
+	public const CRON  = 'silvertrail_prune_records';
 
 	public static function register(): void {
 		add_action( 'rest_api_init', array( self::class, 'route' ) );
@@ -37,14 +34,11 @@ final class Records {
 	}
 
 	public static function enabled(): bool {
-		return (bool) Settings::get( 'records' );
+		return CoreRecords::enabled();
 	}
 
-	/**
-	 * The endpoint exists only when something will use what it receives.
-	 */
 	public static function listening(): bool {
-		return self::enabled() || has_action( 'silvertrail_recorded' );
+		return CoreRecords::listening();
 	}
 
 	public static function table(): string {
@@ -118,40 +112,19 @@ final class Records {
 		);
 	}
 
+	/**
+	 * Core fires silvertrail_recorded for every decision a visitor makes, with the record. The data comes from the browser unverified.
+	 */
 	public static function record( WP_REST_Request $request ): WP_REST_Response|WP_Error {
-		if ( ! Settings::get( 'enabled' ) ) {
-			return new WP_REST_Response( null, 204 );
-		}
-		if ( strlen( (string) $request->get_body() ) > self::MAX_BODY ) {
-			return new WP_Error( 'silvertrail_too_large', 'Too large.', array( 'status' => 413 ) );
-		}
-		$record = CoreRecords::parse( $request->get_json_params() );
-		if ( null === $record ) {
-			return new WP_Error( 'silvertrail_invalid', 'Invalid record.', array( 'status' => 400 ) );
-		}
-
-		if ( self::enabled() ) {
-			self::heal();
-			global $wpdb;
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- a custom table.
-			$wpdb->insert( self::table(), array( 'choices' => (string) wp_json_encode( $record['choices'] ) ) + $record );
-		}
-
-		/**
-		 * Fires for every decision a visitor makes. The data comes from the browser unverified.
-		 *
-		 * @param array{consent_id: string, revision: int, choices: list<string>, source: string, created_at: string} $record
-		 */
-		do_action( 'silvertrail_recorded', $record );
-
-		return new WP_REST_Response( null, 204 );
+		return match ( CoreRecords::receive( (string) $request->get_body(), new RecordTable() ) ) {
+			413     => new WP_Error( 'silvertrail_too_large', 'Too large.', array( 'status' => 413 ) ),
+			400     => new WP_Error( 'silvertrail_invalid', 'Invalid record.', array( 'status' => 400 ) ),
+			default => new WP_REST_Response( null, 204 ),
+		};
 	}
 
 	public static function prune(): void {
-		global $wpdb;
-		$cutoff = gmdate( 'Y-m-d H:i:s', time() - max( 30, (int) Settings::get( 'retention_days' ) ) * DAY_IN_SECONDS );
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- a custom table.
-		$wpdb->query( $wpdb->prepare( 'DELETE FROM %i WHERE created_at < %s', self::table(), $cutoff ) );
+		CoreRecords::prune( new RecordTable() );
 		if ( ! self::enabled() && ! self::has_rows() ) {
 			wp_clear_scheduled_hook( self::CRON );
 		}
@@ -161,23 +134,7 @@ final class Records {
 	 * @param resource $handle
 	 */
 	public static function export( $handle ): int {
-		global $wpdb;
-		fputcsv( $handle, array( 'consent_id', 'revision', 'choices', 'source', 'created_at' ), ',', '"', '' );
-		$count = 0;
-		$last  = 0;
-		do {
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- a custom table, read in pages.
-			$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT id, consent_id, revision, choices, source, created_at FROM %i WHERE id > %d ORDER BY id LIMIT 1000', self::table(), $last ), ARRAY_A );
-			$rows = is_array( $rows ) ? $rows : array();
-			foreach ( $rows as $row ) {
-				$last = (int) $row['id'];
-				unset( $row['id'] );
-				fputcsv( $handle, $row, ',', '"', '' );
-				++$count;
-			}
-			$fetched = count( $rows );
-		} while ( 1000 === $fetched );
-		return $count;
+		return CoreRecords::export( new RecordTable(), $handle );
 	}
 
 	public static function download(): void {
