@@ -64,6 +64,14 @@ final class ConfigTest extends TestCase {
 		$this->assertSame( $first + 2, Config::ask_again() );
 	}
 
+	public function test_a_revision_the_site_sets_wins_and_is_not_saved(): void {
+		$this->host->fixed = 4;
+		Config::register_service( 'stats', array( 'group' => 'statistics' ) );
+
+		$this->assertSame( 4, Config::revision() );
+		$this->assertArrayNotHasKey( Config::VERSION_OPTION, $this->host->options );
+	}
+
 	public function test_the_cookie_follows_the_host(): void {
 		$this->host->suffix = '_3';
 		$this->host->path   = '/shop/';

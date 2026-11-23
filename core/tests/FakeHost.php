@@ -45,6 +45,8 @@ final class FakeHost implements Host {
 
 	public bool $scan = false;
 
+	public ?int $fixed = null;
+
 	public function filter( string $hook, mixed $value, mixed ...$args ): mixed {
 		foreach ( $this->filters[ $hook ] ?? array() as $callback ) {
 			$value = $callback( $value, ...$args );
@@ -68,6 +70,10 @@ final class FakeHost implements Host {
 
 	public function save( string $name, mixed $value, bool $autoload ): void {
 		$this->options[ $name ] = $value;
+	}
+
+	public function revision(): ?int {
+		return $this->fixed;
 	}
 
 	public function translate( string $text ): string {

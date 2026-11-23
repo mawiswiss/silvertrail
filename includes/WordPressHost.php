@@ -36,6 +36,10 @@ final class WordPressHost implements Host {
 		update_option( $name, $value, $autoload );
 	}
 
+	public function revision(): ?int {
+		return null;
+	}
+
 	public function translate( string $text ): string {
 		return __( $text, 'silvertrail' ); // phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText
 	}

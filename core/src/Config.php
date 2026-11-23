@@ -177,6 +177,11 @@ final class Config {
 		if ( null !== self::$revision ) {
 			return self::$revision;
 		}
+		$fixed = Core::host()->revision();
+		if ( null !== $fixed ) {
+			self::$revision = $fixed;
+			return $fixed;
+		}
 
 		$ids = self::consent_ids();
 		sort( $ids );

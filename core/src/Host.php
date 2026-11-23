@@ -31,6 +31,11 @@ interface Host {
 
 	public function save( string $name, mixed $value, bool $autoload ): void;
 
+	/**
+	 * A consent revision the site sets itself, or null to let core count changes in its options.
+	 */
+	public function revision(): ?int;
+
 	public function translate( string $text ): string;
 
 	public function translate_plural( string $single, string $plural, int $number ): string;
