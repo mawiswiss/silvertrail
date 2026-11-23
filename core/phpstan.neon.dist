@@ -1,0 +1,6 @@
+# No WordPress stubs: a WordPress function in core fails this analysis.
+parameters:
+    level: 8
+    paths:
+        - src
+    treatPhpDocTypesAsCertain: false

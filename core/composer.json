@@ -1,0 +1,24 @@
+{
+    "name": "mawiswiss/silvertrail-core",
+    "description": "The CMS-independent core of Silvertrail: services, consent, texts and the banner's data.",
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Marc Wieland",
+            "email": "mail@marcwieland.name",
+            "homepage": "https://marcwieland.name"
+        }
+    ],
+    "require": {
+        "php": ">=8.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "Silvertrail\\Core\\": "src/"
+        },
+        "files": [
+            "src/functions.php"
+        ]
+    }
+}

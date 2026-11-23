@@ -20,6 +20,7 @@ jobs:
       - run: composer install --no-interaction --no-progress
       - run: composer lint
       - run: composer analyse
+      - run: composer test:core
 
   docs:
     runs-on: ubuntu-latest

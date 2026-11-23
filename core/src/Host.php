@@ -1,0 +1,88 @@
+<?php
+/**
+ * @package Silvertrail
+ */
+
+declare(strict_types=1);
+
+namespace Silvertrail\Core;
+
+/**
+ * What core needs from the CMS it runs in.
+ */
+interface Host {
+
+	/**
+	 * @param non-empty-string $hook
+	 */
+	public function filter( string $hook, mixed $value, mixed ...$args ): mixed;
+
+	/**
+	 * @param non-empty-string $hook
+	 */
+	public function has_filter( string $hook ): bool;
+
+	/**
+	 * @param non-empty-string $hook
+	 */
+	public function action( string $hook ): void;
+
+	public function option( string $name, mixed $fallback = null ): mixed;
+
+	public function save( string $name, mixed $value, bool $autoload ): void;
+
+	public function translate( string $text ): string;
+
+	public function translate_plural( string $single, string $plural, int $number ): string;
+
+	public function locale(): string;
+
+	/**
+	 * @template T
+	 * @param callable(): T $callback
+	 * @return T
+	 */
+	public function in_locale( string $locale, callable $callback ): mixed;
+
+	public function html( string $text ): string;
+
+	public function attr( string $text ): string;
+
+	public function url( string $url ): string;
+
+	/**
+	 * @param PHP_URL_HOST|PHP_URL_PATH $component
+	 */
+	public function url_part( string $url, int $component ): ?string;
+
+	public function cookie( string $name ): ?string;
+
+	public function header( string $name ): ?string;
+
+	/**
+	 * Keeps the consent cookies of sites that share a host apart, such as a network's sites.
+	 */
+	public function cookie_suffix(): string;
+
+	public function home_path(): string;
+
+	public function privacy_url(): string;
+
+	public function scanning(): bool;
+
+	/**
+	 * The site's own copy of one of the files, or ''.
+	 *
+	 * @param list<string> $names
+	 */
+	public function file( array $names ): string;
+
+	/**
+	 * @param array<string, mixed> $args
+	 */
+	public function render( string $template, array $args ): string;
+
+	public function wrong( string $source, string $message ): void;
+
+	public function ready(): bool;
+}

@@ -3,7 +3,7 @@
 /test-results/
 /build/
 /playwright-report/
-/.phpunit.result.cache
+.phpunit.result.cache
 /.wp-env.override.json
 /site/docs/
 /site/llms.txt

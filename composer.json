@@ -42,7 +42,11 @@
     },
     "scripts": {
         "lint": "phpcs",
-        "analyse": "phpstan analyse --memory-limit=1G",
-        "test": "phpunit"
+        "analyse": [
+            "phpstan analyse --memory-limit=1G",
+            "phpstan analyse --memory-limit=1G -c core/phpstan.neon.dist"
+        ],
+        "test": "phpunit",
+        "test:core": "phpunit -c core/phpunit.xml.dist"
     }
 }

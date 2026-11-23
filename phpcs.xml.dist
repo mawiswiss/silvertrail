@@ -18,6 +18,15 @@
 		<!-- PSR-4 class files, loaded by the autoloader in silvertrail.php. -->
 		<exclude name="WordPress.Files.FileName"/>
 	</rule>
+
+	<!-- Core runs outside WordPress too, so it calls PHP's own functions. -->
+	<rule ref="WordPress.WP.AlternativeFunctions">
+		<exclude-pattern>/core/src/*</exclude-pattern>
+	</rule>
+	<!-- The shims keep WordPress's signatures, domain included. -->
+	<rule ref="Generic.CodeAnalysis.UnusedFunctionParameter">
+		<exclude-pattern>/core/src/functions.php</exclude-pattern>
+	</rule>
 	<rule ref="WordPress-Docs">
 		<exclude name="Squiz.Commenting"/>
 		<exclude name="Generic.Commenting.DocComment.MissingShort"/>

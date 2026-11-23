@@ -27,3 +27,9 @@
 /scripts
 /.wordpress-org
 /.mwgrc
+/.wp-env.override.json
+/core/tests
+/core/composer.json
+/core/phpunit.xml.dist
+/core/phpstan.neon.dist
+/kirby

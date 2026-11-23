@@ -25,18 +25,23 @@ const SILVERTRAIL_LICENSE_URL = 'https://marcwieland.name/support/';
 
 spl_autoload_register(
 	static function ( string $class_name ): void {
-		if ( ! str_starts_with( $class_name, 'Silvertrail\\' ) ) {
+		if ( str_starts_with( $class_name, 'Silvertrail\\Core\\' ) ) {
+			$path = __DIR__ . '/core/src/' . str_replace( '\\', '/', substr( $class_name, 17 ) ) . '.php';
+		} elseif ( str_starts_with( $class_name, 'Silvertrail\\' ) ) {
+			$path = __DIR__ . '/includes/' . str_replace( '\\', '/', substr( $class_name, 12 ) ) . '.php';
+		} else {
 			return;
 		}
-		$path = __DIR__ . '/includes/' . str_replace( '\\', '/', substr( $class_name, 12 ) ) . '.php';
 		if ( is_readable( $path ) ) {
 			require $path;
 		}
 	}
 );
 
+require __DIR__ . '/core/src/functions.php';
 require __DIR__ . '/includes/functions.php';
 
+Silvertrail\Core\Core::boot( new Silvertrail\WordPressHost() );
 Silvertrail\Plugin::boot();
 register_activation_hook( __FILE__, array( Silvertrail\Records::class, 'sync' ) );
 register_activation_hook( __FILE__, array( Silvertrail\Plugin::class, 'activated' ) );
