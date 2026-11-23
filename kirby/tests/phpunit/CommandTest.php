@@ -1,0 +1,74 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Silvertrail\Kirby\Tests;
+
+/**
+ * Runs the plugin's commands with a console that writes down what it was told.
+ */
+final class CommandTest extends TestCase {
+
+	/** @var list<array{0: string, 1: string}> */
+	private array $said = array();
+
+	public function test_validate_names_each_mistake_and_ends_with_the_licence(): void {
+		$this->app(
+			array(
+				'options' => array(
+					'mawiswiss.silvertrail' => array(
+						'services' => array(
+							'google-analytics' => array(
+								'tag_id' => 'UA-1',
+								'colour' => 'red',
+							),
+						),
+					),
+				),
+			)
+		);
+
+		$this->run_command( 'silvertrail:validate' );
+
+		$this->assertSame( array( 'error', 'error', 'out' ), array_column( $this->said, 0 ) );
+		$this->assertStringContainsString( 'unknown keys: colour', $this->said[0][1] );
+		$this->assertStringContainsString( 'Silvertrail is free.', $this->said[2][1] );
+	}
+
+	public function test_validate_says_when_the_config_is_fine(): void {
+		$this->app();
+
+		$this->run_command( 'silvertrail:validate' );
+
+		$this->assertSame( array( 'success', 'The config is fine. Silvertrail knows 4 services.' ), $this->said[0] );
+	}
+
+	/**
+	 * @param array<string, mixed> $args
+	 */
+	protected function run_command( string $name, array $args = array() ): void {
+		$command = kirby()->extension( 'commands', $name );
+		$this->assertIsArray( $command, "The plugin registers {$name}." );
+		$said = &$this->said;
+		$cli  = new class( $said, $args ) {
+			/**
+			 * @param list<array{0: string, 1: string}> $said
+			 * @param array<string, mixed>              $args
+			 */
+			public function __construct( private array &$said, private array $args ) {
+			}
+
+			public function __call( string $method, array $arguments ): mixed {
+				if ( 'arg' === $method ) {
+					return $this->args[ $arguments[0] ] ?? null;
+				}
+				if ( 'kirby' === $method ) {
+					return kirby();
+				}
+				$this->said[] = array( $method, (string) ( $arguments[0] ?? '' ) );
+				return $this;
+			}
+		};
+		$command['command']( $cli );
+	}
+}

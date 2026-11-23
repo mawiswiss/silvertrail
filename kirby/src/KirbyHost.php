@@ -48,6 +48,10 @@ final class KirbyHost implements Host {
 		return self::$problems;
 	}
 
+	public static function reset(): void {
+		self::$problems = array();
+	}
+
 	public function filter( string $hook, mixed $value, mixed ...$args ): mixed {
 		if ( ! isset( self::HOOKS[ $hook ] ) ) {
 			return $value;

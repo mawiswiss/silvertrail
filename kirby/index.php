@@ -49,15 +49,16 @@ Kirby::plugin(
 	KirbyHost::PLUGIN,
 	array(
 		'hooks'    => array(
+			// Kirby binds hooks to the app it is building, which kirby() may not return yet.
 			'system.loadPlugins:after' => function (): void {
-				Core::boot( new KirbyHost( kirby() ) );
+				Core::boot( new KirbyHost( $this ) );
 			},
 			'page.render:after'        => function ( string $contentType, string $html ): string {
 				if ( 'html' !== $contentType ) {
 					return $html;
 				}
 				$host = Core::host();
-				return $host instanceof KirbyHost ? ( new Output( kirby(), $host ) )->page( $html ) : $html;
+				return $host instanceof KirbyHost ? ( new Output( $this, $host ) )->page( $html ) : $html;
 			},
 		),
 		'routes'   => array(

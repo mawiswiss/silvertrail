@@ -47,6 +47,10 @@
             "phpstan analyse --memory-limit=1G -c core/phpstan.neon.dist"
         ],
         "test": "phpunit",
-        "test:core": "phpunit -c core/phpunit.xml.dist"
+        "test:core": "phpunit -c core/phpunit.xml.dist",
+        "test:kirby": [
+            "scripts/kirby-site.sh",
+            "phpunit -c kirby/phpunit.xml.dist"
+        ]
     }
 }
