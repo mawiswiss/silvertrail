@@ -7,7 +7,7 @@ namespace Silvertrail\Tests;
 use Silvertrail\Admin\StylingPrompt;
 use Silvertrail\Design;
 use Silvertrail\Frontend;
-use Silvertrail\Settings;
+use Silvertrail\Core\Settings;
 use WP_UnitTestCase;
 
 final class StylingTest extends WP_UnitTestCase {

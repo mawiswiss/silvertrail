@@ -11,7 +11,7 @@ use Silvertrail\Admin\Notices;
 use Silvertrail\Admin\SettingsPage;
 use Silvertrail\Config;
 use Silvertrail\Plugin;
-use Silvertrail\Settings;
+use Silvertrail\Core\Settings;
 
 defined( 'ABSPATH' ) || exit;
 

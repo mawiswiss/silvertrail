@@ -10,7 +10,7 @@ use Silvertrail\Config;
 use Silvertrail\Design;
 use Silvertrail\Plugin;
 use Silvertrail\Presets;
-use Silvertrail\Settings;
+use Silvertrail\Core\Settings;
 use Silvertrail\Texts;
 use WP_Privacy_Policy_Content;
 use WP_UnitTestCase;

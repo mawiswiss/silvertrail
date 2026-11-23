@@ -8,7 +8,7 @@ use Silvertrail\Config;
 use Silvertrail\Plugin;
 use Silvertrail\Reopen;
 use Silvertrail\Scan;
-use Silvertrail\Settings;
+use Silvertrail\Core\Settings;
 use WP_UnitTestCase;
 
 final class PluginTest extends WP_UnitTestCase {

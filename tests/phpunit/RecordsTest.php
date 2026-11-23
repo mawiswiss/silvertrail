@@ -6,7 +6,7 @@ namespace Silvertrail\Tests;
 
 use Silvertrail\Config;
 use Silvertrail\Records;
-use Silvertrail\Settings;
+use Silvertrail\Core\Settings;
 use WP_REST_Request;
 use WP_REST_Server;
 use WP_UnitTestCase;

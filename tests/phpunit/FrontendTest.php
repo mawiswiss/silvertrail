@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Silvertrail\Tests;
 
 use Silvertrail\Frontend;
-use Silvertrail\Settings;
+use Silvertrail\Core\Settings;
 use WP_UnitTestCase;
 
 final class FrontendTest extends WP_UnitTestCase {

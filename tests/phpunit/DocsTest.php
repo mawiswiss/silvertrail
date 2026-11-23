@@ -8,7 +8,7 @@ use ReflectionClass;
 use ReflectionMethod;
 use Silvertrail\Cli;
 use Silvertrail\Presets;
-use Silvertrail\Settings;
+use Silvertrail\Core\Settings;
 use Silvertrail\Texts;
 use WP_UnitTestCase;
 
@@ -71,12 +71,14 @@ final class DocsTest extends WP_UnitTestCase {
 
 	public function test_the_docs_name_every_hook(): void {
 		$source = '';
-		foreach ( new \RecursiveIteratorIterator( new \RecursiveDirectoryIterator( self::root() . '/includes' ) ) as $file ) {
-			if ( $file->isFile() && 'php' === $file->getExtension() ) {
-				$source .= file_get_contents( $file->getPathname() );
+		foreach ( array( '/includes', '/core/src' ) as $folder ) {
+			foreach ( new \RecursiveIteratorIterator( new \RecursiveDirectoryIterator( self::root() . $folder ) ) as $file ) {
+				if ( $file->isFile() && 'php' === $file->getExtension() ) {
+					$source .= file_get_contents( $file->getPathname() );
+				}
 			}
 		}
-		$hooks = self::found( "/(?:apply_filters|do_action)\(\s*'(silvertrail_[a-z_]+)'/", $source );
+		$hooks = self::found( "/(?:apply_filters|do_action|->filter|->action)\(\s*'(silvertrail_[a-z_]+)'/", $source );
 		$this->assertNotEmpty( $hooks );
 		foreach ( $hooks as $hook ) {
 			$this->assertDocumented( "`{$hook}`", 'the hook' );

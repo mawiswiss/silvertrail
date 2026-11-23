@@ -7,7 +7,7 @@ namespace Silvertrail\Tests;
 use Silvertrail\Admin\AgentPrompts;
 use Silvertrail\Admin\Notices;
 use Silvertrail\Admin\SettingsPage;
-use Silvertrail\Settings;
+use Silvertrail\Core\Settings;
 use Silvertrail\WebMcp;
 use WP_UnitTestCase;
 

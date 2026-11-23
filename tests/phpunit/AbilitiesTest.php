@@ -7,7 +7,7 @@ namespace Silvertrail\Tests;
 use Silvertrail\Admin\SettingsPage;
 use Silvertrail\Config;
 use Silvertrail\Presets;
-use Silvertrail\Settings;
+use Silvertrail\Core\Settings;
 use WP_Error;
 use WP_UnitTestCase;
 

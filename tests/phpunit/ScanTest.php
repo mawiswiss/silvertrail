@@ -7,7 +7,7 @@ namespace Silvertrail\Tests;
 use Silvertrail\Config;
 use Silvertrail\Frontend;
 use Silvertrail\Scan;
-use Silvertrail\Settings;
+use Silvertrail\Core\Settings;
 use WP_UnitTestCase;
 
 final class ScanTest extends WP_UnitTestCase {

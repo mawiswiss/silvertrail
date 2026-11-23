@@ -10,7 +10,7 @@ namespace Silvertrail\Admin;
 use Silvertrail\Config;
 use Silvertrail\Plugin;
 use Silvertrail\Presets;
-use Silvertrail\Settings;
+use Silvertrail\Core\Settings;
 use Silvertrail\WebMcp;
 
 defined( 'ABSPATH' ) || exit;

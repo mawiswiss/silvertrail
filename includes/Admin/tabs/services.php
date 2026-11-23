@@ -9,7 +9,7 @@ use Silvertrail\Admin\Notices;
 use Silvertrail\Admin\SettingsPage;
 use Silvertrail\Config;
 use Silvertrail\Presets;
-use Silvertrail\Settings;
+use Silvertrail\Core\Settings;
 
 defined( 'ABSPATH' ) || exit;
 

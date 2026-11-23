@@ -9,6 +9,7 @@ namespace Silvertrail;
 
 use Silvertrail\Admin\SettingsPage;
 use Silvertrail\Admin\StylingPrompt;
+use Silvertrail\Core\Settings;
 use WP_Error;
 
 defined( 'ABSPATH' ) || exit;

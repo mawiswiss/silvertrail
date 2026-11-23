@@ -6,7 +6,7 @@ namespace Silvertrail\Tests;
 
 use Silvertrail\Config;
 use Silvertrail\ConsentMode;
-use Silvertrail\Settings;
+use Silvertrail\Core\Settings;
 use Silvertrail\Snippets;
 use WP_UnitTestCase;
 

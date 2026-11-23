@@ -10,7 +10,7 @@ use Silvertrail\Admin\SettingsPage;
 use Silvertrail\Admin\StylingPrompt;
 use Silvertrail\Design;
 use Silvertrail\Frontend;
-use Silvertrail\Settings;
+use Silvertrail\Core\Settings;
 
 defined( 'ABSPATH' ) || exit;
 

@@ -5,9 +5,7 @@
 
 declare(strict_types=1);
 
-namespace Silvertrail;
-
-defined( 'ABSPATH' ) || exit;
+namespace Silvertrail\Core;
 
 /**
  * @phpstan-type PresetSetting array{enabled: bool, tag_id: string}
@@ -88,7 +86,7 @@ final class Settings {
 	 * @return array<string, mixed>
 	 */
 	public static function saved(): array {
-		$saved = get_option( self::OPTION, array() );
+		$saved = Core::host()->option( self::OPTION, array() );
 		return array_intersect_key( is_array( $saved ) ? $saved : array(), self::defaults() );
 	}
 
@@ -115,7 +113,7 @@ final class Settings {
 	 * Whether code sets the value, so the admin cannot change it.
 	 */
 	public static function in_code( string $key ): bool {
-		if ( in_array( $key, self::NOT_FILTERED, true ) || ! has_filter( 'silvertrail_settings' ) ) {
+		if ( in_array( $key, self::NOT_FILTERED, true ) || ! Core::host()->has_filter( 'silvertrail_settings' ) ) {
 			return false;
 		}
 		$stored   = self::stored();
@@ -147,7 +145,7 @@ final class Settings {
 			$clean[ $key ] = match ( $key ) {
 				'layout'            => self::layout( $value ),
 				'appearance'        => in_array( $value, array( 'light', 'dark' ), true ) ? $value : 'theme',
-				'imprint_page'      => absint( $value ),
+				'imprint_page'      => abs( (int) $value ),
 				'expiry_months'     => self::clamp( $value, 1, 13, $defaults['expiry_months'] ),
 				'retention_days'    => self::clamp( $value, 30, 3650, $defaults['retention_days'] ),
 				'floating_button'   => self::floating_button( $value ),
@@ -168,7 +166,7 @@ final class Settings {
 	 */
 	private static function filtered( array $values, bool $report = false ): array {
 		$input = array_diff_key( $values, array_flip( self::NOT_FILTERED ) );
-		if ( ! has_filter( 'silvertrail_settings' ) ) {
+		if ( ! Core::host()->has_filter( 'silvertrail_settings' ) ) {
 			return $input;
 		}
 
@@ -177,7 +175,7 @@ final class Settings {
 		 *
 		 * @param array<string, mixed> $settings Every setting except presets and texts.
 		 */
-		$filtered = apply_filters( 'silvertrail_settings', $input );
+		$filtered = Core::host()->filter( 'silvertrail_settings', $input );
 		$filtered = is_array( $filtered ) ? $filtered : array();
 		$known    = array_intersect_key( $filtered, $input );
 		$clean    = self::normalize( $known );
@@ -190,7 +188,7 @@ final class Settings {
 			foreach ( $known as $key => $value ) {
 				if ( $clean[ $key ] !== $value && ! ( is_scalar( $value ) && (string) $clean[ $key ] === (string) $value ) ) {
 					/* translators: 1: setting key, 2: the value used instead */
-					self::wrong( (string) $key, sprintf( __( 'The silvertrail_settings filter returned an invalid "%1$s", so Silvertrail uses %2$s.', 'silvertrail' ), $key, (string) wp_json_encode( $clean[ $key ] ) ) );
+					self::wrong( (string) $key, sprintf( __( 'The silvertrail_settings filter returned an invalid "%1$s", so Silvertrail uses %2$s.', 'silvertrail' ), $key, (string) json_encode( $clean[ $key ] ) ) );
 				}
 			}
 		}
@@ -230,7 +228,7 @@ final class Settings {
 			return;
 		}
 		self::$reported[ $key ] = true;
-		_doing_it_wrong( 'silvertrail_settings', esc_html( $message ), '1.0.0' );
+		Core::host()->wrong( 'silvertrail_settings', $message );
 	}
 
 	public static function reset(): void {

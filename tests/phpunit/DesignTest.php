@@ -6,7 +6,7 @@ namespace Silvertrail\Tests;
 
 use Silvertrail\Design;
 use Silvertrail\Frontend;
-use Silvertrail\Settings;
+use Silvertrail\Core\Settings;
 use WP_UnitTestCase;
 
 final class DesignTest extends WP_UnitTestCase {
