@@ -11,6 +11,7 @@ use Kirby\Cms\App as Kirby;
 use Kirby\Http\Response;
 use Silvertrail\Core\Config;
 use Silvertrail\Core\Core;
+use Silvertrail\Core\Leaks;
 use Silvertrail\Core\Settings;
 use Silvertrail\Core\Texts;
 use Silvertrail\Kirby\KirbyHost;
@@ -167,6 +168,43 @@ Kirby::plugin(
 					fclose( $handle );
 					if ( 'php://stdout' !== $file ) {
 						$cli->success( sprintf( 'Exported %d records to %s.', $count, $file ) );
+					}
+				},
+			),
+			'silvertrail:html-check' => array(
+				'description' => 'Lists what the HTML of each page loads from other hosts before consent. It runs no JavaScript.',
+				'args'        => array(
+					'pages' => array( 'description' => 'Page IDs, separated by commas. Defaults to the home page and the listed pages.' ),
+					'url'   => array(
+						'longPrefix'  => 'url',
+						'description' => 'The site address, to tell its own files from others. Defaults to the url option.',
+					),
+				),
+				'command'     => function ( $cli ): void {
+					$kirby = $cli->kirby();
+					$url   = is_string( $cli->arg( 'url' ) ) && '' !== $cli->arg( 'url' ) ? $cli->arg( 'url' ) : $kirby->url( 'index' );
+					$own   = (string) parse_url( $url, PHP_URL_HOST );
+					$ids   = is_string( $cli->arg( 'pages' ) ) && '' !== $cli->arg( 'pages' ) ? explode( ',', $cli->arg( 'pages' ) ) : null;
+					$pages = null === $ids
+						? array_merge( array( $kirby->site()->homePage() ), $kirby->site()->children()->listed()->not( $kirby->site()->homePage() )->values() )
+						: array_map( static fn( string $id ) => $kirby->page( trim( $id ) ), $ids );
+					$total = 0;
+					foreach ( $pages as $index => $page ) {
+						if ( null === $page ) {
+							$cli->error( 'No page ' . trim( (string) $ids[ $index ] ) . '.' );
+							continue;
+						}
+						$found  = Leaks::html( $page->render(), $own );
+						$total += count( $found );
+						$cli->out( $page->id() . ': ' . ( array() === $found ? 'nothing from other hosts' : count( $found ) . ' from other hosts' ) );
+						foreach ( $found as $item ) {
+							$service = null === $item['service'] ? 'listed by no service' : 'listed as ' . Config::get()['services'][ $item['service'] ]['name'];
+							$cli->out( "  {$item['tag']} from {$item['host']}, {$service}" );
+						}
+					}
+					$cli->out( 'This reads the HTML only, so it cannot see what scripts load once they run. The Leak check in a browser can: ' . rtrim( $kirby->url( 'index' ), '/' ) . '/silvertrail/leak-check' );
+					if ( 0 === $total ) {
+						$cli->success( 'Nothing in the HTML loads from another host before consent.' );
 					}
 				},
 			),

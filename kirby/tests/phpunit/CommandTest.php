@@ -90,6 +90,44 @@ final class CommandTest extends TestCase {
 		$this->assertSame( "consent_id,revision,choices,source,created_at\n", file_get_contents( $this->root . '/records.csv' ) );
 	}
 
+	public function test_the_html_check_names_what_pages_load_from_other_hosts(): void {
+		mkdir( $this->root . '/site/templates', 0777, true );
+		file_put_contents(
+			$this->root . '/site/templates/default.php',
+			'<!doctype html><html><head><script src="https://cdn.example.test/x.js"></script></head><body><iframe src="https://www.youtube.com/embed/x"></iframe><img src="/own.png"></body></html>'
+		);
+		$this->app(
+			array(
+				'site' => array(
+					'children' => array(
+						array(
+							'slug'     => 'home',
+							'template' => 'default',
+						),
+						array(
+							'slug'     => 'about',
+							'template' => 'default',
+							'num'      => 1,
+						),
+						array(
+							'slug'     => 'draft-like',
+							'template' => 'default',
+						),
+					),
+				),
+			)
+		);
+
+		$this->run_command( 'silvertrail:html-check' );
+
+		$said = array_column( $this->said, 1 );
+		$this->assertSame( 'home: 1 from other hosts', $said[0] );
+		$this->assertSame( '  script from cdn.example.test, listed by no service', $said[1] );
+		$this->assertSame( 'about: 1 from other hosts', $said[2], 'Listed pages are checked, unlisted ones are not.' );
+		$this->assertStringStartsWith( 'This reads the HTML only', $said[4] );
+		$this->assertNotContains( 'success', array_column( $this->said, 0 ) );
+	}
+
 	/**
 	 * @param array<string, mixed> $args
 	 */

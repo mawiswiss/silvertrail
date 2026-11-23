@@ -151,6 +151,8 @@ The plugin ships the same Playwright helpers as the WordPress plugin, so a CI su
 import { expectConsentWorks } from '../site/plugins/silvertrail/testing/expect-no-leaks.mjs';
 ```
 
+`kirby silvertrail:html-check` renders the home page and the listed pages, or the page IDs it gets separated by commas, and lists what their HTML loads from other hosts before consent: scripts, frames, styles, fonts, images and media, each with the service it belongs to. `--url` names the site's address when the config has no `url`, so the command can tell the site's own files apart. It runs no JavaScript, so a clean result says nothing about what scripts load once they run. The Playwright helpers see that.
+
 ## On the shell
 
 With [Kirby CLI](https://github.com/getkirby/cli) installed:
@@ -160,6 +162,7 @@ With [Kirby CLI](https://github.com/getkirby/cli) installed:
 | `kirby silvertrail:validate` | Lists what the config gets wrong, or says it is fine. |
 | `kirby silvertrail:services` | Lists the services with their group, consent and hosts. |
 | `kirby silvertrail:settings` | Lists every setting with its value and its source: `code`, `panel` or `default`. |
+| `kirby silvertrail:html-check` | Lists what the HTML of each page loads from other hosts before consent, without running JavaScript. |
 | `kirby silvertrail:records export --file=records.csv` | Exports the consent records as CSV, to the standard output without `--file`. |
 | `kirby silvertrail:records prune` | Drops the records past `retention_days` at once. |
 

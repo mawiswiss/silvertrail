@@ -117,7 +117,7 @@ final class Gate {
 	/**
 	 * @return array<string, string> Lowercase name => decoded value, '' for a boolean attribute.
 	 */
-	private static function attributes( string $tag ): array {
+	public static function attributes( string $tag ): array {
 		preg_match_all( '#\s([^\s=/>"\']+)(?:\s*=\s*(?:"([^"]*)"|\'([^\']*)\'|([^\s>"\']+)))?#', (string) preg_replace( '#^<[a-z0-9]+#i', '', $tag ), $found, PREG_SET_ORDER );
 		$attributes = array();
 		foreach ( $found as $match ) {

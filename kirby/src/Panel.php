@@ -307,7 +307,7 @@ final class Panel {
 			$lines[] = '- ' . $problem[1];
 		}
 		$lines[] = '';
-		$lines[] = '[Run the Leak check](' . $this->kirby->url( 'index' ) . '/silvertrail/leak-check)';
+		$lines[] = '[Run the Leak check](' . rtrim( $this->kirby->url( 'index' ), '/' ) . '/silvertrail/leak-check)';
 		$lines[] = '';
 		$lines[] = Core::license() . ' [Support Silvertrail](' . Core::LICENSE_URL . ')';
 		return implode( "\n", $lines );
