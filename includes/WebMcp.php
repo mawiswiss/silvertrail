@@ -8,6 +8,7 @@ declare(strict_types=1);
 namespace Silvertrail;
 
 use Silvertrail\Core\Settings;
+use Silvertrail\Core\WebMcp as CoreWebMcp;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -54,29 +55,10 @@ final class WebMcp {
 	}
 
 	/**
-	 * Reads the payload without checking the signature, which only the browser can.
-	 *
 	 * @return array{origin: string, feature: string, expiry: int, subdomains: bool}|null
 	 */
 	public static function read( string $token ): ?array {
-		$raw = base64_decode( $token, true ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode -- origin trial tokens are base64.
-		if ( false === $raw || strlen( $raw ) < 69 ) {
-			return null;
-		}
-		$length = unpack( 'N', substr( $raw, 65, 4 ) );
-		if ( false === $length || strlen( $raw ) < 69 + $length[1] ) {
-			return null;
-		}
-		$payload = json_decode( substr( $raw, 69, $length[1] ), true );
-		if ( ! is_array( $payload ) || ! is_string( $payload['origin'] ?? null ) || ! is_string( $payload['feature'] ?? null ) || ! is_int( $payload['expiry'] ?? null ) ) {
-			return null;
-		}
-		return array(
-			'origin'     => $payload['origin'],
-			'feature'    => $payload['feature'],
-			'expiry'     => $payload['expiry'],
-			'subdomains' => ! empty( $payload['isSubdomain'] ),
-		);
+		return CoreWebMcp::read( $token );
 	}
 
 	/**

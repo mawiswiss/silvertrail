@@ -12,6 +12,7 @@ use Silvertrail\Core\Payload;
 use Silvertrail\Core\Reopen;
 use Silvertrail\Core\Settings;
 use Silvertrail\Core\Tags;
+use Silvertrail\Core\WebMcp;
 
 /**
  * Turns a rendered Kirby page into one that loads nothing before consent and carries the banner.
@@ -52,10 +53,14 @@ final class Output {
 
 	private function head(): string {
 		$html = '';
+		foreach ( WebMcp::tokens() as $token ) {
+			$html .= '<meta http-equiv="origin-trial" content="' . $this->host->attr( $token ) . '">';
+		}
 		if ( Settings::get( 'load_css' ) ) {
 			$html .= '<link rel="stylesheet" href="' . $this->host->attr( $this->asset( 'silvertrail.css' ) ) . '">';
 		}
-		$html .= '<script>window.silvertrailConfig = ' . json_encode( Payload::data(), JSON_HEX_TAG | JSON_HEX_AMP ) . ';</script>';
+		$webmcp = Settings::get( 'webmcp' ) ? $this->asset( 'webmcp.js' ) : '';
+		$html  .= '<script>window.silvertrailConfig = ' . json_encode( Payload::data( array(), $webmcp ), JSON_HEX_TAG | JSON_HEX_AMP ) . ';</script>';
 		$html .= '<script src="' . $this->host->attr( $this->asset( 'silvertrail.js' ) ) . '" defer></script>';
 		foreach ( Tags::all() as $tag ) {
 			$attributes = $tag['attributes'] + ( '' === $tag['src'] ? array() : array( 'src' => $tag['src'] ) );

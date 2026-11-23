@@ -76,6 +76,26 @@ final class OutputTest extends TestCase {
 		$this->assertStringContainsString( '<path fill="currentColor"', $html );
 	}
 
+	public function test_webmcp_loads_its_tools_and_prints_a_valid_trial_token(): void {
+		$payload = json_encode(
+			array(
+				'origin'  => 'http://127.0.0.1:8895',
+				'feature' => 'WebMCP',
+				'expiry'  => time() + 86400,
+			)
+		);
+		$token   = base64_encode( str_repeat( "\0", 65 ) . pack( 'N', strlen( $payload ) ) . $payload );
+		$expired = base64_encode( str_repeat( "\0", 65 ) . pack( 'N', 40 ) . str_pad( '{"origin":"x","feature":"f","expiry":1}', 40 ) );
+		$this->app( array( 'options' => array( 'mawiswiss.silvertrail' => array( 'webmcp_tokens' => array( $token, $expired ) ) ) ) );
+
+		$html = $this->output( self::PAGE );
+
+		$this->assertSame( 1, substr_count( $html, 'http-equiv="origin-trial"' ) );
+		$this->assertStringContainsString( 'content="' . $token . '"', $html );
+		$this->assertStringContainsString( '"webmcp":"http:\\/\\/127.0.0.1:8895\\/media\\/plugins\\/mawiswiss\\/silvertrail\\/', $html );
+		$this->assertStringContainsString( 'webmcp.js","layout"', $html );
+	}
+
 	private function output( string $html ): string {
 		return ( new Output( kirby(), $this->host() ) )->page( $html );
 	}

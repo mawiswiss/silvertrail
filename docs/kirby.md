@@ -68,7 +68,7 @@ return [
 | `locale` | `'en'` | The language of a site without Kirby languages. A multi-language site uses the current language. |
 | `gpcSince` | none | The date Global Privacy Control applies from, as `YYYY-MM-DD`, for `/.well-known/gpc.json`. |
 
-These settings work as in WordPress, under the same names: `enabled`, `layout`, `bar_position`, `require_choice`, `appearance` (`light` or `dark`, anything else is light), `texts`, `load_css`, `expiry_months`, `gpc`, `trail`, `floating_button` and `floating_position`. [Settings](settings.md) describes them. `texts` is keyed by language code, such as `de`.
+These settings work as in WordPress, under the same names: `enabled`, `layout`, `bar_position`, `require_choice`, `appearance` (`light` or `dark`, anything else is light), `texts`, `load_css`, `expiry_months`, `gpc`, `trail`, `floating_button`, `floating_position`, `webmcp` and `webmcp_tokens`. [Settings](settings.md) describes them. `texts` is keyed by language code, such as `de`.
 
 Silvertrail does not notice by itself when the services change on Kirby. Raise the revision, in code or in the Panel, when visitors should decide again.
 
@@ -138,7 +138,7 @@ With [Kirby CLI](https://github.com/getkirby/cli) installed, `kirby silvertrail:
 
 ## What the Kirby plugin leaves out
 
-Consent records, the Leak check, WebMCP, Write with AI and design values from the theme are WordPress only for now. The WP Consent API exists only in WordPress.
+Consent records, the Leak check, Write with AI and design values from the theme are WordPress only for now. The WP Consent API exists only in WordPress.
 
 ## Free, with an honour licence
 
