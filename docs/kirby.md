@@ -1,0 +1,126 @@
+# Kirby
+
+Silvertrail also runs on Kirby 5, from the same core as the WordPress plugin. It holds back each script and embed of a known service until the visitor agrees, shows the same banner and passes the choice to Google Consent Mode and to the page's own code through `window.silvertrail`. The setup lives in `site/config/config.php`. There is no Panel screen.
+
+## Install
+
+Download `silvertrail-kirby.zip` from a `kirby-` release on [GitHub](https://github.com/mawiswiss/silvertrail/releases) and unpack it to `site/plugins`, or install it with Composer or as a Git submodule:
+
+```bash
+composer require mawiswiss/silvertrail-kirby
+```
+
+```bash
+git submodule add https://github.com/mawiswiss/silvertrail-kirby.git site/plugins/silvertrail
+```
+
+YouTube, Vimeo and Google Maps embeds are blocked from then on, on every HTML page. A page with an `<html>` or `<body>` tag also gets the banner, the script and the stylesheet, while a fragment without them, such as a partial that a script loads, only has its scripts and embeds held back. Silvertrail adds everything after the template renders, so the template needs no change.
+
+## Configure
+
+Everything goes under `mawiswiss.silvertrail`:
+
+```php
+return [
+	'mawiswiss.silvertrail' => [
+		'privacy'  => 'privacy',
+		'imprint'  => 'imprint',
+		'services' => [
+			'google-analytics' => ['tag_id' => 'G-XXXXXXXXXX'],
+			'hubspot'          => [
+				'group'       => 'marketing',
+				'name'        => 'HubSpot',
+				'provider'    => 'HubSpot, Inc.',
+				'purpose'     => 'Tracks form conversions.',
+				'privacy_url' => 'https://legal.hubspot.com/privacy-policy',
+				'hosts'       => ['js.hs-scripts.com'],
+			],
+		],
+	],
+];
+```
+
+| Option | Default | What it does |
+| --- | --- | --- |
+| `services` | `[]` | Services by ID, with the keys from [Services and groups](services.md#register-a-service). A preset ID turns the preset on, so `'google-analytics' => ['tag_id' => '…']` prints Google's tag. `handles` has no meaning in Kirby. |
+| `groups` | `[]` | Groups by ID, with the keys from [Services and groups](services.md). |
+| `revision` | `1` | The consent revision. Raise it to ask every visitor again, for example after adding a service. |
+| `privacy` | `''` | The privacy policy, as a page ID or a URL. The banner links to it, and Silvertrail's own service names it. |
+| `imprint` | `''` | The imprint, as a page ID or a URL. |
+| `locale` | `'en'` | The language of a site without Kirby languages. A multi-language site uses the current language. |
+| `gpcSince` | none | The date Global Privacy Control applies from, as `YYYY-MM-DD`, for `/.well-known/gpc.json`. |
+
+These settings work as in WordPress, under the same names: `enabled`, `layout`, `bar_position`, `require_choice`, `appearance` (`light` or `dark`, anything else is light), `texts`, `load_css`, `expiry_months`, `gpc` and `trail`. [Settings](settings.md) describes them. `texts` is keyed by language code, such as `de`.
+
+Kirby has no stored options, so Silvertrail does not notice by itself when the services change. Raise `revision` when visitors should decide again.
+
+## Scripts and embeds
+
+After a page renders, Silvertrail goes through its `<script>` and `<iframe>` tags:
+
+- A script whose `src` matches a service's `hosts` gets `type="text/plain"` and waits for consent.
+- A script with `data-silvertrail="service-id"` waits for that service, inline code included. Write it like this for code that calls a tracker:
+
+```html
+<script data-silvertrail="hubspot">_hsq.push(['trackPageView']);</script>
+```
+
+- An iframe whose `src` matches a service's `hosts` goes into a placeholder, as in WordPress. Kirby's `(video:)` tag is covered too.
+
+Scripts of essential and exempt services, and scripts with another type, such as JSON-LD, stay as they are. Kirby's page cache keeps the finished page, so a cached page waits for consent too. The banner and the scripts are the same as in WordPress, so [the JavaScript API](api.md) and [Google Consent Mode](consent-signals.md) work unchanged.
+
+## Reopen the settings
+
+Put the snippet in the footer:
+
+```php
+<?php snippet('silvertrail/reopen') ?>
+<?php snippet('silvertrail/reopen', ['text' => 'Cookie settings']) ?>
+```
+
+Any link to `#silvertrail` works as well.
+
+## In PHP
+
+`silvertrail()->has('youtube')` says whether the visitor allowed a service, or every service of a group. `silvertrail()->state('statistics')` returns the status and the services on each side, as `silvertrail_state()` does in WordPress. Both read the cookie, so Kirby renders a page that calls them anew for every visitor who has made a choice.
+
+## Hooks
+
+Silvertrail's filters are Kirby hooks. Each one gets the value under the name shown and returns it:
+
+| Hook | Argument | WordPress filter |
+| --- | --- | --- |
+| `silvertrail.settings` | `$settings` | `silvertrail_settings` |
+| `silvertrail.config` | `$config` | `silvertrail_config` |
+| `silvertrail.texts` | `$texts` | `silvertrail_texts` |
+| `silvertrail.translation` | `$translation`, `$locale` | `silvertrail_translation` |
+| `silvertrail.embedActions` | `$actions`, `$service` | `silvertrail_embed_actions` |
+
+```php
+'hooks' => [
+	'silvertrail.embedActions' => function (array $actions, string $service) {
+		$actions[] = ['label' => 'Allow all media', 'grant' => ['external-media']];
+		return $actions;
+	},
+],
+```
+
+`silvertrail.register` runs once the config's services are in, for a plugin that registers its own with `Silvertrail\Core\Config::register_service()`.
+
+## Change the look and the texts
+
+The stylesheet uses the same custom properties as in WordPress, listed in [Styling](styling.md). Set them in the site's own CSS. To change the markup, copy `templates/banner.php` or `templates/embed.php` from the plugin to `site/silvertrail/` and keep every `data-silvertrail-*` attribute.
+
+The banner speaks English and German. For another language, or other words, put a translation into `site/silvertrail/texts-{language}.json` or `site/silvertrail/texts.json`, with the keys from [Texts](texts.md).
+
+## Check the setup
+
+With [Kirby CLI](https://github.com/getkirby/cli) installed, `kirby silvertrail:validate` lists what the config gets wrong and says when it is fine.
+
+## What the Kirby plugin leaves out
+
+Consent records, the Leak check, WebMCP, Write with AI, the floating button and design values from the theme are WordPress only for now. The WP Consent API exists only in WordPress.
+
+## Free, with an honour licence
+
+Silvertrail is free. When you are paid to put it on a client's site, consider supporting its development with a site licence at https://marcwieland.name/support/.

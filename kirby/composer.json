@@ -1,0 +1,32 @@
+{
+    "name": "mawiswiss/silvertrail-kirby",
+    "description": "A consent and cookie banner for Kirby, built for developers and AI agents. Nothing loads before yes.",
+    "type": "kirby-plugin",
+    "version": "0.1.0",
+    "license": "MIT",
+    "homepage": "https://silvertrail.marcwieland.name",
+    "keywords": ["kirby", "kirby-plugin", "cookie banner", "consent", "global privacy control"],
+    "authors": [
+        {
+            "name": "Marc Wieland",
+            "email": "mail@marcwieland.name",
+            "homepage": "https://marcwieland.name"
+        }
+    ],
+    "funding": [
+        {
+            "type": "other",
+            "url": "https://marcwieland.name/support/"
+        }
+    ],
+    "require": {
+        "php": ">=8.2",
+        "getkirby/composer-installer": "^1.2"
+    },
+    "extra": {
+        "installer-name": "silvertrail",
+        "kirby": {
+            "compatible": "^5.0"
+        }
+    }
+}

@@ -84,3 +84,4 @@ Silvertrail does not implement the IAB Transparency and Consent Framework, so an
 - [Agents](agents.md): setting up and checking a site with an agent, the WebMCP tools and the abilities.
 - [Recipes](recipes.md): use cases the plugin does not ship, solved with the site's own code, such as regions and opt-out.
 - [Privacy and imprint pages](privacy-pages.md): which pages a site needs, what goes on them and how Silvertrail links them.
+- [Kirby](kirby.md): the same banner and gate on Kirby 5, set up in the site's config.

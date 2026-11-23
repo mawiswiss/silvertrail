@@ -6,6 +6,8 @@
 	<exclude-pattern>/tests/*</exclude-pattern>
 	<exclude-pattern>/build/*</exclude-pattern>
 	<exclude-pattern>/.claude/*</exclude-pattern>
+	<!-- Kirby's plugin follows its own host, not WordPress. -->
+	<exclude-pattern>/kirby/*</exclude-pattern>
 
 	<arg name="extensions" value="php"/>
 	<arg name="colors"/>

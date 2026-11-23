@@ -1,0 +1,102 @@
+<?php
+/**
+ * Silvertrail for Kirby: a consent and cookie banner. Nothing loads before yes.
+ *
+ * @package Silvertrail
+ */
+
+declare(strict_types=1);
+
+use Kirby\Cms\App as Kirby;
+use Kirby\Http\Response;
+use Silvertrail\Core\Config;
+use Silvertrail\Core\Core;
+use Silvertrail\Core\Settings;
+use Silvertrail\Core\Texts;
+use Silvertrail\Kirby\KirbyHost;
+use Silvertrail\Kirby\Output;
+use Silvertrail\Kirby\Visitor;
+
+const SILVERTRAIL_CORE = true;
+
+spl_autoload_register(
+	static function ( string $class_name ): void {
+		foreach ( array(
+			'Silvertrail\\Kirby\\' => __DIR__ . '/src/',
+			'Silvertrail\\Core\\'  => __DIR__ . '/core/src/',
+		) as $prefix => $dir ) {
+			if ( str_starts_with( $class_name, $prefix ) ) {
+				$path = $dir . str_replace( '\\', '/', substr( $class_name, strlen( $prefix ) ) ) . '.php';
+				if ( is_readable( $path ) ) {
+					require $path;
+				}
+				return;
+			}
+		}
+	}
+);
+
+require_once __DIR__ . '/core/src/functions.php';
+
+if ( ! function_exists( 'silvertrail' ) ) {
+	function silvertrail(): Visitor {
+		return new Visitor();
+	}
+}
+
+// Kirby binds hooks, routes and commands to its own objects, so none of these closures is static.
+Kirby::plugin(
+	KirbyHost::PLUGIN,
+	array(
+		'hooks'    => array(
+			'system.loadPlugins:after' => function (): void {
+				Core::boot( new KirbyHost( kirby() ) );
+			},
+			'page.render:after'        => function ( string $contentType, string $html ): string {
+				if ( 'html' !== $contentType ) {
+					return $html;
+				}
+				$host = Core::host();
+				return $host instanceof KirbyHost ? ( new Output( kirby(), $host ) )->page( $html ) : $html;
+			},
+		),
+		'routes'   => array(
+			array(
+				'pattern' => '.well-known/gpc.json',
+				'action'  => function () {
+					if ( ! Settings::get( 'enabled' ) || ! Settings::get( 'gpc' ) ) {
+						return $this->next();
+					}
+					$resource = array( 'gpc' => true );
+					$since    = kirby()->option( KirbyHost::PREFIX . '.gpcSince' );
+					if ( is_string( $since ) && 1 === preg_match( '/^\d{4}-\d{2}-\d{2}$/', $since ) ) {
+						$resource['lastUpdate'] = $since;
+					}
+					return Response::json( $resource );
+				},
+			),
+		),
+		'snippets' => array(
+			'silvertrail/reopen' => __DIR__ . '/snippets/reopen.php',
+		),
+		'commands' => array(
+			'silvertrail:validate' => array(
+				'description' => 'Checks the Silvertrail config of this site.',
+				'args'        => array(),
+				'command'     => function ( $cli ): void {
+					$services = Config::get()['services'];
+					Settings::all();
+					Texts::all();
+					$problems = KirbyHost::problems();
+					foreach ( $problems as $problem ) {
+						$cli->error( $problem[1] );
+					}
+					if ( array() === $problems ) {
+						$cli->success( sprintf( 'The config is fine. Silvertrail knows %d services.', count( $services ) ) );
+					}
+					$cli->out( Core::license() . ' ' . Core::LICENSE_URL );
+				},
+			),
+		),
+	)
+);

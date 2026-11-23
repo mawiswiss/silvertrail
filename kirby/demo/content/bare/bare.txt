@@ -1,0 +1,7 @@
+Title: A page without head and body tags
+
+----
+
+Text: HTML lets a template leave out </head> and </body>.
+
+(video: https://vimeo.com/76979871)

@@ -1,0 +1,7 @@
+Title: A fragment
+
+----
+
+Text: A partial for a script to load, with no banner of its own.
+
+(video: https://www.youtube.com/watch?v=aqz-KE-bpKQ)

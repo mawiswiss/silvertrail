@@ -1,0 +1,13 @@
+#!/bin/bash
+# Builds the Kirby plugin into build/silvertrail-kirby: the kirby/ files plus core, the frontend assets and the templates.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+out=build/silvertrail-kirby
+rm -rf "$out"
+mkdir -p "$out/core" "$out/assets" "$out/templates"
+rsync -a --exclude tests --exclude demo --exclude playwright.config.js kirby/ "$out/"
+rsync -a core/src core/LICENSE "$out/core/"
+cp assets/silvertrail.js assets/silvertrail.css "$out/assets/"
+cp templates/banner.php templates/embed.php "$out/templates/"
+echo "Built $out"

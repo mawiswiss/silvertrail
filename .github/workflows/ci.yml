@@ -71,6 +71,27 @@ jobs:
           name: playwright-${{ matrix.php }}
           path: test-results/
 
+  kirby:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          coverage: none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test -c kirby/playwright.config.js
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-kirby
+          path: test-results/
+
   plugin-check:
     runs-on: ubuntu-latest
     steps:
