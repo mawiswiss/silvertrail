@@ -8,6 +8,8 @@
 	<exclude-pattern>/.claude/*</exclude-pattern>
 	<!-- Kirby's plugin follows its own host, not WordPress. -->
 	<exclude-pattern>/kirby/*</exclude-pattern>
+	<!-- Build scripts run on the shell with core alone, never in WordPress. -->
+	<exclude-pattern>/scripts/*</exclude-pattern>
 
 	<arg name="extensions" value="php"/>
 	<arg name="colors"/>
