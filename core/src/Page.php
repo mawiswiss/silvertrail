@@ -34,9 +34,10 @@ final class Page {
 
 	/**
 	 * Every HTML response is gated. Only a whole document, one with an html or body tag, gets the banner.
+	 * The Leak check sees the page as it would be with Silvertrail on.
 	 */
 	public function html( string $html ): string {
-		if ( ! Settings::get( 'enabled' ) ) {
+		if ( ! Settings::get( 'enabled' ) && ! Core::host()->scanning() ) {
 			return $html;
 		}
 		$appearance = Design::appearance();
@@ -67,8 +68,9 @@ final class Page {
 			$html .= '<style id="silvertrail-site">' . str_replace( '</', '<\\/', (string) file_get_contents( $own ) ) . '</style>';
 		}
 		$webmcp = Settings::get( 'webmcp' ) ? $this->asset( 'webmcp.js' ) : '';
-		$record = Records::listening() ? $this->record : '';
-		$html  .= '<script>window.silvertrailConfig = ' . json_encode( Payload::data( array(), $webmcp, $record, Records::enabled() ), JSON_HEX_TAG | JSON_HEX_AMP ) . ';</script>';
+		$scan   = $host->scanning();
+		$record = Records::listening() && ! $scan ? $this->record : '';
+		$html  .= '<script>window.silvertrailConfig = ' . json_encode( Payload::data( array(), $webmcp, $record, Records::enabled() && ! $scan ), JSON_HEX_TAG | JSON_HEX_AMP ) . ';</script>';
 		$html  .= '<script src="' . $host->attr( $this->asset( 'silvertrail.js' ) ) . '" defer></script>';
 		foreach ( Tags::all() as $tag ) {
 			$attributes = $tag['attributes'] + ( '' === $tag['src'] ? array() : array( 'src' => $tag['src'] ) );

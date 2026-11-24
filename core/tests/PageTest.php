@@ -110,6 +110,23 @@ final class PageTest extends TestCase {
 		$this->assertStringContainsString( '"record":"\\/record"', $this->page( self::PAGE ) );
 	}
 
+	public function test_the_leak_check_scans_a_switched_off_site_and_records_nothing(): void {
+		$this->site(
+			array(
+				'settings' => array(
+					'enabled' => false,
+					'records' => true,
+				),
+			)
+		);
+		$this->host->scan = true;
+
+		$html = $this->page( self::PAGE );
+
+		$this->assertStringContainsString( 'data-silvertrail-embed="youtube"', $html );
+		$this->assertStringContainsString( '"record":"","recordIds":false', $html );
+	}
+
 	public function test_the_banner_links_the_imprint_the_host_gives(): void {
 		$this->assertStringContainsString( 'href="/imprint"', $this->page( self::PAGE ) );
 	}

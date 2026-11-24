@@ -36,6 +36,25 @@ final class PageTest extends TestCase {
 		$this->assertMatchesRegularExpression( '#<dialog\s+id="silvertrail-banner".*</dialog>\s*</body>#s', $html );
 	}
 
+	public function test_the_leak_check_scans_a_switched_off_site_and_records_nothing(): void {
+		$this->app(
+			array(
+				'options' => array(
+					'mawiswiss.silvertrail' => array(
+						'enabled' => false,
+						'records' => true,
+					),
+				),
+				'request' => array( 'query' => array( 'silvertrail-scan' => '1' ) ),
+			)
+		);
+
+		$html = $this->output( self::PAGE );
+
+		$this->assertStringContainsString( 'data-silvertrail-embed="youtube"', $html );
+		$this->assertStringContainsString( '"record":"","recordIds":false', $html );
+	}
+
 	public function test_a_kirby_hook_adds_buttons_to_the_placeholder(): void {
 		$this->app(
 			array(

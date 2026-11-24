@@ -153,7 +153,7 @@ The `silvertrail.recorded` hook gets each decision as `$record`, also with recor
 
 ## Leak check
 
-A Panel user runs the Leak check at `/silvertrail/leak-check`, which the Privacy tab links to. It is the check [Leak check](leak-check.md) describes for the WordPress admin: it opens each page in a frame as a first-time visitor, declines, agrees to each service on its own and loads the page again, then says what to do about each finding. Anyone without Panel access is sent to the Panel's login.
+A Panel user runs the Leak check at `/silvertrail/leak-check`, which the Privacy tab links to. It is the check [Leak check](leak-check.md) describes for the WordPress admin: it opens each page in a frame as a first-time visitor, declines, agrees to each service on its own and loads the page again, then says what to do about each finding. It scans as if Silvertrail were on, also while `enabled` is off, and its choices are not recorded. Anyone without Panel access is sent to the Panel's login.
 
 The plugin also ships the same Playwright helpers as the WordPress plugin, so a CI suite can check that nothing loads before consent. Import them from the plugin folder, as [Leak check](leak-check.md#in-ci) describes:
 
