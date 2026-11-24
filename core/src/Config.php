@@ -46,7 +46,7 @@ final class Config {
 
 	public const CONSENT_API = array( 'functional', 'preferences', 'statistics', 'statistics-anonymous', 'marketing' );
 
-	private const ID_PATTERN = '/^[a-z0-9][a-z0-9_-]*$/';
+	public const ID_PATTERN = '/^[a-z0-9][a-z0-9_-]*$/';
 
 	private const KEYS = array(
 		'config'  => array( 'groups', 'services', 'google' ),
