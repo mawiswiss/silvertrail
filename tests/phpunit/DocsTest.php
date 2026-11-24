@@ -95,6 +95,19 @@ final class DocsTest extends WP_UnitTestCase {
 		}
 	}
 
+	public function test_the_docs_name_every_command_and_key_for_pages_without_a_cms(): void {
+		$commands = self::found( "/case '([a-z]+)':/", (string) file_get_contents( self::root() . '/web/bin/silvertrail.mjs' ) );
+		$this->assertNotEmpty( $commands );
+		foreach ( $commands as $command ) {
+			$this->assertDocumented( "`npx silvertrail {$command}`", 'the command' );
+		}
+		preg_match( '/const OWN_KEYS = \[([^\]]+)\]/', (string) file_get_contents( self::root() . '/web/src/setup.js' ), $keys );
+		$this->assertNotEmpty( $keys );
+		foreach ( self::found( "/'([a-z_]+)'/", $keys[1] ) as $key ) {
+			$this->assertDocumented( "`{$key}`", 'the config key' );
+		}
+	}
+
 	public function test_the_docs_name_every_ability_tool_and_browser_call(): void {
 		$abilities = self::found( "/self::add\(\s*'([a-z-]+)'/", (string) file_get_contents( self::root() . '/includes/Abilities.php' ) );
 		$this->assertNotEmpty( $abilities );

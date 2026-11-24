@@ -85,3 +85,4 @@ Silvertrail does not implement the IAB Transparency and Consent Framework, so an
 - [Recipes](recipes.md): use cases the plugin does not ship, solved with the site's own code, such as regions and opt-out.
 - [Privacy and imprint pages](privacy-pages.md): which pages a site needs, what goes on them and how Silvertrail links them.
 - [Kirby](kirby.md): the same banner and gate on Kirby 5, set up in the site's config.
+- [Pages without a CMS](web.md): the same banner on static HTML and simple PHP pages, written by an agent and checked with `npx silvertrail check`.

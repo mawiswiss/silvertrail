@@ -14,6 +14,8 @@ npx skills add mawiswiss/silvertrail
 
 The skill ships in the plugin folder as well, under `skills/silvertrail/`.
 
+On static HTML or simple PHP pages without a CMS, the agent writes the markup itself and runs `npx silvertrail check` until it reports no issue. [Pages without a CMS](web.md) describes it, and the skill holds the markup to copy.
+
 ### Set up a site through MCP
 
 An agent without access to the site's code works through Silvertrail's abilities instead, from WordPress 6.9. Install the MCP Adapter plugin, create an application password for an administrator and connect the agent's MCP client to `/wp-json/mcp/mcp-adapter-default-server`. The agent then reads the services and settings, turns presets on with their IDs, asks every visitor again and validates the config. It cannot register services that are not presets, because those live in code. [Abilities and MCP](#abilities-and-mcp) below lists the abilities.
