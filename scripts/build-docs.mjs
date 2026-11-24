@@ -55,6 +55,49 @@ function markdownFor(page) {
 		.join('');
 }
 
+const PLATFORMS = ['WordPress', 'Kirby', 'HTML'];
+
+function platformOf(token) {
+	const label = token?.type === 'code' ? (token.lang ?? '').match(/^\S*\s+(.+)$/)?.[1] : undefined;
+	if (label !== undefined && !PLATFORMS.includes(label)) {
+		throw new Error(`A code block names "${label}", which is not one of ${PLATFORMS.join(', ')}.`);
+	}
+	return label;
+}
+
+function platformTabs(tokens, marked, file) {
+	const grouped = [];
+	let count = 0;
+	for (let index = 0; index < tokens.length; index++) {
+		if (!platformOf(tokens[index])) {
+			grouped.push(tokens[index]);
+			continue;
+		}
+		const blocks = [];
+		while (platformOf(tokens[index]) || (tokens[index]?.type === 'space' && platformOf(tokens[index + 1]))) {
+			if (tokens[index].type === 'code') {
+				blocks.push(tokens[index]);
+			}
+			index++;
+		}
+		index--;
+		const names = blocks.map(platformOf);
+		if (new Set(names).size !== names.length) {
+			throw new Error(`${file} shows ${names.join(', ')} in one set of tabs. Each platform comes once.`);
+		}
+		count++;
+		const id = (name) => `platform-${count}-${name.toLowerCase()}`;
+		const tabs = names.map((name, at) => `<button type="button" role="tab" id="${id(name)}" aria-controls="${id(name)}-panel" aria-selected="${at === 0}" data-platform="${name.toLowerCase()}">${name}</button>`);
+		const panels = blocks.map((block, at) => `<div role="tabpanel" id="${id(names[at])}-panel" aria-labelledby="${id(names[at])}" data-platform="${names[at].toLowerCase()}">\n<p class="platforms__label">${names[at]}</p>\n${marked.parser([block])}</div>`);
+		const html = `<div class="platforms" data-platforms="${names.map((name) => name.toLowerCase()).join(' ')}">\n<div role="tablist" aria-label="Platform" hidden>${tabs.join('')}</div>\n${panels.join('\n')}\n</div>\n`;
+		grouped.push({ type: 'html', block: true, pre: false, raw: html, text: html });
+	}
+	grouped.links = tokens.links;
+	return grouped;
+}
+
+const joined = (names) => (names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names[0]);
+
 function slugger() {
 	const seen = new Map();
 	return (text) => {
@@ -71,9 +114,40 @@ function render(page) {
 	const toc = [];
 	let title = '';
 	let section = '';
+	let only = '';
 
 	const marked = new Marked({
 		gfm: true,
+		extensions: [
+			{
+				name: 'platformOnly',
+				level: 'block',
+				start: (src) => src.match(/^::: /m)?.index,
+				tokenizer(src) {
+					if (!src.startsWith('::: ')) {
+						return undefined;
+					}
+					const match = /^::: ([^\n]+)\n([\s\S]*?)\n:::[ \t]*(?:\n|$)/.exec(src);
+					if (!match) {
+						throw new Error(`${page.file} opens "${src.split('\n')[0]}" without a closing ":::" line.`);
+					}
+					const names = match[1].trim().split(/\s+/);
+					const unknown = names.filter((name) => !PLATFORMS.includes(name));
+					if (unknown.length > 0) {
+						throw new Error(`${page.file} names "${unknown.join(' ')}" in a ::: block, which is not one of ${PLATFORMS.join(', ')}.`);
+					}
+					return { type: 'platformOnly', raw: match[0], names, tokens: this.lexer.blockTokens(match[2], []) };
+				},
+				renderer(token) {
+					const outer = only;
+					only = token.names.map((name) => name.toLowerCase()).join(' ');
+					const html = this.parser.parse(token.tokens);
+					const block = `<div class="platform-only" data-platforms="${only}">\n<p class="platform-only__label">${joined(token.names)}</p>\n${html}</div>\n`;
+					only = outer;
+					return block;
+				},
+			},
+		],
 		renderer: {
 			heading({ tokens, depth }) {
 				const html = this.parser.parseInline(tokens);
@@ -85,7 +159,7 @@ function render(page) {
 				const id = slug(text);
 				section = text;
 				if (depth === 2) {
-					toc.push({ id, html });
+					toc.push({ id, html, only });
 				}
 				return `<h${depth} id="${id}"><a href="#${id}">${html}</a></h${depth}>\n`;
 			},
@@ -100,7 +174,7 @@ function render(page) {
 	});
 
 	const source = read(page.file);
-	const content = marked.parse(source);
+	const content = marked.parser(platformTabs(marked.lexer(source), marked, page.file));
 	const lead = marked.lexer(source).find((token) => token.type === 'paragraph');
 	const description = lead.text.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/[`*]/g, '').replace(/\s+/g, ' ').trim();
 	return { title, content, toc, description };
@@ -111,7 +185,7 @@ function nav(current, toc) {
 		if (page !== current) {
 			return `\t\t\t\t<li><a href="${page.path}">${page.label}</a></li>`;
 		}
-		const sections = toc.map(({ id, html }) => `\t\t\t\t\t\t<li><a href="#${id}">${html}</a></li>`).join('\n');
+		const sections = toc.map(({ id, html, only }) => `\t\t\t\t\t\t<li${only ? ` data-platforms="${only}"` : ''}><a href="#${id}">${html}</a></li>`).join('\n');
 		return `\t\t\t\t<li>\n\t\t\t\t\t<a href="${page.path}" aria-current="page">${page.label}</a>\n\t\t\t\t\t<ul class="docs-nav__toc">\n${sections}\n\t\t\t\t\t</ul>\n\t\t\t\t</li>`;
 	});
 	return `\t\t\t<ul class="docs-nav__pages">\n${items.join('\n')}\n\t\t\t</ul>`;

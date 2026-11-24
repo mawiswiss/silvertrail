@@ -380,6 +380,125 @@
 			tab-size: 4;
 		}
 
+		html[data-platform="wordpress"] [data-platforms]:not([data-platforms~="wordpress"]),
+		html[data-platform="kirby"] [data-platforms]:not([data-platforms~="kirby"]),
+		html[data-platform="html"] [data-platforms]:not([data-platforms~="html"]) {
+			display: none;
+		}
+
+		.platform-only__label {
+			margin: 0 0 0.5rem;
+			color: var(--muted);
+			font-size: 0.875rem;
+			font-weight: 700;
+		}
+
+		html[data-platform] .platform-only__label { display: none; }
+
+		html:not([data-platform]) .platform-only {
+			margin-bottom: 1rem;
+			padding-inline-start: 1rem;
+			border-inline-start: 2px solid var(--line);
+		}
+
+		.topbar__brand {
+			display: flex;
+			align-items: center;
+			gap: 0.875rem;
+		}
+
+		html:not([data-platform]) .platform-chip { display: none; }
+
+		.platform-chip {
+			position: relative;
+			display: inline-flex;
+			padding: 0.3125rem 1.75rem 0.3125rem 0.75rem;
+			border: 1px solid var(--line-strong);
+			border-radius: 999px;
+			background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23cfe39a' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 0.75rem center / 0.625rem;
+			color: var(--lime);
+			font-size: 0.8125rem;
+			font-weight: 700;
+			line-height: 1.4;
+			white-space: nowrap;
+		}
+
+		.platform-chip:hover { border-color: var(--lime); }
+
+		.platform-chip:has(select:focus-visible) {
+			outline: 3px solid var(--lime);
+			outline-offset: 3px;
+		}
+
+		.platform-chip select {
+			position: absolute;
+			inset: 0;
+			width: 100%;
+			opacity: 0;
+			font: inherit;
+			cursor: pointer;
+		}
+
+		.platform-chip option {
+			background: var(--bg);
+			color: var(--text);
+		}
+
+		@media (max-width: 40rem) {
+			.topbar__brand .wordmark span,
+			.topbar__links a.topbar__docs { display: none; }
+		}
+
+		.platforms { margin: 0 0 1.5rem; }
+
+		.platforms [role="tabpanel"] + [role="tabpanel"] { margin-top: 1rem; }
+
+		.platforms__label {
+			margin: 0 0 0.5rem;
+			color: var(--muted);
+			font-size: 0.875rem;
+			font-weight: 700;
+		}
+
+		.prose .platforms pre { margin: 0; }
+
+		.platforms--tabs {
+			overflow: hidden;
+			border-radius: 0.75rem;
+			background: var(--pre-bg);
+		}
+
+		.platforms--tabs [role="tablist"] {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 0.25rem;
+			padding: 0.5rem;
+			background: #1f251b;
+		}
+
+		.platforms--tabs [role="tab"] {
+			padding: 0.375rem 0.75rem;
+			border: 0;
+			border-radius: 0.375rem;
+			background: none;
+			color: #aab39a;
+			font: inherit;
+			font-size: 0.875rem;
+			font-weight: 600;
+			cursor: pointer;
+		}
+
+		.platforms--tabs [role="tab"][aria-selected="true"] {
+			background: #2c3427;
+			color: var(--pale);
+		}
+
+		.platforms--tabs [role="tabpanel"] + [role="tabpanel"] { margin-top: 0; }
+
+		.platforms--tabs .platforms__label { display: none; }
+
+		.prose .platforms--tabs pre { border-radius: 0; }
+
 		.table {
 			margin: 0 0 1.5rem;
 			overflow-x: auto;
@@ -431,6 +550,19 @@
 
 		.site-footer p + p { margin-top: 0.5rem; }
 	</style>
+	<script>
+		(() => {
+			let platform = new URLSearchParams(location.search).get('platform');
+			try {
+				if (platform) {
+					localStorage.setItem('silvertrail-platform', platform);
+				} else {
+					platform = localStorage.getItem('silvertrail-platform');
+				}
+			} catch {}
+			document.documentElement.dataset.platform = ['wordpress', 'kirby', 'html'].includes(platform) ? platform : 'wordpress';
+		})();
+	</script>
 	<script src="/header.js" defer></script>
 </head>
 <body>
@@ -438,7 +570,17 @@
 	<header class="site-header">
 		<div class="site-header__bar">
 			<nav class="wrap topbar" aria-label="Main">
-				<a class="wordmark" href="/"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="7" fill="#d9dbd5"/><rect x="4" y="13" width="11" height="6" rx="3" fill="#22241f"/><rect x="17" y="13" width="11" height="6" rx="3" fill="#22241f"/></svg><span>Silvertrail</span></a>
+				<div class="topbar__brand">
+					<a class="wordmark" href="/"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="7" fill="#d9dbd5"/><rect x="4" y="13" width="11" height="6" rx="3" fill="#22241f"/><rect x="17" y="13" width="11" height="6" rx="3" fill="#22241f"/></svg><span>Silvertrail</span></a>
+					<span class="platform-chip">
+						<span class="platform-chip__text" aria-hidden="true">for WordPress</span>
+						<select aria-label="Show the docs for">
+							<option value="wordpress">for WordPress</option>
+							<option value="kirby">for Kirby</option>
+							<option value="html">for HTML</option>
+						</select>
+					</span>
+				</div>
 				<div class="topbar__links">
 					<a href="/#how">How it works</a>
 					<a href="/#agents">Agents</a>
@@ -468,5 +610,59 @@
 		<p>Silvertrail is made by <a href="https://marcwieland.name">Marc Wieland</a> and licensed under the GPL.</p>
 		<p>The plugin is on <a href="https://wordpress.org/plugins/silvertrail/">WordPress.org</a>, and its code is on <a href="https://github.com/mawiswiss/silvertrail">GitHub</a>.</p>
 	</footer>
+	<script>
+		(() => {
+			const root = document.documentElement;
+			const groups = document.querySelectorAll('.platforms');
+			const chip = document.querySelector('.platform-chip select');
+			const show = () => {
+				const platform = root.dataset.platform;
+				for (const group of groups) {
+					const tabs = [...group.querySelectorAll('[role="tab"]')];
+					const chosen = tabs.find((tab) => tab.dataset.platform === platform) ?? tabs[0];
+					for (const tab of tabs) {
+						tab.setAttribute('aria-selected', String(tab === chosen));
+						document.getElementById(tab.getAttribute('aria-controls')).hidden = tab !== chosen;
+					}
+				}
+				chip.value = platform;
+				chip.previousElementSibling.textContent = chip.selectedOptions[0].textContent;
+			};
+			const choose = (platform, anchor) => {
+				const before = anchor?.getBoundingClientRect().top;
+				root.dataset.platform = platform;
+				try {
+					localStorage.setItem('silvertrail-platform', platform);
+				} catch {}
+				show();
+				// Text and tabs above the anchor change height, so the page scrolls by the difference.
+				if (anchor) {
+					scrollBy(0, anchor.getBoundingClientRect().top - before);
+				}
+			};
+			const follow = () => {
+				const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+				const block = target?.closest('[data-platforms]');
+				if (block && !block.dataset.platforms.split(' ').includes(root.dataset.platform)) {
+					choose(block.dataset.platforms.split(' ')[0]);
+					target.scrollIntoView();
+				}
+			};
+			for (const group of groups) {
+				group.classList.add('platforms--tabs');
+				group.querySelector('[role="tablist"]').hidden = false;
+				group.addEventListener('click', (event) => {
+					const tab = event.target.closest('[role="tab"]');
+					if (tab) {
+						choose(tab.dataset.platform, tab);
+					}
+				});
+			}
+			chip.addEventListener('change', () => choose(chip.value));
+			addEventListener('hashchange', follow);
+			show();
+			follow();
+		})();
+	</script>
 </body>
 </html>
