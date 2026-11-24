@@ -26,10 +26,11 @@
 	}
 
 	// A stale cached page carries a lower n than the cookie, so >= keeps it from re-prompting.
+	// A page without a server sends a hash of its services instead of a counter, and a different one asks again.
 	// Under Global Privacy Control, only a choice made while the signal was on counts.
 	function read() {
 		const data = readRaw();
-		return data && data.n >= config.n && (!gpc || data.g) ? data : null;
+		return data && data.n >= config.n && (!config.hash || data.h === config.hash) && (!gpc || data.g) ? data : null;
 	}
 
 	// A grant from an embed before any banner choice leaves the other services undecided.
@@ -70,6 +71,9 @@
 			consents.push(...stored.c.filter((id) => !serviceIds.includes(id)));
 		}
 		const data = { n: newer ? stored.n : config.n, c: consents, t: Math.floor(Date.now() / 1000) };
+		if (config.hash) {
+			data.h = config.hash;
+		}
 		if (partial) {
 			data.p = 1;
 		}
@@ -279,8 +283,8 @@
 
 	// Banner
 
-	const banner = document.getElementById('silvertrail-banner');
-	const isPopover = !!banner && banner.hasAttribute('popover');
+	let banner = null;
+	let isPopover = false;
 
 	function view(name) {
 		banner.querySelectorAll('[data-silvertrail-view]').forEach((el) => {
@@ -506,6 +510,8 @@
 	}
 
 	async function start() {
+		banner = document.getElementById('silvertrail-banner');
+		isPopover = !!banner && banner.hasAttribute('popover');
 		bind();
 		window.wp_consent_type = 'optin';
 		document.dispatchEvent(new CustomEvent('wp_consent_type_defined'));
@@ -558,6 +564,50 @@
 	});
 
 	window.silvertrail = { has, state, set, grant, revoke, open, decided, trail, reset };
+
+	// Loaded first in the head of a page without a server, it reveals each embed the visitor already allowed
+	// as soon as the parser has passed it, so its placeholder never shows.
+	function early() {
+		const allowedIds = consentIds.filter(has);
+		if (allowedIds.length === 0 || typeof MutationObserver !== 'function') {
+			return;
+		}
+		const style = document.createElement('style');
+		style.textContent = allowedIds.map((id) => `[data-silvertrail-embed="${CSS.escape(id)}"]`).join(',') + '{display:none}';
+		(document.head || document.documentElement).append(style);
+		const passed = (node) => {
+			for (let at = node; at && at !== document.documentElement; at = at.parentNode) {
+				if (at.nextSibling) {
+					return true;
+				}
+			}
+			return false;
+		};
+		const pending = new Set();
+		const observer = new MutationObserver((records) => {
+			for (const record of records) {
+				for (const node of record.addedNodes) {
+					if (node.nodeType === 1) {
+						(node.matches('[data-silvertrail-embed]') ? [node] : node.querySelectorAll('[data-silvertrail-embed]')).forEach((p) => pending.add(p));
+					}
+				}
+			}
+			for (const placeholder of pending) {
+				if (passed(placeholder)) {
+					pending.delete(placeholder);
+					if (placeholder.isConnected && has(placeholder.dataset.silvertrailEmbed)) {
+						reveal(placeholder);
+					}
+				}
+			}
+		});
+		observer.observe(document.documentElement, { childList: true, subtree: true });
+		document.addEventListener('DOMContentLoaded', () => observer.disconnect(), { once: true });
+	}
+
+	if (document.readyState === 'loading') {
+		early();
+	}
 
 	let started = false;
 	const once = () => {
