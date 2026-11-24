@@ -1,6 +1,6 @@
 # Silvertrail
 
-A consent and cookie banner for WordPress, built for developers and AI agents. Behind the banner, Silvertrail holds back each tracker, script and embed until the visitor agrees, and passes the choice on to Google, to other plugins and to the site's own code.
+A consent framework for the web, on WordPress, Kirby and any HTML page, built for developers and AI agents. Silvertrail holds back each tracker, script and embed until the visitor agrees, asks through a cookie banner for now, and passes the choice on to Google, to other code and to the site's own scripts.
 
 Install it from [WordPress.org](https://wordpress.org/plugins/silvertrail/) or with `wp plugin install silvertrail --activate`. The [website](https://silvertrail.marcwieland.name/) shows the banner, and the [documentation](https://silvertrail.marcwieland.name/docs/) covers every hook, setting and command.
 
@@ -25,6 +25,8 @@ Then configure Silvertrail in a small plugin: turn on Google Tag Manager with
 the ID GTM-XXXXXXX, register HubSpot from js.hs-scripts.com as marketing, keep
 choices for 12 months, and run wp silvertrail validate until it reports no problem.
 ```
+
+On Kirby, `composer require mawiswiss/silvertrail-kirby` installs it, and on any HTML page `npx silvertrail init`, both from their first releases, which are still to come. The [documentation](https://silvertrail.marcwieland.name/docs/) shows the setup for each platform.
 
 Silvertrail does not implement the IAB Transparency and Consent Framework, detect countries or crawl the site for cookies. [What it does not do](docs/README.md#what-it-does-not-do) says what to use instead.
 
@@ -54,4 +56,4 @@ composer lint && composer analyse
 
 ## Licence
 
-The WordPress plugin is GPL-2.0-or-later. `core/`, `assets/`, `templates/`, `testing/` and `docs/` are MIT, each with its own `LICENSE`, so the Kirby plugin built from them is MIT throughout.
+The WordPress plugin is GPL-2.0-or-later. `core/`, `assets/`, `templates/`, `testing/`, `docs/` and `web/` are MIT, each with its own `LICENSE`, so the Kirby plugin and the package for HTML pages built from them are MIT throughout.
