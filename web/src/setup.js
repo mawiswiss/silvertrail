@@ -339,5 +339,5 @@ function silvertrailSetup(data) {
 		return calls;
 	}
 
-	return { configure, consentMode, hash, language };
+	return { configure, consentMode, hash, language, presets: data.presets };
 }
