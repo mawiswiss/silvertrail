@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   release:
-    if: ${{ !startsWith(github.ref_name, 'kirby-') }}
+    if: ${{ !startsWith(github.ref_name, 'kirby-') && !startsWith(github.ref_name, 'web-') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -72,3 +72,45 @@ jobs:
         env:
           KIRBY_DEPLOY_KEY: ${{ secrets.KIRBY_DEPLOY_KEY }}
         run: scripts/publish-kirby.sh "${GITHUB_REF_NAME#kirby-}" git@github.com:mawiswiss/silvertrail-kirby.git
+
+  web:
+    if: ${{ startsWith(github.ref_name, 'web-') }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          coverage: none
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+
+      - name: Match the tag to the version
+        run: |
+          v="${GITHUB_REF_NAME#web-}"
+          grep -Eq "^\s\"version\": \"$v\",$" web/package.json || { echo "::error::The version in web/package.json is not $v."; exit 1; }
+
+      - name: Build and test
+        run: |
+          npm ci
+          npm run test:web
+
+      - name: Attach the zip to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          (cd build && zip -qr ../silvertrail-web.zip silvertrail-web)
+          gh release upload "$GITHUB_REF_NAME" silvertrail-web.zip --clobber
+
+      - name: Publish to npm
+        if: vars.WEB_DEPLOY == 'true'
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm publish ./build/silvertrail-web --provenance --access public
