@@ -31,7 +31,7 @@ final class Output {
 		if ( ! Settings::get( 'enabled' ) ) {
 			return $html;
 		}
-		$appearance = $this->appearance();
+		$appearance = Design::appearance();
 		$html       = Gate::html( $html, $appearance );
 		if ( 1 !== preg_match( '#<(html|body)\b#i', $html ) ) {
 			return $html;
@@ -41,17 +41,6 @@ final class Output {
 		$html = $this->before_scripts( $html, $head, $this->consent_mode() );
 		$body = strripos( $html, '</body>' );
 		return substr_replace( $html, $this->banner( $appearance ), false === $body ? strlen( $html ) : $body, 0 );
-	}
-
-	/**
-	 * The appearance set in code or the Panel, else the one the design's background makes.
-	 */
-	public function appearance(): string {
-		$appearance = Settings::get( 'appearance' );
-		if ( in_array( $appearance, array( 'light', 'dark' ), true ) ) {
-			return (string) $appearance;
-		}
-		return 'dark' === Design::finish( array(), array(), '' )[1] ? 'dark' : 'light';
 	}
 
 	private function consent_mode(): string {
@@ -66,7 +55,7 @@ final class Output {
 		}
 		if ( Settings::get( 'load_css' ) ) {
 			$html  .= '<link rel="stylesheet" href="' . $this->host->attr( $this->asset( 'silvertrail.css' ) ) . '">';
-			$design = Design::css( ...Design::finish( array(), array(), $this->appearance() ) );
+			$design = Design::css();
 			$html  .= '' === $design ? '' : '<style id="silvertrail-design">' . $design . '</style>';
 		}
 		$own = $this->host->file( array( StylingBrief::FILE ) );

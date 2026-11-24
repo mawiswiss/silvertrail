@@ -94,6 +94,10 @@ trait HostContract {
 		);
 		$this->assertGreaterThanOrEqual( 0, $host->min_revision() );
 		$this->assertSame( array(), array_diff( array_keys( $host->config() ), array( 'settings', 'texts', 'design', 'groups', 'services' ) ), 'Core reads only these parts of a config.' );
+
+		list( $tokens, $colours ) = $host->design();
+		$this->assertContainsOnly( 'string', $tokens );
+		$this->assertSame( array(), array_diff( array_keys( $colours ), array( 'background', 'text', 'accent', 'on-accent' ) ), 'The resolved colours are only these four.' );
 	}
 
 	public function test_contract_text_without_a_translation_comes_back_as_it_is(): void {

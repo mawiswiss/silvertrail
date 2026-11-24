@@ -8,7 +8,7 @@ declare(strict_types=1);
 use Silvertrail\Abilities;
 use Silvertrail\Admin\SettingsPage;
 use Silvertrail\Admin\StylingPrompt;
-use Silvertrail\Design;
+use Silvertrail\Core\Design;
 use Silvertrail\Frontend;
 use Silvertrail\Core\Settings;
 
@@ -28,9 +28,9 @@ $silvertrail_appearances   = $silvertrail_theme_json ? array(
 );
 $silvertrail_floating      = 'never' === $silvertrail_settings['floating_button'] ? 'never' : $silvertrail_settings['floating_position'];
 $silvertrail_one_look      = has_filter( 'silvertrail_design' ) && Design::tokens( 'light' ) === Design::tokens( 'dark' );
-$silvertrail_now           = Frontend::appearance();
+$silvertrail_now           = Design::appearance();
 $silvertrail_tokens        = Design::tokens( $silvertrail_now );
-$silvertrail_theme_tokens  = Design::from_theme( $silvertrail_now );
+$silvertrail_theme_tokens  = Design::theme( $silvertrail_now );
 $silvertrail_coded         = array_keys( array_diff_assoc( $silvertrail_tokens, $silvertrail_theme_tokens ) + array_diff_assoc( $silvertrail_theme_tokens, $silvertrail_tokens ) );
 $silvertrail_theme_colors  = $silvertrail_theme_json && array() === array_intersect( $silvertrail_coded, array( 'background', 'text', 'accent', 'on-accent' ) );
 $silvertrail_palette       = array_filter(
@@ -123,7 +123,7 @@ $silvertrail_swatch        = static function ( string $mode ): string {
 									<span class="silvertrail-swatch__text silvertrail-swatch__text--short"></span>
 									<span class="silvertrail-swatch__buttons"><span></span><span></span></span>
 								</span>
-								<input type="radio" name="<?php echo esc_attr( SettingsPage::field( 'appearance' ) ); ?>" value="<?php echo esc_attr( $silvertrail_mode ); ?>" <?php checked( Frontend::appearance(), $silvertrail_mode ); ?> <?php disabled( Settings::in_code( 'appearance' ) ); ?>>
+								<input type="radio" name="<?php echo esc_attr( SettingsPage::field( 'appearance' ) ); ?>" value="<?php echo esc_attr( $silvertrail_mode ); ?>" <?php checked( Design::appearance(), $silvertrail_mode ); ?> <?php disabled( Settings::in_code( 'appearance' ) ); ?>>
 								<span class="silvertrail-card__name"><?php echo esc_html( $silvertrail_label ); ?></span>
 								<span class="silvertrail-card__hint"><?php echo esc_html( $silvertrail_hint ); ?></span>
 							</label>

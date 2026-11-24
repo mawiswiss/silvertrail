@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Silvertrail\Tests;
 
 use Silvertrail\Admin\StylingPrompt;
-use Silvertrail\Design;
+use Silvertrail\Core\Design;
 use Silvertrail\Frontend;
 use Silvertrail\Core\Settings;
 use WP_UnitTestCase;

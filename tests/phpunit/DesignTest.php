@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Silvertrail\Tests;
 
-use Silvertrail\Design;
-use Silvertrail\Frontend;
+use Silvertrail\Core\Design;
 use Silvertrail\Core\Settings;
+use Silvertrail\ThemeJson;
 use WP_UnitTestCase;
 
 final class DesignTest extends WP_UnitTestCase {
@@ -65,7 +65,7 @@ final class DesignTest extends WP_UnitTestCase {
 	public function test_a_dark_theme_keeps_its_colours_by_default(): void {
 		$this->dark_theme();
 
-		$this->assertSame( 'dark', Frontend::appearance() );
+		$this->assertSame( 'dark', Design::appearance() );
 		$this->assertSame( '#111111', Design::tokens()['background'] );
 		$this->assertSame( '#eeeeee', Design::tokens()['text'] );
 		$this->assertStringContainsString( 'color-scheme:dark', Design::css() );
@@ -136,6 +136,7 @@ final class DesignTest extends WP_UnitTestCase {
 	private function tokens_without_grey_text(): array {
 		remove_all_filters( 'wp_theme_json_data_theme' );
 		wp_clean_theme_json_cache();
+		ThemeJson::reset();
 		return Design::tokens();
 	}
 
@@ -155,12 +156,12 @@ final class DesignTest extends WP_UnitTestCase {
 			)
 		);
 		wp_clean_theme_json_cache();
-		Design::reset();
+		ThemeJson::reset();
 	}
 
 	private function use_theme( string $theme ): void {
 		switch_theme( $theme );
 		wp_clean_theme_json_cache();
-		Design::reset();
+		ThemeJson::reset();
 	}
 }

@@ -7,7 +7,7 @@ declare(strict_types=1);
 
 namespace Silvertrail\Admin;
 
-use Silvertrail\Design;
+use Silvertrail\Core\Design;
 use Silvertrail\Frontend;
 use Silvertrail\Core\Settings;
 
@@ -29,7 +29,7 @@ final class StylingPrompt {
 				'box'    => 'box in the corner',
 				'bar'    => "bar across the {$settings['bar_position']}",
 				default  => 'centred',
-			} . ', appearance: ' . Frontend::appearance(),
+			} . ', appearance: ' . Design::appearance(),
 			'never' === $settings['floating_button']
 				? '- Floating button: off, so `.silvertrail-reopen` needs no rules.'
 				: "- Floating button: on, in the bottom {$settings['floating_position']} corner (`.silvertrail-reopen--{$settings['floating_position']}`), " . ( 'always' === $settings['floating_button'] ? 'on every page' : 'on pages without a link to `#silvertrail`' ) . '. Style it with the banner.',

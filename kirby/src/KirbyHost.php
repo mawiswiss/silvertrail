@@ -143,6 +143,13 @@ final class KirbyHost implements Host {
 		return $this->config;
 	}
 
+	/**
+	 * Kirby has no theme.json. The design option takes its place and reaches core through config().
+	 */
+	public function design(): array {
+		return array( array(), array() );
+	}
+
 	public function translate( string $text ): string {
 		return $this->strings( $this->locale() )[ $text ] ?? $text;
 	}

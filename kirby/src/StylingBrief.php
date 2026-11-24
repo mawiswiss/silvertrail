@@ -26,7 +26,7 @@ final class StylingBrief {
 		'against themes that restyle every button'         => 'against site styles that restyle every button',
 	);
 
-	public function __construct( private readonly KirbyHost $host, private readonly Output $output ) {
+	public function __construct( private readonly KirbyHost $host ) {
 	}
 
 	public function text(): string {
@@ -49,14 +49,14 @@ final class StylingBrief {
 				'box'   => 'box in the corner',
 				'bar'   => "bar across the {$settings['bar_position']}",
 				default => 'centred',
-			} . ', appearance: ' . $this->output->appearance(),
+			} . ', appearance: ' . Design::appearance(),
 			'never' === $settings['floating_button']
 				? '- Floating button: off, so `.silvertrail-reopen` needs no rules.'
 				: "- Floating button: on, in the bottom {$settings['floating_position']} corner (`.silvertrail-reopen--{$settings['floating_position']}`), " . ( 'always' === $settings['floating_button'] ? 'on every page' : 'on pages without a link to `#silvertrail`' ) . '. Style it with the banner.',
 		);
 
 		$tokens = array();
-		foreach ( Design::finish( array(), array(), $this->output->appearance() )[0] as $key => $value ) {
+		foreach ( Design::tokens() as $key => $value ) {
 			$tokens[] = "--silvertrail-{$key}: {$value}";
 		}
 		if ( $settings['load_css'] && array() !== $tokens ) {

@@ -271,7 +271,7 @@ Kirby::plugin(
 				'command'     => function ( $cli ): void {
 					$host = Core::host();
 					if ( $host instanceof KirbyHost ) {
-						$cli->out( ( new StylingBrief( $host, new Output( $cli->kirby(), $host ) ) )->text() );
+						$cli->out( ( new StylingBrief( $host ) )->text() );
 					}
 				},
 			),

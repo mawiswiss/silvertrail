@@ -117,6 +117,28 @@ final class OutputTest extends TestCase {
 		$this->assertStringContainsString( 'data-silvertrail-appearance="dark"', $html, 'A dark background makes the banner dark.' );
 	}
 
+	public function test_light_on_a_dark_design_puts_its_lightest_colour_behind(): void {
+		$this->app(
+			array(
+				'options' => array(
+					'mawiswiss.silvertrail' => array(
+						'appearance' => 'light',
+						'design'     => array(
+							'background' => '#101820',
+							'text'       => '#f5f5f5',
+							'accent'     => '#ffcc00',
+						),
+					),
+				),
+			)
+		);
+
+		$html = $this->output( self::PAGE );
+
+		$this->assertStringContainsString( '{--silvertrail-background:#f5f5f5;--silvertrail-text:#111111;--silvertrail-accent:#111111;--silvertrail-on-accent:#ffcc00;color-scheme:light}', $html );
+		$this->assertStringContainsString( 'data-silvertrail-appearance="light"', $html );
+	}
+
 	private function output( string $html ): string {
 		return ( new Output( kirby(), $this->host() ) )->page( $html );
 	}

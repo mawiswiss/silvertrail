@@ -14,21 +14,143 @@ final class Design {
 
 	public const TOKENS = array( 'background', 'text', 'muted', 'line', 'accent', 'on-accent', 'radius', 'button-padding', 'button-weight' );
 
+	private const COLOURS = array(
+		'background' => '',
+		'text'       => '',
+		'accent'     => '',
+		'on-accent'  => '',
+	);
+
 	/**
-	 * The tokens after the config file and the silvertrail_design filter, with a readable text on the accent, and the scheme they make.
+	 * The appearance from the settings, else the one the site's own background makes.
+	 */
+	public static function appearance(): string {
+		$appearance = Settings::get( 'appearance' );
+		return in_array( $appearance, array( 'light', 'dark' ), true ) ? (string) $appearance : self::scheme();
+	}
+
+	/**
+	 * Whether the site's own design is light or dark, judged by its background.
+	 */
+	public static function scheme(): string {
+		return self::own( self::base()[1] );
+	}
+
+	/**
+	 * The tokens for an appearance, or for the current one, after the silvertrail_design filter.
 	 *
-	 * @param array<string, string> $tokens   The host's own values, as CSS.
+	 * @return array<string, string>
+	 */
+	public static function tokens( string $mode = '' ): array {
+		$mode = '' === $mode ? self::appearance() : $mode;
+		return self::finish( ...self::adapt( $mode ), mode: $mode )[0];
+	}
+
+	/**
+	 * The site's own values for an appearance, before the filter changes them.
+	 *
+	 * @return array<string, string>
+	 */
+	public static function theme( string $mode ): array {
+		return self::adapt( $mode )[0];
+	}
+
+	public static function css(): string {
+		$mode                    = self::appearance();
+		list( $tokens, $scheme ) = self::finish( ...self::adapt( $mode ), mode: $mode );
+		$rules                   = array();
+		foreach ( $tokens as $key => $value ) {
+			$rules[] = "--silvertrail-{$key}:{$value}";
+		}
+		if ( '' !== $scheme ) {
+			$rules[] = "color-scheme:{$scheme}";
+		}
+		return array() === $rules ? '' : '.silvertrail,.silvertrail-embed,.silvertrail-reopen{' . implode( ';', $rules ) . '}';
+	}
+
+	/**
+	 * The host's design with the config file's on top. A new accent in the config gets a readable text.
+	 *
+	 * @return array{0: array<string, string>, 1: array<string, string>}
+	 */
+	private static function base(): array {
+		list( $tokens, $values ) = Core::host()->design();
+		$config                  = self::valid( Core::configured( 'design' ) );
+		$on                      = isset( $config['accent'] ) && ! isset( $config['on-accent'] ) ? self::on_accent( $config['accent'] ) : null;
+		if ( null !== $on ) {
+			$config['on-accent'] = $on;
+		}
+		return array(
+			array_replace( self::COLOURS, $tokens, $config ),
+			array_replace( self::COLOURS, array_intersect_key( array_replace( $values, $config ), self::COLOURS ) ),
+		);
+	}
+
+	/**
+	 * The other appearance than the design's own puts its lightest or darkest colour behind and keeps the buttons readable.
+	 *
+	 * @return array{0: array<string, string>, 1: array<string, string>}
+	 */
+	private static function adapt( string $mode ): array {
+		list( $tokens, $values ) = self::base();
+
+		if ( '' !== $mode && self::own( $values ) !== $mode ) {
+			$lightest = 'background';
+			$darkest  = 'text';
+			$known    = array_filter( array_map( array( self::class, 'luminance' ), $values ), 'is_float' );
+			if ( isset( $known['background'], $known['text'] ) ) {
+				arsort( $known );
+				$lightest = array_key_first( $known ) ?? $lightest;
+				asort( $known );
+				$darkest = array_key_first( $known ) ?? $darkest;
+			}
+			$behind = 'dark' === $mode ? $darkest : $lightest;
+			$front  = 'dark' === $mode ? $lightest : $darkest;
+			$tokens = array(
+				'background' => $tokens[ $behind ],
+				'text'       => $tokens[ $front ],
+			) + $tokens;
+			$values = array(
+				'background' => $values[ $behind ],
+				'text'       => $values[ $front ],
+			) + $values;
+
+			$accent   = self::luminance( $values['accent'] );
+			$backdrop = self::luminance( $values['background'] );
+			$readable = null !== $accent && null !== $backdrop ? self::contrast( $accent, $backdrop ) >= 3 : 'background' === $behind;
+			if ( ! $readable ) {
+				$tokens = self::swap( $tokens, 'accent', 'on-accent' );
+				$values = self::swap( $values, 'accent', 'on-accent' );
+			}
+		}
+
+		$text = self::rgb( $values['text'] );
+		$back = self::rgb( $values['background'] );
+		if ( null !== $text && null !== $back ) {
+			// The same 72% mix as --silvertrail-muted in silvertrail.css.
+			$muted = array_map( static fn( float $t, float $b ): float => 0.72 * $t + 0.28 * $b, $text, $back );
+			if ( self::contrast( self::relative( $muted ), self::relative( $back ) ) < 4.5 ) {
+				$tokens['muted'] = $tokens['text'];
+			}
+		}
+		return array( self::valid( $tokens ), $values );
+	}
+
+	/**
+	 * The tokens after the silvertrail_design filter, with a readable text on a new accent, and the scheme they make.
+	 *
+	 * @param array<string, string> $tokens   The site's own values, as CSS.
 	 * @param array<string, string> $resolved The same values as colours, where the host knows them.
 	 * @return array{0: array<string, string>, 1: string}
 	 */
-	public static function finish( array $tokens, array $resolved, string $mode ): array {
-		$filtered = Core::host()->filter( 'silvertrail_design', array_replace( $tokens, self::valid( Core::configured( 'design' ) ) ), $mode );
+	private static function finish( array $tokens, array $resolved, string $mode ): array {
+		$filtered = Core::host()->filter( 'silvertrail_design', $tokens, $mode );
 		$filtered = self::valid( is_array( $filtered ) ? $filtered : array() );
 		$changed  = static fn( string $key ): bool => ( $filtered[ $key ] ?? '' ) !== ( $tokens[ $key ] ?? '' );
 
-		$accent = self::luminance( $filtered['accent'] ?? '' );
-		if ( $changed( 'accent' ) && ! $changed( 'on-accent' ) && null !== $accent ) {
-			$filtered['on-accent'] = $accent > 0.179 ? '#111111' : '#ffffff';
+		$on = self::on_accent( $filtered['accent'] ?? '' );
+		if ( $changed( 'accent' ) && ! $changed( 'on-accent' ) && null !== $on ) {
+			$filtered['on-accent'] = $on;
 		}
 		if ( ( $changed( 'text' ) || $changed( 'background' ) ) && ! $changed( 'muted' ) ) {
 			unset( $filtered['muted'] );
@@ -42,18 +164,9 @@ final class Design {
 		return array( $filtered, $scheme );
 	}
 
-	/**
-	 * @param array<string, string> $tokens
-	 */
-	public static function css( array $tokens, string $scheme ): string {
-		$rules = array();
-		foreach ( $tokens as $key => $value ) {
-			$rules[] = "--silvertrail-{$key}:{$value}";
-		}
-		if ( '' !== $scheme ) {
-			$rules[] = "color-scheme:{$scheme}";
-		}
-		return array() === $rules ? '' : '.silvertrail,.silvertrail-embed,.silvertrail-reopen{' . implode( ';', $rules ) . '}';
+	private static function on_accent( string $accent ): ?string {
+		$luminance = self::luminance( $accent );
+		return null === $luminance ? null : ( $luminance > 0.179 ? '#111111' : '#ffffff' );
 	}
 
 	/**
@@ -113,5 +226,14 @@ final class Design {
 
 	public static function contrast( float $a, float $b ): float {
 		return ( max( $a, $b ) + 0.05 ) / ( min( $a, $b ) + 0.05 );
+	}
+
+	/**
+	 * @param array<string, string> $tokens
+	 * @return array<string, string>
+	 */
+	private static function swap( array $tokens, string $a, string $b ): array {
+		list( $tokens[ $a ], $tokens[ $b ] ) = array( $tokens[ $b ] ?? '', $tokens[ $a ] ?? '' );
+		return $tokens;
 	}
 }

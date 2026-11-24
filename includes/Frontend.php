@@ -8,6 +8,7 @@ declare(strict_types=1);
 namespace Silvertrail;
 
 use Silvertrail\Core\Banner;
+use Silvertrail\Core\Design;
 use Silvertrail\Core\Payload;
 use Silvertrail\Core\Settings;
 
@@ -55,7 +56,7 @@ final class Frontend {
 
 	public static function render(): void {
 		$imprint = (int) Settings::get( 'imprint_page' );
-		Templates::render( 'banner', Banner::args( self::appearance(), $imprint && 'publish' === get_post_status( $imprint ) ? (string) get_permalink( $imprint ) : '' ) );
+		Templates::render( 'banner', Banner::args( Design::appearance(), $imprint && 'publish' === get_post_status( $imprint ) ? (string) get_permalink( $imprint ) : '' ) );
 	}
 
 	private static function version( string $asset ): string {
@@ -63,11 +64,6 @@ final class Frontend {
 			return (string) filemtime( dirname( SILVERTRAIL_FILE ) . '/assets/' . $asset );
 		}
 		return SILVERTRAIL_VERSION;
-	}
-
-	public static function appearance(): string {
-		$appearance = Settings::get( 'appearance' );
-		return in_array( $appearance, array( 'light', 'dark' ), true ) ? $appearance : Design::scheme();
 	}
 
 	/**

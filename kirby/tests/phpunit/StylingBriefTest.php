@@ -31,7 +31,7 @@ final class StylingBriefTest extends TestCase {
 			)
 		);
 
-		$text = ( new StylingBrief( $this->host(), new Output( kirby(), $this->host() ) ) )->text();
+		$text = ( new StylingBrief( $this->host() ) )->text();
 
 		$this->assertStringNotContainsString( 'WordPress', $text );
 		$this->assertStringNotContainsString( '--wp--', $text );

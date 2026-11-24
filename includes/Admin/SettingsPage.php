@@ -8,7 +8,7 @@ declare(strict_types=1);
 namespace Silvertrail\Admin;
 
 use Silvertrail\Core\Config;
-use Silvertrail\Design;
+use Silvertrail\Core\Design;
 use Silvertrail\Plugin;
 use Silvertrail\Core\Presets;
 use Silvertrail\Scan;

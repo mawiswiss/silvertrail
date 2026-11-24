@@ -84,7 +84,8 @@ final class ConfigFileTest extends TestCase {
 		$this->assertSame( 'G-HOOK1', $services['google-analytics']['tag_id'] );
 	}
 
-	public function test_design_from_the_config_counts_as_a_change_before_the_filter(): void {
+	public function test_design_from_the_config_sits_on_the_sites_own_before_the_filter(): void {
+		$this->host->design                          = array( array( 'background' => '#ffffff' ), array( 'background' => '#ffffff' ) );
 		$this->host->config                          = array(
 			'design' => array(
 				'accent'     => '#ffcc00',
@@ -93,7 +94,7 @@ final class ConfigFileTest extends TestCase {
 		);
 		$this->host->filters['silvertrail_design'][] = static fn( array $design ): array => array( 'radius' => '0' ) + $design;
 
-		[ $tokens ] = Design::finish( array( 'background' => '#ffffff' ), array(), 'light' );
+		$tokens = Design::tokens( 'light' );
 
 		$this->assertSame( '#ffcc00', $tokens['accent'] );
 		$this->assertSame( '#111111', $tokens['on-accent'], 'A light accent from the config gets dark text.' );

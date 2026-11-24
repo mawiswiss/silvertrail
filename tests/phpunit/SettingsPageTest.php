@@ -7,8 +7,8 @@ namespace Silvertrail\Tests;
 use Silvertrail\Admin\Notices;
 use Silvertrail\Admin\SettingsPage;
 use Silvertrail\Core\Config;
-use Silvertrail\Design;
 use Silvertrail\Plugin;
+use Silvertrail\ThemeJson;
 use Silvertrail\Core\Presets;
 use Silvertrail\Core\Settings;
 use Silvertrail\Core\Texts;
@@ -100,7 +100,7 @@ final class SettingsPageTest extends WP_UnitTestCase {
 
 	public function test_the_theme_own_scheme_is_saved_as_following_the_theme(): void {
 		switch_theme( 'twentytwentyfive' );
-		Design::reset();
+		ThemeJson::reset();
 
 		$this->assertArrayNotHasKey( 'appearance', SettingsPage::sanitize( array( '_tab' => 'design', 'appearance' => 'light' ) ), 'Following the theme is the default.' );
 		$this->assertSame( 'dark', SettingsPage::sanitize( array( '_tab' => 'design', 'appearance' => 'dark' ) )['appearance'] );
@@ -467,13 +467,13 @@ final class SettingsPageTest extends WP_UnitTestCase {
 	private function design_tab( string $theme ): string {
 		switch_theme( $theme );
 		wp_clean_theme_json_cache();
-		Design::reset();
+		ThemeJson::reset();
 		ob_start();
 		require dirname( SILVERTRAIL_FILE ) . '/includes/Admin/tabs/design.php';
 		$html = (string) ob_get_clean();
 		switch_theme( WP_DEFAULT_THEME );
 		wp_clean_theme_json_cache();
-		Design::reset();
+		ThemeJson::reset();
 		return $html;
 	}
 }

@@ -24,6 +24,9 @@ final class FakeHost implements Host {
 	/** @var array<string, mixed> */
 	public array $config = array();
 
+	/** @var array{0: array<string, string>, 1: array<string, string>} */
+	public array $design = array( array(), array() );
+
 	/** @var array<string, array<string, string>> Locale => English => translation. */
 	public array $translations = array();
 
@@ -82,6 +85,10 @@ final class FakeHost implements Host {
 
 	public function config(): array {
 		return $this->config;
+	}
+
+	public function design(): array {
+		return $this->design;
 	}
 
 	public function translate( string $text ): string {

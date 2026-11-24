@@ -8,6 +8,7 @@ declare(strict_types=1);
 namespace Silvertrail;
 
 use Silvertrail\Core\Config;
+use Silvertrail\Core\Design;
 use Silvertrail\Core\Gate;
 
 defined( 'ABSPATH' ) || exit;
@@ -37,10 +38,10 @@ final class EmbedGate {
 		if ( ! is_string( $content ) || false === stripos( $content, '<iframe' ) ) {
 			return $content;
 		}
-		return Gate::html( $content, Frontend::appearance(), false );
+		return Gate::html( $content, Design::appearance(), false );
 	}
 
 	public static function wrap( string $html, ?string $service ): string {
-		return null === $service ? $html : Gate::wrap( $html, $service, Frontend::appearance() );
+		return null === $service ? $html : Gate::wrap( $html, $service, Design::appearance() );
 	}
 }

@@ -7,6 +7,7 @@ declare(strict_types=1);
 
 namespace Silvertrail;
 
+use Silvertrail\Core\Design;
 use Silvertrail\Core\Reopen as CoreReopen;
 use Silvertrail\Core\Texts;
 
@@ -112,7 +113,7 @@ final class Reopen {
 	}
 
 	public static function button(): void {
-		$args = CoreReopen::button( Frontend::appearance() );
+		$args = CoreReopen::button( Design::appearance() );
 		if ( null !== $args ) {
 			Templates::render( 'reopen-button', $args );
 		}

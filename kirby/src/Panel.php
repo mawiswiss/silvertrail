@@ -35,7 +35,7 @@ final class Panel {
 		),
 		'appearance'        => array(
 			'Colours',
-			'Without a choice, a dark background in the design option makes it dark.',
+			'Without a choice, the design option\'s background decides. The other choice puts its lightest or darkest colour behind.',
 			array(
 				'light' => array( 'Light', 'sun' ),
 				'dark'  => array( 'Dark', 'moon' ),

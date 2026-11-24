@@ -6,6 +6,7 @@ namespace Silvertrail\Kirby\Tests;
 
 use Kirby\Cms\App;
 use ReflectionMethod;
+use Silvertrail\Core\Design;
 use Silvertrail\Core\Tests\SameOnEveryHost;
 use Silvertrail\Kirby\Output;
 
@@ -31,7 +32,7 @@ final class SameOnEveryHostTest extends TestCase {
 
 	protected function same_banner(): string {
 		$output = $this->output();
-		return (string) ( new ReflectionMethod( $output, 'banner' ) )->invoke( $output, $output->appearance() );
+		return (string) ( new ReflectionMethod( $output, 'banner' ) )->invoke( $output, Design::appearance() );
 	}
 
 	protected function same_gate( string $html ): string {

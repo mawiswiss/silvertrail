@@ -50,6 +50,14 @@ interface Host {
 	 */
 	public function config(): array;
 
+	/**
+	 * The site's own design as tokens in CSS, and its background, text, accent and on-accent as colours
+	 * where the host can resolve them. WordPress reads theme.json. A host without one returns two empty arrays.
+	 *
+	 * @return array{0: array<string, string>, 1: array<string, string>}
+	 */
+	public function design(): array;
+
 	public function translate( string $text ): string;
 
 	public function translate_plural( string $single, string $plural, int $number ): string;
