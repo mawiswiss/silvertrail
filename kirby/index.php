@@ -17,7 +17,6 @@ use Silvertrail\Core\Records;
 use Silvertrail\Core\Settings;
 use Silvertrail\Kirby\KirbyHost;
 use Silvertrail\Kirby\LeakCheck;
-use Silvertrail\Kirby\Output;
 use Silvertrail\Kirby\RecordFile;
 use Silvertrail\Kirby\StylingBrief;
 use Silvertrail\Kirby\Visitor;
@@ -63,7 +62,7 @@ Kirby::plugin(
 					return $html;
 				}
 				$host = Core::host();
-				return $host instanceof KirbyHost ? ( new Output( $this, $host ) )->page( $html ) : $html;
+				return $host instanceof KirbyHost ? $host->page()->html( $html ) : $html;
 			},
 		),
 		'routes'   => array(

@@ -8,6 +8,7 @@ use Kirby\Cms\App;
 use Silvertrail\Core\Config;
 use Silvertrail\Core\Host;
 use Silvertrail\Core\Markup;
+use Silvertrail\Core\Page;
 use Silvertrail\Core\Scan;
 use Silvertrail\Core\Settings;
 
@@ -285,6 +286,17 @@ final class KirbyHost implements Host {
 
 	public function panel(): Panel {
 		return new Panel( $this->kirby, $this );
+	}
+
+	/**
+	 * What Silvertrail adds to a rendered page, with its files from Kirby's media folder.
+	 */
+	public function page(): Page {
+		return new Page(
+			fn( string $file ): string => $this->kirby->plugin( self::PLUGIN )?->asset( $file )?->url() ?? '',
+			rtrim( $this->kirby->url( 'index' ), '/' ) . '/silvertrail/record',
+			$this->imprint_url(),
+		);
 	}
 
 	private function stored_file( string $name ): string {

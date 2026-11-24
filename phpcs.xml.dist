@@ -25,6 +25,10 @@
 	<rule ref="WordPress.WP.AlternativeFunctions">
 		<exclude-pattern>/core/src/*</exclude-pattern>
 	</rule>
+	<!-- A page without WordPress has no enqueue, so Page prints its own tags. -->
+	<rule ref="WordPress.WP.EnqueuedResources">
+		<exclude-pattern>/core/src/Page.php</exclude-pattern>
+	</rule>
 	<!-- The shims keep WordPress's signatures, domain included. -->
 	<rule ref="Generic.CodeAnalysis.UnusedFunctionParameter">
 		<exclude-pattern>/core/src/functions.php</exclude-pattern>

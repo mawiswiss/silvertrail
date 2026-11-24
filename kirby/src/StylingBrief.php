@@ -5,14 +5,13 @@ declare(strict_types=1);
 namespace Silvertrail\Kirby;
 
 use Silvertrail\Core\Design;
+use Silvertrail\Core\Page;
 use Silvertrail\Core\Settings;
 
 /**
  * The brief an agent gets to write the site's stylesheet: the shared brief, worded for Kirby, and this site's facts.
  */
 final class StylingBrief {
-
-	public const FILE = 'silvertrail.css';
 
 	/**
 	 * The shared brief speaks of WordPress themes. A test fails when its wording changes under these.
@@ -63,7 +62,7 @@ final class StylingBrief {
 			$lines[] = '- Tokens from the design option: `' . implode( '; ', $tokens ) . '`';
 		}
 
-		$file    = $this->host->file( array( self::FILE ) );
+		$file    = $this->host->file( array( Page::CSS ) );
 		$current = '' === $file ? '' : trim( (string) file_get_contents( $file ) );
 		$lines[] = '' === $current ? '- The site has no site/silvertrail/silvertrail.css yet.' : "- The site's current file:\n\n```css\n{$current}\n```";
 		if ( ! $settings['load_css'] ) {

@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Silvertrail\Kirby\Tests;
 
-use Silvertrail\Kirby\Output;
 use Silvertrail\Kirby\StylingBrief;
 
 final class StylingBriefTest extends TestCase {
@@ -47,7 +46,7 @@ final class StylingBriefTest extends TestCase {
 		file_put_contents( $this->root . '/site/silvertrail/silvertrail.css', '.silvertrail { content: "</style>"; }' );
 		$this->app();
 
-		$html = ( new Output( kirby(), $this->host() ) )->page( '<!doctype html><html><head></head><body></body></html>' );
+		$html = $this->host()->page()->html( '<!doctype html><html><head></head><body></body></html>' );
 
 		$this->assertMatchesRegularExpression( '#silvertrail\.css"><style id="silvertrail-site">\.silvertrail \{ content: "<\\\\/style>"; \}</style>#', $html );
 	}
