@@ -8,7 +8,7 @@ declare(strict_types=1);
 namespace Silvertrail;
 
 use Silvertrail\Core\Config;
-use Silvertrail\Core\Settings;
+use Silvertrail\Core\Shell;
 use WP_CLI;
 
 defined( 'ABSPATH' ) || exit;
@@ -39,17 +39,10 @@ final class Cli {
 	 * @param array<string, string> $assoc_args
 	 */
 	public function services( array $args, array $assoc_args ): void {
-		$essential = Config::essential_ids();
-		$rows      = array();
-		foreach ( Config::get()['services'] as $id => $service ) {
-			$rows[] = array(
-				'id'      => $id,
-				'group'   => $service['group'],
-				'name'    => $service['name'],
-				'consent' => in_array( $id, $essential, true ) ? 'not needed' : 'required',
-				'hosts'   => implode( ' ', $service['hosts'] ),
-				'handles' => implode( ' ', $service['handles'] ),
-			);
+		$services = Config::get()['services'];
+		$rows     = array();
+		foreach ( Shell::services() as $row ) {
+			$rows[] = $row + array( 'handles' => implode( ' ', $services[ $row['id'] ]['handles'] ) );
 		}
 		WP_CLI\Utils\format_items( $assoc_args['format'] ?? 'table', $rows, array( 'id', 'group', 'name', 'consent', 'hosts', 'handles' ) );
 	}
@@ -70,13 +63,11 @@ final class Cli {
 	 */
 	public function settings( array $args, array $assoc_args ): void {
 		$format = $assoc_args['format'] ?? 'table';
-		$rows   = array();
-		foreach ( array_diff_key( Settings::all(), array_flip( array( 'presets', 'texts' ) ) ) as $key => $value ) {
-			$rows[] = array(
-				'key'    => $key,
-				'value'  => in_array( $format, array( 'json', 'yaml' ), true ) ? $value : (string) wp_json_encode( $value ),
-				'source' => Settings::source( $key ),
-			);
+		$rows   = Shell::settings();
+		if ( ! in_array( $format, array( 'json', 'yaml' ), true ) ) {
+			foreach ( $rows as $index => $row ) {
+				$rows[ $index ]['value'] = (string) wp_json_encode( $row['value'] );
+			}
 		}
 		WP_CLI\Utils\format_items( $format, $rows, array( 'key', 'value', 'source' ) );
 	}

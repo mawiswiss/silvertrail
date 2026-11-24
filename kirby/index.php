@@ -16,6 +16,7 @@ use Silvertrail\Core\Leaks;
 use Silvertrail\Core\RecordFile;
 use Silvertrail\Core\Records;
 use Silvertrail\Core\Settings;
+use Silvertrail\Core\Shell;
 use Silvertrail\Kirby\KirbyHost;
 use Silvertrail\Kirby\LeakCheck;
 use Silvertrail\Kirby\StylingBrief;
@@ -151,18 +152,7 @@ Kirby::plugin(
 				'description' => 'Lists the services Silvertrail knows, with their group and hosts.',
 				'args'        => array(),
 				'command'     => function ( $cli ): void {
-					$essential = Config::essential_ids();
-					$rows      = array();
-					foreach ( Config::get()['services'] as $id => $service ) {
-						$rows[] = array(
-							'id'      => $id,
-							'group'   => $service['group'],
-							'name'    => $service['name'],
-							'consent' => in_array( $id, $essential, true ) ? 'not needed' : 'required',
-							'hosts'   => implode( ' ', $service['hosts'] ),
-						);
-					}
-					$cli->table( $rows );
+					$cli->table( Shell::services() );
 				},
 			),
 			'silvertrail:settings' => array(
@@ -170,12 +160,11 @@ Kirby::plugin(
 				'args'        => array(),
 				'command'     => function ( $cli ): void {
 					$rows = array();
-					foreach ( array_diff_key( Settings::all(), array_flip( array( 'presets', 'texts' ) ) ) as $key => $value ) {
-						$source = Settings::source( $key );
+					foreach ( Shell::settings() as $row ) {
 						$rows[] = array(
-							'key'    => $key,
-							'value'  => (string) json_encode( $value ),
-							'source' => 'admin' === $source ? 'panel' : $source,
+							'key'    => $row['key'],
+							'value'  => (string) json_encode( $row['value'] ),
+							'source' => 'admin' === $row['source'] ? 'panel' : $row['source'],
 						);
 					}
 					$cli->table( $rows );
