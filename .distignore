@@ -30,6 +30,9 @@
 /.wp-env.override.json
 /core/tests
 /core/translations
+/core/src/Page.php
+/core/src/PhpHost.php
+/core/src/RecordFile.php
 /core/composer.json
 /core/phpunit.xml.dist
 /core/phpstan.neon.dist
