@@ -1,6 +1,10 @@
 # Recipes
 
-Silvertrail stays small, so it ships no setting for a need that only some sites have. Each recipe here is such a need, solved with a few lines of the site's own code on top of the [API](api.md). Put the PHP in a small plugin or the theme, and the JavaScript in a script that loads on every page. Replace the example IDs, hosts and URLs with the site's own.
+Silvertrail stays small, so it ships no setting for a need that only some sites have. Each recipe here is such a need, solved with a few lines of the site's own code on top of the [API](api.md). Put the JavaScript in a script that loads on every page, and replace the example IDs, hosts and URLs with the site's own.
+
+::: WordPress
+Put the PHP in a small plugin or the theme.
+:::
 
 ## Answer the banner in code
 
@@ -32,7 +36,10 @@ window.addEventListener('silvertrail:before-prompt', (event) => {
 
 **Use case:** the site treats visitors from some countries differently, and its CDN knows the visitor's country.
 
-A CDN passes the country to WordPress in a header, such as `CF-IPCountry` on Cloudflare with IP geolocation on, or `CloudFront-Viewer-Country` on CloudFront once an origin request policy forwards it. A REST route of the site's own hands it to the browser, and must never be cached:
+A CDN passes the country to the site in a header, such as `CF-IPCountry` on Cloudflare with IP geolocation on, or `CloudFront-Viewer-Country` on CloudFront once an origin request policy forwards it. An address of the site's own hands it to the browser, and must never be cached.
+
+::: WordPress
+A REST route does it:
 
 ```php
 add_action( 'rest_api_init', function () {
@@ -48,6 +55,15 @@ add_action( 'rest_api_init', function () {
 	] );
 } );
 ```
+:::
+
+::: Kirby
+A route in the site config does it, at a path no page cache keeps, with `Cache-Control: private, no-store`. Point the `fetch` below at that path.
+:::
+
+::: HTML
+An HTML site has no server code, so the CDN answers itself, such as a Cloudflare Worker that returns the header as JSON with `Cache-Control: private, no-store`. Point the `fetch` below at its address.
+:::
 
 ```js
 const COUNTRIES = []; // The countries the site has decided on, as ISO codes such as 'US'.
@@ -69,7 +85,7 @@ Answer `accept-all` for those visitors, by time zone or by country as above:
 
 - Every service starts at once, and no banner opens. On a site whose services all ask in place, such as embeds only, the placeholders load their content without a click.
 - The choice is stored like any other, with the source `hook` in `silvertrail:change` and in the records.
-- The visitor still needs a way to see what runs and to object, so link to `#silvertrail` on every page or set `floating_button` to `'always'`.
+- The visitor still needs a way to see what runs and to object, so link to `#silvertrail` on every page or add the [floating button](reopen.md#floating-button).
 
 To show the preferences once, as the notice that says what runs, open them after that first choice. Because the choice is made, they close on a click outside. They dim the page, except in the box, which keeps them in its corner:
 
@@ -139,7 +155,9 @@ The `status` from `state()` is `granted`, `mixed` or `denied`, and `aria-pressed
 
 A service that already runs on the page stops only on the next page view after it is withdrawn. Without Silvertrail's script, such as while it is switched off, the buttons stay as they are and do nothing.
 
-In WordPress, paste the markup and the script into a Custom HTML block. The block keeps the script only for users who may post unfiltered HTML, such as administrators on a single site. Otherwise put the script into the theme and only the markup into the page.
+::: WordPress
+Paste the markup and the script into a Custom HTML block. The block keeps the script only for users who may post unfiltered HTML, such as administrators on a single site. Otherwise put the script into the theme and only the markup into the page.
+:::
 
 ## Load your own script after consent
 
@@ -168,8 +186,9 @@ Load it as a deferred script or in the footer, so it is listening when `DOMConte
 
 ## Send each decision to another system
 
-**Use case:** the site keeps consent records in a CRM or a data warehouse, instead of or next to Silvertrail's own table.
+**Use case:** the site keeps consent records in a CRM or a data warehouse, instead of or next to Silvertrail's own records.
 
+::: WordPress
 Hooking `silvertrail_recorded` is enough to make the browser post every decision. Hand the work to a scheduled event, so the visitor's request stays fast:
 
 ```php
@@ -187,13 +206,25 @@ add_action( 'mysite_send_consent', function ( $record ) {
 ```
 
 [Records](records.md#keep-records-elsewhere) describes the array. The data comes from the browser and is not verified.
+:::
 
+::: Kirby
+The `silvertrail.recorded` hook gets every decision, as [Records](records.md#keep-records-elsewhere) describes. Keep it fast, because it runs inside the visitor's request.
+:::
+
+::: HTML
+The config's `record` URL receives every decision, as [Records](records.md#what-is-stored) describes, so point it at the other system or at a small endpoint that forwards it.
+:::
+
+::: WordPress Kirby
 ## Use the choice on a form post
 
 **Use case:** a form passes its data on to a service only with consent, such as a newsletter signup that also goes to HubSpot.
 
-A form post never comes from the page cache, so PHP can read the visitor's choice there:
+A form post never comes from the page cache, so PHP can read the visitor's choice there.
+:::
 
+::: WordPress
 ```php
 add_action( 'admin_post_nopriv_newsletter', 'mysite_newsletter' );
 add_action( 'admin_post_newsletter', 'mysite_newsletter' );
@@ -211,3 +242,8 @@ function mysite_newsletter() {
 ```
 
 Never use `silvertrail_has()` to decide what a page prints. A cached page would hand one visitor's choice to the next, and the service would start only after a reload. Print the tag [gated](services.md#gate-a-script) instead, and let the browser decide.
+:::
+
+::: Kirby
+In the route or controller that handles the form, `silvertrail()->has('hubspot')` decides whether the data goes on to the service, as [PHP functions](api.md#php-functions) shows.
+:::

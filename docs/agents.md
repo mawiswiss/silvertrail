@@ -1,28 +1,54 @@
 # Agents and Silvertrail
 
-Silvertrail is built for agents as much as for people, and each agent gets an interface for its job. A developer's agent sets the site up in code and checks its work with WP-CLI, or works through WordPress's abilities over MCP. An admin's agent checks what the site loads before and after consent, with WebMCP tools in the browser. A visitor's agent browses the site for a person and answers through the same tools instead of the banner, where the browser offers them. This file is the guide for all three, and its last two sections are the briefs that Settings › Silvertrail › Agents copies as prompts.
+Silvertrail is built for agents as much as for people, and each agent gets an interface for its job. A developer's agent sets the site up in code and checks its work on the shell. A site owner's agent checks what the site loads before and after consent, with WebMCP tools in the browser. A visitor's agent browses the site for a person and answers through the same tools instead of the banner, where the browser offers them. This file is the guide for all three.
+
+::: WordPress
+An agent without access to the site's code works through WordPress's abilities over MCP. The last two sections of this file are the briefs that Settings › Silvertrail › Agents copies as prompts.
+:::
+
+::: Kirby HTML
+The last two sections of this file are briefs written for WordPress. On this platform, give the agent the setup below instead.
+:::
 
 ## How
 
 ### Set up a site
 
-A coding agent with a shell sets Silvertrail up in code, reads `docs/README.md` and the pages it links for every hook and key, and runs `wp silvertrail validate` until it reports no problem. Under Settings › Silvertrail › Agents, Set up with an agent copies a prompt with this brief, the services the site has now, and its privacy and imprint pages with whether each is published. Coding agents that read skills can also install the Silvertrail skill:
+::: WordPress
+A coding agent with a shell sets Silvertrail up in code, reads `docs/README.md` and the pages it links for every hook and key, and runs `wp silvertrail validate` until it reports no problem. Under Settings › Silvertrail › Agents, Set up with an agent copies a prompt with this brief, the services the site has now, and its privacy and imprint pages with whether each is published.
+:::
+
+::: Kirby
+A coding agent with a shell sets Silvertrail up in the site config, reads `docs/README.md` and the pages it links for every hook and key, and runs `kirby silvertrail:validate` until it reports no problem.
+:::
+
+::: HTML
+A coding agent writes the head block and the markup itself, reads `docs/README.md` and the pages it links for every key, and runs `npx silvertrail check` until it reports no issue. [The markup on an HTML page](services.md#the-markup-on-an-html-page) describes it. `npx silvertrail init` adds a few lines to the project's `AGENTS.md`, so a later session keeps to the markup and runs the check.
+:::
+
+Coding agents that read skills can also install the Silvertrail skill, which covers WordPress and HTML pages and holds the markup for the latter:
 
 ```sh
 npx skills add mawiswiss/silvertrail
 ```
 
+::: WordPress
 The skill ships in the plugin folder as well, under `skills/silvertrail/`.
+:::
 
-On static HTML or simple PHP pages without a CMS, the agent writes the markup itself and runs `npx silvertrail check` until it reports no issue. [Pages without a CMS](web.md) describes it, and the skill holds the markup to copy.
-
+::: WordPress
 ### Set up a site through MCP
 
 An agent without access to the site's code works through Silvertrail's abilities instead, from WordPress 6.9. Install the MCP Adapter plugin, create an application password for an administrator and connect the agent's MCP client to `/wp-json/mcp/mcp-adapter-default-server`. The agent then reads the services and settings, turns presets on with their IDs, asks every visitor again and validates the config. It cannot register services that are not presets, because those live in code. [Abilities and MCP](#abilities-and-mcp) below lists the abilities.
+:::
 
 ### Check a site
 
-An agent that controls a browser can go through every consent state of a page and list what loads before the visitor agrees. Copy the prompt under Check the site with an agent, add the pages to check, and give it to the agent. It reports each host per state and the likely cause of each leak, and it changes nothing on the site. With records on, its choices count as decisions too, marked with the source `agent`.
+An agent that controls a browser can go through every consent state of a page and list what loads before the visitor agrees. Give it the pages to check. It reports each host per state and the likely cause of each leak, and it changes nothing on the site. With records on, its choices count as decisions too, marked with the source `agent`.
+
+::: WordPress
+Under Settings › Silvertrail › Agents, Check the site with an agent copies a prompt for it, ready for the pages to check.
+:::
 
 The check is fastest with WebMCP, where Silvertrail gives the agent a tool for each step instead of a banner to click. WebMCP is an experiment in Chrome and may still change. Chrome DevTools MCP starts a Chrome with WebMCP on and lets any MCP client list and call the tools. For Claude Code:
 
@@ -34,7 +60,17 @@ claude mcp add chrome-devtools -- npx -y chrome-devtools-mcp@latest --categoryEx
 
 To try the tools by hand, turn on `chrome://flags/#enable-webmcp-testing` in your own Chrome. DevTools › Application › WebMCP then lists them and runs each one. An agent without WebMCP clicks the banner and calls `window.silvertrail` in the page, which offers the same steps.
 
+::: WordPress
 The Leak check under Tools does a similar job without an agent. It runs in your own browser over the pages you list, and it writes a prompt that asks an assistant about each unknown service it found.
+:::
+
+::: Kirby
+The [Leak check](leak-check.md) in the Panel does a similar job without an agent.
+:::
+
+::: HTML
+`npx silvertrail check --browser` does a similar job without an agent, as the [Leak check](leak-check.md#on-the-shell) shows.
+:::
 
 ### Visiting agents
 
@@ -54,19 +90,42 @@ WebMCP lets a page offer tools to an agent in the browser. Silvertrail offers fi
 | `get_page_trail` | Reads the services the page held back and the other hosts it loaded, each with its service and whether that one is allowed. |
 | `reset_cookie_consent` | Forgets the choice in this browser, so the next page load is a first visit. Marked as a debugging tool, so agents that act for a visitor leave it out. |
 
-Choices made through the tools carry `agent` as their source, in `silvertrail:change` and in the records. The tools load as a separate module, `assets/webmcp.js`, and only in browsers that offer WebMCP.
+Choices made through the tools carry `agent` as their source, in `silvertrail:change` and in the records. The tools load as a separate module, `webmcp.js`, and only in browsers that offer WebMCP.
 
-WebMCP is not shipped yet. Chrome runs it as an origin trial and behind `chrome://flags/#enable-webmcp-testing`, Edge runs its own trial, and the API may still change. In a browser without it, Silvertrail offers nothing and the banner works as before. With the flag on, your own Chrome gets the tools on any site, which is all it takes to check one. Visitors' browsers get them only on a site with a trial token for its address. Register the site for the WebMCP origin trial in Chrome, and in Edge if you like, and add the tokens in code:
+WebMCP is not shipped yet. Chrome runs it as an origin trial and behind `chrome://flags/#enable-webmcp-testing`, Edge runs its own trial, and the API may still change. In a browser without it, Silvertrail offers nothing and the banner works as before. With the flag on, your own Chrome gets the tools on any site, which is all it takes to check one. Visitors' browsers get them only on a site with a trial token for its address. Register the site for the WebMCP origin trial in Chrome, and in Edge if you like, and add the tokens:
 
-```php
+```php WordPress
 add_filter( 'silvertrail_settings', function ( $settings ) {
 	$settings['webmcp_tokens'] = [ 'YOUR-CHROME-TOKEN' ];
 	return $settings;
 } );
 ```
 
-Silvertrail prints each token as a meta tag in the page head and leaves it out once it has expired. `wp silvertrail validate` and the Agents tab report a token that expired or is for another address, and the admin warns two weeks before a token runs out. Once WebMCP ships, the tools work without a token, and the token can go.
+```php Kirby
+'mawiswiss.silvertrail' => [
+	'webmcp_tokens' => ['YOUR-CHROME-TOKEN'],
+],
+```
 
+```html HTML
+<meta http-equiv="origin-trial" content="YOUR-CHROME-TOKEN">
+```
+
+::: WordPress
+Silvertrail prints each token as a meta tag in the page head and leaves it out once it has expired. `wp silvertrail validate` and the Agents tab report a token that expired or is for another address, and the admin warns two weeks before a token runs out.
+:::
+
+::: Kirby
+Silvertrail prints each token as a meta tag in the page head and leaves it out once it has expired.
+:::
+
+::: HTML
+The meta tag goes into the head of each page, and you take it out once the token has expired.
+:::
+
+Once WebMCP ships, the tools work without a token, and the token can go.
+
+::: WordPress
 ## Abilities and MCP
 
 From WordPress 6.9, Silvertrail registers abilities in the `silvertrail` category. An administrator's agent reaches them through the [MCP Adapter](https://wordpress.org/plugins/mcp-adapter/) and the REST API. Each one needs the `manage_options` capability, so an agent can do no more than the administrator it signs in as.
@@ -94,6 +153,7 @@ add_filter( 'wp_register_ability_args', function ( $args, $name ) {
 	return $args;
 }, 10, 2 );
 ```
+:::
 
 ## Brief: check the site
 

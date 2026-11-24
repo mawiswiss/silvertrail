@@ -4,6 +4,7 @@ Most sites need a privacy page, and some also need an imprint, a page that says 
 
 ## How Silvertrail links them
 
+::: WordPress
 | Page | Where it is set | On the shell | Linked under the banner |
 | --- | --- | --- | --- |
 | Privacy page | WordPress's privacy policy page, under Settings › Privacy | `wp option update wp_page_for_privacy_policy <id>` | once the page is published |
@@ -24,14 +25,25 @@ add_filter( 'silvertrail_settings', function ( $settings ) {
 ```
 
 The texts `privacy_link` and `imprint_link` label the two links, see [Texts](texts.md).
+:::
+
+::: Kirby
+The `privacy` and `imprint` options, or the Panel's Banner section, pick the two pages, as page IDs or URLs. The config wins over the Panel. The texts `privacy_link` and `imprint_link` label the two links, see [Texts](texts.md).
+:::
+
+::: HTML
+The banner's markup links the two pages, so point those links at the site's own pages, and delete the imprint link on a site without one. `npx silvertrail check` warns about a banner link to a page the site does not have.
+:::
 
 ## What the preferences already list
 
-The preferences list every service the site registered, with its provider, purpose, cookies, how long they last and a link to its privacy policy. Silvertrail's own cookie is among the essential services. A privacy page can send visitors there instead of repeating the list, with a link to `#silvertrail` or the `[silvertrail_link]` shortcode, see [Reopen the preferences](reopen.md). The list stays current when the services change, and a copy on the page does not.
+The preferences list every service the site registered, with its provider, purpose, cookies, how long they last and a link to its privacy policy. Silvertrail's own cookie is among the essential services. A privacy page can send visitors there instead of repeating the list, with a link to `#silvertrail`, see [Reopen the preferences](reopen.md). The list stays current when the services change, and a copy on the page does not.
 
 They cannot show what happens without any service: who runs the site, what the host and a CDN receive, data that leaves the country, what the site stores itself, and people's rights. [What goes on the privacy page](#what-goes-on-the-privacy-page) lists it. A service the site never registered is missing from the preferences as well. The [Leak check](leak-check.md) finds it.
 
+::: WordPress
 Silvertrail also suggests text for the privacy page in the Privacy Policy Guide under Settings › Privacy: a paragraph on [Global Privacy Control](consent-signals.md#global-privacy-control), and one on [records](records.md) when they are on. Once the privacy page is published, `wp silvertrail validate` prints the text until the guide has shown it.
+:::
 
 ## Find out the situation
 
@@ -45,7 +57,17 @@ Which pages a site needs depends on a few facts. Read what the site shows, and a
 - **What it publishes:** news or commentary brings extra duties in some countries.
 - **Children:** a site aimed at children falls under stricter rules.
 
+::: WordPress
 On the shell, `wp plugin list` shows shop, membership, form and newsletter plugins, `wp silvertrail services` the services, `wp option get default_comment_status` whether new posts take comments, and `wp option get users_can_register` whether visitors can sign up.
+:::
+
+::: Kirby
+On the shell, `kirby silvertrail:services` lists the services. The site's plugins and its forms show what else it collects.
+:::
+
+::: HTML
+The page's config lists the services, and its forms show what else it collects.
+:::
 
 ## Which pages a site needs
 
@@ -124,9 +146,11 @@ Send visitors to the preferences for the services, and write the rest. Which ite
 - who else receives data, such as an email or payment provider;
 - data that leaves the country, with the country and the safeguard, such as a host or a CDN in the United States;
 - people's rights and how to use them, the right to withdraw consent, and where to complain: the supervisory authority in the EU, the FDPIC in Switzerland, the Information Commission in the United Kingdom;
-- Silvertrail's suggested text from the Privacy Policy Guide, on Global Privacy Control and on records.
+- how the site treats Global Privacy Control, and the consent records when they are on.
 
-WordPress's draft privacy page and its Privacy Policy Guide suggest more, such as what comments and embedded content collect. Keep what is true for the site and remove the rest.
+::: WordPress
+WordPress's draft privacy page and its Privacy Policy Guide suggest more, such as what comments and embedded content collect, and Silvertrail's own text on Global Privacy Control and records. Keep what is true for the site and remove the rest.
+:::
 
 ## Example: a private site in Switzerland
 
@@ -146,13 +170,25 @@ If the site offers goods or services to people in the EU or monitors their behav
 
 1. **Find out the situation**, as [above](#find-out-the-situation). Never guess the owner's name, address or legal form.
 2. **Decide which pages the site needs**, with the [table](#which-pages-a-site-needs) and the [notes by country](#notes-by-country). Where the case is unclear, say so and name the question a lawyer should answer.
-3. **Write drafts.** Build on WordPress's draft privacy page if there is one, and create the imprint as a new draft:
-
-   ```sh
-   wp post create --post_type=page --post_status=draft --post_title='Imprint' --post_name=imprint --porcelain
-   ```
-
-   Fill in what you know, and mark every fact you do not know as a visible placeholder, such as `[postal address]`. Send visitors to the preferences for the services instead of listing them, and write the rest from [what goes on the privacy page](#what-goes-on-the-privacy-page).
-4. **Select the pages** with `wp option update wp_page_for_privacy_policy <id>` and `wp option patch insert silvertrail imprint_page <id>`. The banner links each only once it is published, so drafts are safe. A link to the preferences can go into the footer now as well.
+3. **Write drafts.** Fill in what you know, and mark every fact you do not know as a visible placeholder, such as `[postal address]`. Send visitors to the preferences for the services instead of listing them, and write the rest from [what goes on the privacy page](#what-goes-on-the-privacy-page).
+4. **Link the pages** from the banner, as [How Silvertrail links them](#how-silvertrail-links-them) shows for this platform. A link to the preferences can go into the footer now as well.
 5. **Hand over.** Tell the owner which pages you drafted and why, which facts are placeholders, what you assumed, and which points a lawyer should check. The owner reviews and publishes.
-6. **Add footer links once the pages are published.** A link to a draft leads visitors to a page they cannot open. Links in the footer put both pages on every page, not only under the banner. Then run `wp silvertrail validate`, which prints Silvertrail's suggested text for the privacy page until the Privacy Policy Guide has shown it.
+6. **Add footer links once the pages are published.** A link to a draft leads visitors to a page they cannot open. Links in the footer put both pages on every page, not only under the banner.
+
+::: WordPress
+In step 3, build on WordPress's draft privacy page if there is one, and create the imprint as a new draft:
+
+```sh
+wp post create --post_type=page --post_status=draft --post_title='Imprint' --post_name=imprint --porcelain
+```
+
+In step 4, select the pages with `wp option update wp_page_for_privacy_policy <id>` and `wp option patch insert silvertrail imprint_page <id>`. The banner links each only once it is published, so drafts are safe. After step 6, run `wp silvertrail validate`, which prints Silvertrail's suggested text for the privacy page until the Privacy Policy Guide has shown it.
+:::
+
+::: Kirby
+In step 3, create the pages as drafts in the Panel. In step 4, set the `privacy` and `imprint` options to them once they are published.
+:::
+
+::: HTML
+In step 3, write the pages as files that nothing links yet. In step 4, point the banner's links at them once they are published, and run `npx silvertrail check`.
+:::

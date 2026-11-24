@@ -4,7 +4,7 @@
 	"description": "A small cookie consent banner for pages without a CMS. It holds back every outside service until the visitor agrees, and checks a site on the shell.",
 	"license": "MIT",
 	"author": "Marc Wieland <mail@marcwieland.name> (https://marcwieland.name)",
-	"homepage": "https://silvertrail.marcwieland.name/docs/web/",
+	"homepage": "https://silvertrail.marcwieland.name/docs/?platform=html",
 	"repository": {
 		"type": "git",
 		"url": "git+https://github.com/mawiswiss/silvertrail.git"

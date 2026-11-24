@@ -1,24 +1,46 @@
 # API
 
-The PHP functions, the JavaScript API and the events read the visitor's choice, change it and open the preferences. Other plugins and the site's own code use them to base their own decisions on the same choice that Google and the WP Consent API get. Every hook Silvertrail offers is listed at the end, with the page that explains it.
+The API reads the visitor's choice, changes it and opens the preferences. Other code and the site's own scripts use it to base their own decisions on the same choice that Google gets. Every hook Silvertrail offers is listed at the end, with the page that explains it.
 
 ## PHP functions
 
+::: WordPress
 | Function | Returns or does |
 | --- | --- |
 | `silvertrail_register_service( string $id, array $args = [] )` | Registers a service, or turns on and changes a preset. Call it on the `silvertrail_register` action. [Services](services.md#register-a-service) lists the keys. |
 | `silvertrail_register_group( string $id, array $args )` | Registers a group, or changes one. Call it on the same action. [Groups](services.md#groups) lists the keys. |
 | `silvertrail_has( string $service ): bool` | Whether the visitor agreed to the service, or to every service of the group. |
 | `silvertrail_state( string $id ): array` | The choice for the service or the group, in the same shape as [`state()`](#javascript) in the browser. |
-| `silvertrail_config(): array` | The final config, in the shape the [config filter](services.md#the-config-filter) receives. Call it on `init` or later. |
+| `silvertrail_config(): array` | The final config, in the shape the [whole config](services.md#the-whole-config) receives. Call it on `init` or later. |
+:::
 
-```php
+::: Kirby
+`silvertrail()->has('youtube')` says whether the visitor allowed a service, or every service of a group. `silvertrail()->state('statistics')` returns the choice for a service or a group, in the same shape as [`state()`](#javascript) in the browser.
+:::
+
+::: HTML
+An HTML page has no PHP, so it reads the choice in the browser, as [below](#javascript).
+:::
+
+```php WordPress
 if ( silvertrail_has( 'hubspot' ) ) {
 	wp_remote_post( 'https://api.example.com/subscribe', [ 'body' => [ 'email' => $email ] ] );
 }
 ```
 
+```php Kirby
+if (silvertrail()->has('hubspot')) {
+	Remote::post('https://api.example.com/subscribe', ['data' => ['email' => $email]]);
+}
+```
+
+::: WordPress
 `silvertrail_has()` reads the cookie and the `Sec-GPC` header. Essential services always return `true`, and an unknown ID returns `false`. An ID that names both a service and a group means the service, as in the browser. `silvertrail_state()` reads the same. Use it only on requests a page cache never serves, such as form posts and REST calls. Pages render every gated thing blocked, and the browser decides, so never use it to decide what a page prints.
+:::
+
+::: Kirby
+Both read the cookie, so Kirby renders a page that calls them anew for every visitor who has made a choice.
+:::
 
 ## JavaScript
 
@@ -79,7 +101,7 @@ Any element with `data-silvertrail-grant` allows the services and groups it name
 <button type="button" data-silvertrail-grant="external-media">Allow all external media</button>
 ```
 
-Unknown and essential IDs are ignored. The grant is recorded with the source `embed`. To put such a button on every embed placeholder, use the [`silvertrail_embed_actions` filter](services.md#more-buttons-on-the-placeholder). A button that withdraws or toggles needs a few lines of script, as in the [recipe for the privacy policy](recipes.md#quick-actions-on-the-privacy-policy).
+Unknown and essential IDs are ignored. The grant is recorded with the source `embed`. To put such a button on every embed placeholder, see [More buttons on the placeholder](services.md#more-buttons-on-the-placeholder). A button that withdraws or toggles needs a few lines of script, as in the [recipe for the privacy policy](recipes.md#quick-actions-on-the-privacy-policy).
 
 ## Events
 
@@ -109,7 +131,15 @@ An answer that fails or takes longer than three seconds opens the banner. `accep
 
 ## The cookie
 
-Silvertrail keeps the choice in one first-party cookie, `silvertrail`. On a multisite network, every site but the main one adds its ID, as in `silvertrail_3`. The Leak check uses `silvertrail_scan` for ten minutes and leaves the visitor's own cookie alone. The cookie's path is the site's home path, it lasts `expiry_months`, and it is `SameSite=Lax`, plus `Secure` on HTTPS.
+Silvertrail keeps the choice in one first-party cookie, `silvertrail`. Its path is the site's home path, it lasts `expiry_months`, and it is `SameSite=Lax`, plus `Secure` on HTTPS.
+
+::: WordPress
+On a multisite network, every site but the main one adds its ID, as in `silvertrail_3`. The Leak check uses `silvertrail_scan` for ten minutes and leaves the visitor's own cookie alone.
+:::
+
+::: HTML
+The config's `path` sets the cookie's path, for a site in a subfolder.
+:::
 
 Its value is URL-encoded JSON:
 
@@ -125,21 +155,68 @@ Its value is URL-encoded JSON:
 | `p` | `1` while only an embed's "Always allow" decided anything, so the banner still asks. |
 | `g` | `1` when the choice was made while the browser sent Global Privacy Control. |
 | `i` | A random consent ID, set only while records are on. |
+| `h` | On an HTML page, a short hash of the services that need consent when the visitor chose. |
 
-Read the choice through `window.silvertrail` or `silvertrail_has()`, not from the cookie directly, because both also apply the revision and Global Privacy Control.
+Read the choice through `window.silvertrail`, not from the cookie directly, because it also applies the revision and Global Privacy Control.
+
+### Asking again
+
+::: WordPress
+Silvertrail keeps a revision that rises by itself whenever the set of services changes, and every visitor then decides again. `wp silvertrail ask-again` raises it by hand, for example after changing what a service does.
+:::
+
+::: Kirby
+Silvertrail keeps a revision that rises by itself whenever the set of services changes, and every visitor then decides again. **Ask everyone again** in the Panel, or `kirby silvertrail:ask-again`, raises it by hand, for example after changing what a service does, and empties the page cache. After a deploy that changes the services, empty the page cache yourself, because a cached page carries the old revision.
+:::
+
+::: HTML
+An HTML page has no server to count, so the script compares a hash of the services that need consent with the cookie's `h`. When a service is added or removed, the hash changes and every visitor decides again. A cached page that still carries the old services asks once more. Raise `revision` in the config for a change the services do not show.
+:::
 
 ## Hooks
 
+::: WordPress
 | Hook | Kind | Receives | Explained in |
 | --- | --- | --- | --- |
 | `silvertrail_register` | action | nothing | [Services and groups](services.md#register-a-service) |
-| `silvertrail_config` | filter | `$config`: the groups, the services and `google`. It runs last. | [The config filter](services.md#the-config-filter) |
-| `silvertrail_settings` | filter | `$settings`: every setting but the presets and the texts | [Settings](settings.md#the-settings-filter) |
-| `silvertrail_design` | filter | `$design`, the design values, and `$appearance`, `light` or `dark` | [The design filter](styling.md#the-design-filter) |
+| `silvertrail_config` | filter | `$config`: the groups, the services and `google`. It runs last. | [The whole config](services.md#the-whole-config) |
+| `silvertrail_settings` | filter | `$settings`: every setting but the presets and the texts | [Settings](settings.md#set-in-code) |
+| `silvertrail_design` | filter | `$design`, the design values, and `$appearance`, `light` or `dark` | [Single values](styling.md#single-values) |
 | `silvertrail_embed_actions` | filter | `$actions`: the extra buttons on an embed placeholder, and `$service`, its service ID | [More buttons on the placeholder](services.md#more-buttons-on-the-placeholder) |
 | `silvertrail_reopen_icon` | filter | `$icon`: the floating button's icon, as inline SVG or an `<img>` | [Floating button](reopen.md#floating-button) |
 | `silvertrail_translation` | filter | `$translation`, the theme's JSON file or `''`, and `$locale` | [Ship texts from a plugin](texts.md#ship-texts-from-a-plugin) |
 | `silvertrail_texts` | filter | `$texts`: every text in the visitor's language | [The texts filter](texts.md#the-texts-filter) |
 | `silvertrail_recorded` | action | `$record`: `consent_id`, `revision`, `choices`, `source` and `created_at` | [Keep records elsewhere](records.md#keep-records-elsewhere) |
+:::
+
+::: Kirby
+The hooks go under `hooks` in the site config. Each one gets the value under the name shown and returns it:
+
+| Hook | Receives | Explained in |
+| --- | --- | --- |
+| `silvertrail.config` | `$config`: the groups, the services and `google`. It runs last. | [The whole config](services.md#the-whole-config) |
+| `silvertrail.settings` | `$settings`: every setting | [Settings](settings.md#set-in-code) |
+| `silvertrail.design` | `$design`, the design values, and `$mode`, `light` or `dark` | [Single values](styling.md#single-values) |
+| `silvertrail.embedActions` | `$actions`: the extra buttons on an embed placeholder, and `$service`, its service ID | [More buttons on the placeholder](services.md#more-buttons-on-the-placeholder) |
+| `silvertrail.reopenIcon` | `$icon`: the floating button's icon, as inline SVG or an `<img>` | [Floating button](reopen.md#floating-button) |
+| `silvertrail.translation` | `$translation` and `$locale` | [Texts](texts.md#where-texts-come-from) |
+| `silvertrail.texts` | `$texts`: every text in the visitor's language | [Texts](texts.md#where-texts-come-from) |
+| `silvertrail.recorded` | `$record`: `consent_id`, `revision`, `choices`, `source` and `created_at` | [Keep records elsewhere](records.md#keep-records-elsewhere) |
+
+```php
+'hooks' => [
+	'silvertrail.embedActions' => function (array $actions, string $service) {
+		$actions[] = ['label' => 'Allow all media', 'grant' => ['external-media']];
+		return $actions;
+	},
+],
+```
+
+`silvertrail.register` runs once the config's services are in, for a plugin that registers its own with `Silvertrail\Core\Config::register_service()`.
+:::
 
 The browser's hooks are the two [events](#events) above.
+
+::: HTML
+On an HTML page, they are the only hooks.
+:::

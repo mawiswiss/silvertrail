@@ -28,7 +28,7 @@ npx silvertrail check
 
 It lists every issue and warning in the HTML files, such as a script or font that loads before consent, a banner without a service's switch, or a mistake in the config, and exits with 1 on an issue. It reads files only and contacts nobody. `--browser` also opens the pages in the project's own Playwright, with every request to another site blocked.
 
-The [documentation](https://silvertrail.marcwieland.name/docs/web/) covers the config, the markup and the check.
+The [documentation](https://silvertrail.marcwieland.name/docs/?platform=html) covers the config, the markup and the check, with the code for HTML pages in each place.
 
 ## Free, with an honour licence
 

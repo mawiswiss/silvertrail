@@ -1,7 +1,8 @@
-# WP-CLI
+# Shell
 
-The `wp silvertrail` commands show what is active and where each value comes from, so a person or an agent can check their own work. Their output is written to be read by both.
+The shell shows what is active and where each value comes from, so a person or an agent can check their own work. Its output is written to be read by both.
 
+::: WordPress
 ```bash
 wp silvertrail services
 wp silvertrail settings --format=json
@@ -40,3 +41,32 @@ wp silvertrail write-styles "A dark bar with rounded buttons" > wp-content/theme
 ## records export
 
 Writes the [records](records.md) as CSV to the standard output, or to the file given with `--file`. It fails while records are turned off.
+:::
+
+::: Kirby
+The commands need [Kirby CLI](https://github.com/getkirby/cli).
+
+| Command | What it does |
+| --- | --- |
+| `kirby silvertrail:validate` | Lists what the config gets wrong, or says it is fine. Run it after each change until it reports no problem. |
+| `kirby silvertrail:services` | Lists the services with their group, consent and hosts. |
+| `kirby silvertrail:settings` | Lists every setting with its value and its source: `code`, `panel` or `default`. |
+| `kirby silvertrail:ask-again` | Asks every visitor again on their next page view, prints the new revision and empties the page cache. Silvertrail does this by itself whenever the set of services changes. |
+| `kirby silvertrail:styling-brief` | Prints a brief for an AI to write `site/silvertrail/silvertrail.css`, with this site's layout, tokens and current file. Add the look you want at its end. |
+| `kirby silvertrail:html-check` | Lists what the HTML of each page loads from other hosts before consent, without running JavaScript. The [Leak check](leak-check.md#on-the-shell) describes it. |
+| `kirby silvertrail:records export --file=records.csv` | Exports the consent records as CSV, to the standard output without `--file`. |
+| `kirby silvertrail:records prune` | Drops the records past `retention_days` at once. |
+:::
+
+::: HTML
+The commands run with Node 18 or later, in the site's folder or with the folder as their argument.
+
+| Command | What it does |
+| --- | --- |
+| `npx silvertrail init` | Copies `silvertrail.js`, `silvertrail.css` and `webmcp.js` to `silvertrail/`, writes `.well-known/gpc.json` and adds a few lines to `AGENTS.md`. `--no-agents` leaves that file alone. |
+| `npx silvertrail update` | Copies the three files again, from the version `npx` runs. |
+| `npx silvertrail check` | Lists every issue and warning in the site's HTML files and exits with 1 on an issue. Run it after each change until it reports no issue. The [Leak check](leak-check.md#on-the-shell) describes it. |
+| `npx silvertrail markup` | Prints `head`, `banner`, `embeds` or `reopen`, in German with `--lang=de`. |
+
+`init` and a clean `check` print the honour licence's one sentence. To ask every visitor again, raise `revision` in the config.
+:::

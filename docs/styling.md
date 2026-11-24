@@ -1,18 +1,48 @@
 # Style the banner
 
-The banner takes its colours, corners and buttons from the theme's `theme.json`. For anything beyond that, change single values in PHP, or let an AI assistant write one CSS file for the theme. The last section of this file is the brief for that assistant.
+::: WordPress
+The banner takes its colours, corners and buttons from the theme's `theme.json`. For anything beyond that, change single values in PHP, or let an AI assistant write one CSS file for the theme. The layers stack up in this order, and the later one wins: the theme's `theme.json`, the `silvertrail_design` filter, the theme's `silvertrail/silvertrail.css`.
+:::
 
-The layers stack up in this order, and the later one wins: the theme's `theme.json`, the `silvertrail_design` filter, the theme's `silvertrail/silvertrail.css`.
+::: Kirby
+The banner takes its colours, corners and buttons from the `design` option. For anything beyond that, change single values in the `silvertrail.design` hook, or let an AI assistant write `site/silvertrail/silvertrail.css`. The layers stack up in this order, and the later one wins.
+:::
+
+::: HTML
+The banner takes its colours, corners and buttons from the `--silvertrail-*` custom properties, which the site's own CSS sets. For anything beyond that, let an AI assistant write the rules.
+:::
+
+The last section of this file is the brief for that assistant.
 
 ## From the theme
 
+::: WordPress
 The banner, the embed placeholders and the floating button take their colours, corners and button shape from the theme's `theme.json`, including the active style variation. Under Settings › Silvertrail › Design, the appearance that matches the theme keeps its colours as they are. The other one puts the theme's lightest or darkest colour in the background. Classic themes without `theme.json` get a neutral light or dark palette.
+:::
 
-## The design filter
+::: Kirby
+Kirby has no `theme.json`, so the `design` option takes its place, with the token names below, such as `['background' => '#101820', 'text' => '#f5f5f5', 'accent' => '#ffcc00']`. A dark background makes the banner dark, and Silvertrail picks a readable text colour for an accent without one. When `appearance` is set against the option's background, Silvertrail puts the option's lightest or darkest colour behind and swaps the accent with its text when the buttons would be hard to see.
+:::
 
+::: HTML
+An HTML page has no theme for Silvertrail to read, so the site's CSS sets the values, as below. `data-silvertrail-appearance` on the banner and the placeholders picks the light or the dark defaults.
+:::
+
+## Single values
+
+::: WordPress
 Set your own values with the `silvertrail_design` filter. It receives the values for the chosen appearance and the appearance itself, `light` or `dark`. Its result is final. When it returns the same colours for both, the admin drops the choice:
+:::
 
-```php
+::: Kirby
+Set your own values with the `silvertrail.design` hook. It receives the values for the chosen appearance and the appearance itself, `light` or `dark`, and its result is final:
+:::
+
+::: HTML
+Set the custom properties in the site's CSS after `silvertrail/silvertrail.css`, with the selectors it uses, so they win for both appearances:
+:::
+
+```php WordPress
 add_filter( 'silvertrail_design', function ( $design, $appearance ) {
 	$design['accent'] = 'dark' === $appearance ? '#ff8a80' : '#c62828';
 	$design['radius'] = '0.25rem';
@@ -20,37 +50,100 @@ add_filter( 'silvertrail_design', function ( $design, $appearance ) {
 }, 10, 2 );
 ```
 
-Each key becomes a `--silvertrail-<key>` custom property: `background`, `text`, `muted`, `line`, `accent`, `on-accent`, `radius`, `button-padding` and `button-weight`. A hex `accent` without its own `on-accent` gets black or white text, whichever reads better. Values with quotes, semicolons, braces or angle brackets are dropped.
+```php Kirby
+'hooks' => [
+	'silvertrail.design' => function (array $design, string $mode) {
+		$design['accent'] = $mode === 'dark' ? '#ff8a80' : '#c62828';
+		$design['radius'] = '0.25rem';
+		return $design;
+	},
+],
+```
+
+```css HTML
+.silvertrail,
+.silvertrail-embed,
+.silvertrail-reopen {
+	--silvertrail-accent: #c62828;
+	--silvertrail-radius: 0.25rem;
+}
+```
+
+The values are `background`, `text`, `muted`, `line`, `accent`, `on-accent`, `radius`, `button-padding` and `button-weight`, each a `--silvertrail-<key>` custom property.
+
+::: WordPress Kirby
+A hex `accent` without its own `on-accent` gets black or white text, whichever reads better. Values with quotes, semicolons, braces or angle brackets are dropped.
+:::
 
 ## Your own stylesheet
 
+::: WordPress
 To change more than these values, add `silvertrail/silvertrail.css` to the theme or the child theme. Silvertrail loads it after its own styles and the filter's values, so a rule with the same selector wins. With `load_css` turned off in the `silvertrail_settings` filter, it is the whole stylesheet, and `assets/silvertrail.css` in the plugin folder is the place to start from.
+:::
 
-An AI assistant writes the file best:
+::: Kirby
+To change more than these values, add `site/silvertrail/silvertrail.css`. Silvertrail prints it after its own styles and the hook's values, so a rule with the same selector wins. With `load_css` turned off, it is the whole stylesheet, and `assets/silvertrail.css` in the plugin folder is the place to start from.
+:::
 
+::: HTML
+`silvertrail/silvertrail.css` is Silvertrail's own stylesheet, so put your rules into the site's CSS after it, where a rule with the same selector wins. Leave that file as it is, because `npx silvertrail update` overwrites it.
+:::
+
+An AI assistant writes these rules best:
+
+::: WordPress
 1. Under Settings › Silvertrail › Design › Custom styles, copy the prompt. Paste it into an AI assistant and describe the look you want, or add a screenshot of the site. A coding agent working in the theme reads this file instead, or calls the `silvertrail/get-styling-brief` ability.
 2. The assistant answers with one CSS block. Save it in the theme, or the child theme, as `silvertrail/silvertrail.css`. Silvertrail loads it after its own styles, and the Design tab confirms that it found the file.
 3. Check the centred banner, the box and the bar at the top and the bottom, with and without a required choice, the preferences view behind Choose, every appearance, an embed placeholder, the reopen button, a 320px wide screen and the keyboard. The Leak check under Tools should list no new connection.
+:::
 
+::: Kirby
+1. `kirby silvertrail:styling-brief` prints the brief with this site's layout, tokens and current file. Paste it into an AI assistant and describe the look you want at its end, or add a screenshot of the site.
+2. The assistant answers with one CSS block. Save it as `site/silvertrail/silvertrail.css`.
+3. Check the centred banner, the box and the bar at the top and the bottom, with and without a required choice, the preferences view behind Choose, every appearance, an embed placeholder, the reopen button, a 320px wide screen and the keyboard. The Leak check in the Panel should list no new connection.
+:::
+
+::: HTML
+1. Copy the brief at the end of this page into an AI assistant, or let a coding agent read this file, and describe the look you want, or add a screenshot of the site.
+2. The assistant answers with one CSS block. Add it to the site's CSS after `silvertrail/silvertrail.css`.
+3. Check the centred banner, the box and the bar at the top and the bottom, with and without a required choice, the preferences view behind Choose, every appearance, an embed placeholder, the reopen button, a 320px wide screen and the keyboard. `npx silvertrail check` should report no new issue.
+:::
+
+::: WordPress
 ## Write with AI
 
 From WordPress 7.0, with an AI provider set up under Settings › Connectors, Write with AI under Design › Custom styles sends the prompt and a description of the look to the provider and shows the stylesheet it writes. Nothing is saved, so check it and save it in the theme. This is the one thing in Silvertrail that sends something to another server, and only when an admin clicks it.
 
 On the shell, `wp silvertrail write-styles "A dark bar with rounded buttons"` does the same and prints the file. The `silvertrail/write-styles` ability serves both and stays out of MCP.
+:::
 
 ## Templates
 
-To change the markup, copy a template from the plugin's `templates/` folder into the theme's `silvertrail/` folder. A child theme wins over its parent. Keep every `data-silvertrail-*` attribute, because the script finds the parts through them. Keep `has-background has-text-color` on every button too: WordPress themes such as Twenty Twenty-One colour every other button with their own. `embed.php` also keeps its empty `<template>`, which Silvertrail fills with the embed. Silvertrail writes the embed's size into the `style` attribute of the element with `data-silvertrail-embed`, as `--silvertrail-embed-width`, `--silvertrail-embed-height` and `--silvertrail-embed-ratio`. [Embeds](services.md#the-placeholders-size) shows where it comes from.
+::: WordPress
+To change the markup, copy a template from the plugin's `templates/` folder into the theme's `silvertrail/` folder. A child theme wins over its parent.
+:::
 
+::: Kirby
+To change the markup, copy a template from the plugin's `templates/` folder to `site/silvertrail/`.
+:::
+
+::: HTML
+The markup is in the page already, so change it there.
+:::
+
+Keep every `data-silvertrail-*` attribute, because the script finds the parts through them. Keep `has-background has-text-color` on every button too, because some themes colour every other button with their own. The embed's placeholder also keeps its empty `<template>`, which Silvertrail fills with the embed. Silvertrail writes the embed's size into the `style` attribute of the element with `data-silvertrail-embed`, as `--silvertrail-embed-width`, `--silvertrail-embed-height` and `--silvertrail-embed-ratio`. [Embeds](services.md#the-placeholders-size) shows where it comes from.
+
+::: WordPress Kirby
 Each template receives `$args`:
 
 | Template | `$args` |
 | --- | --- |
 | `banner.php` | `layout` (`modal`, `box` or `bar`), `position` (`top` or `bottom`, for the bar), `appearance`, `trail` (bool), `groups` (each with `name`, `description`, `locked` and its `services`), `texts`, `privacy_url`, `imprint_url` |
 | `embed.php` | `service` (the ID), `name`, `texts`, `theme` (the appearance), `actions` (the [extra buttons](services.md#more-buttons-on-the-placeholder), each with `label` and `grant`, the service IDs it allows, or an empty list for a button that opens the preferences) |
-| `reopen-button.php` | `label`, `appearance`, `mode` (`auto` or `always`), `position` (`left` or `right`), `icon` (HTML from `silvertrail_reopen_icon`) |
+| `reopen-button.php` | `label`, `appearance`, `mode` (`auto` or `always`), `position` (`left` or `right`), `icon` (the floating button's icon) |
 
 `texts` holds every [text key](texts.md#text-keys) in the visitor's language.
+:::
 
 ## Brief for the AI
 

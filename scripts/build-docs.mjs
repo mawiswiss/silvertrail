@@ -6,7 +6,7 @@ import { Marked, Renderer, TextRenderer } from 'marked';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://silvertrail.marcwieland.name';
 const SOURCE = 'https://github.com/mawiswiss/silvertrail/blob/main';
-const SUMMARY = 'Silvertrail is the one place where a WordPress site handles everything it loads from other servers. It holds each service back until the visitor agrees, asks through a cookie banner, and passes the choice on to Google Consent Mode, the WP Consent API, other plugins and the site\'s own code. Agents set it up and check it through WP-CLI, abilities over MCP and WebMCP tools. These pages are the complete reference for developers and their agents.';
+const SUMMARY = 'Silvertrail is a consent framework for the web, on WordPress, Kirby and any HTML page. It is the one place where a site handles everything it loads from other servers: it holds each service back until the visitor agrees, asks through a cookie banner for now, and passes the choice on to Google Consent Mode, other code on the site and the site\'s own scripts. Agents set it up and check it on the shell, through abilities over MCP and with WebMCP tools. These pages are the complete reference for developers and their agents, with code for each platform where they differ.';
 
 const read = (path) => readFileSync(join(ROOT, path), 'utf8');
 const write = (path, content) => {
@@ -27,7 +27,7 @@ if (listed.length === 0 || unlisted.length > 0) {
 	throw new Error(`docs/README.md must list every page under "## Pages". Missing: ${unlisted.join(', ') || 'all'}.`);
 }
 
-const pages = [{ label: 'Overview', name: 'README', summary: 'how Silvertrail works and where each concern lives.' }, ...listed].map((page) => ({
+const pages = [{ label: 'Overview', name: 'README', summary: 'how Silvertrail works, how to install it and what differs between WordPress, Kirby and HTML.' }, ...listed].map((page) => ({
 	...page,
 	file: `docs/${page.name}.md`,
 	path: page.name === 'README' ? '/docs/' : `/docs/${page.name}/`,
@@ -210,6 +210,6 @@ for (const page of pages) {
 }
 
 const links = pages.map((page) => `- [${page.label}](${SITE}${page.markdown}): ${page.summary.charAt(0).toUpperCase()}${page.summary.slice(1)}`);
-write('site/llms.txt', `# Silvertrail\n\n> ${SUMMARY}\n\nThe plugin ships the same pages in its folder under \`docs/\`, for the version it runs.\n\n## Docs\n\n${links.join('\n')}\n\n## Optional\n\n- [README](${SOURCE}/README.md): What Silvertrail does, how to install it and the honour licence.\n- [WordPress.org](https://wordpress.org/plugins/silvertrail/): The plugin's page and its changelog.\n`);
+write('site/llms.txt', `# Silvertrail\n\n> ${SUMMARY}\n\nThe WordPress plugin ships the same pages in its folder under \`docs/\`, for the version it runs.\n\n## Docs\n\n${links.join('\n')}\n\n## Optional\n\n- [README](${SOURCE}/README.md): What Silvertrail does, how to install it and the honour licence.\n- [WordPress.org](https://wordpress.org/plugins/silvertrail/): The plugin's page and its changelog.\n`);
 
 console.log(`Built ${pages.length} pages for Silvertrail ${version}.`);

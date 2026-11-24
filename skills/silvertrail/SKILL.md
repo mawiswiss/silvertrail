@@ -26,7 +26,7 @@ Without the plugin folder, https://silvertrail.marcwieland.name/llms.txt lists t
 
 ## A site without a CMS
 
-Static HTML and simple PHP pages get Silvertrail without a build step. You write the markup a CMS would print, and the script works on it in the browser. `web/` in this skill's folder holds that markup, rendered by Silvertrail's core: `banner.en.html`, `embeds.en.html` and `reopen.en.html`, and each in German as `*.de.html`. The full reference is `docs/web.md`, or https://silvertrail.marcwieland.name/docs/web/.
+Static HTML and simple PHP pages get Silvertrail without a build step. You write the markup a CMS would print, and the script works on it in the browser. `web/` in this skill's folder holds that markup, rendered by Silvertrail's core: `banner.en.html`, `embeds.en.html` and `reopen.en.html`, and each in German as `*.de.html`. The full reference is `docs/README.md` and the pages it links, where code for these pages is labelled HTML, or https://silvertrail.marcwieland.name/docs/?platform=html.
 
 1. Run `npx silvertrail init` in the site's folder. It copies the files to `silvertrail/`, writes `.well-known/gpc.json` and adds a few lines to `AGENTS.md`.
 2. Put this first in each page's `<head>`, with the page's services in the config. Nothing may run before the script, and it has no `defer` or `async`:
