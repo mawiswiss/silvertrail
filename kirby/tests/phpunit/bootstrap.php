@@ -14,6 +14,7 @@ require $silvertrail_site . '/kirby/bootstrap.php';
 require dirname( __DIR__, 3 ) . '/core/tests/HostContract.php';
 require dirname( __DIR__, 3 ) . '/core/tests/Canonical.php';
 require dirname( __DIR__, 3 ) . '/core/tests/SameOnEveryHost.php';
+require dirname( __DIR__, 3 ) . '/core/tests/SameAdminOnEveryHost.php';
 
 spl_autoload_register(
 	static function ( string $class_name ): void {

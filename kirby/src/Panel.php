@@ -21,7 +21,8 @@ final class Panel {
 	public const FIELD = 'silvertrail_';
 
 	/**
-	 * Setting => label, help, and value => button text and icon.
+	 * Setting => label, help, and value => button text and icon. Core's Settings::CHOICES decides which values exist.
+	 * A value without a button here, such as the theme appearance, is the empty field.
 	 */
 	private const CHOICES = array(
 		'layout'            => array(
@@ -77,19 +78,22 @@ final class Panel {
 	);
 
 	/**
-	 * Setting => label, help, the two button texts, and the default.
+	 * Setting => label, help, and the two button texts.
 	 */
 	private const SWITCHES = array(
-		'enabled' => array( 'Silvertrail', 'Off shows no banner and holds nothing back.', 'On', 'Off', true ),
-		'gpc'     => array( 'Global Privacy Control', 'Such a browser gets only essential services, without a banner.', 'Honour', 'Ignore', true ),
-		'trail'   => array( 'Trail', 'The settings list what a page loaded from other sites.', 'Show', 'Hide', true ),
-		'records' => array( 'Consent records', 'A random ID per browser, with no IP address.', 'Keep', 'Off', false ),
-		'webmcp'  => array( 'WebMCP', 'Tools for agents that work in the browser.', 'On', 'Off', true ),
+		'enabled' => array( 'Silvertrail', 'Off shows no banner and holds nothing back.', 'On', 'Off' ),
+		'gpc'     => array( 'Global Privacy Control', 'Such a browser gets only essential services, without a banner.', 'Honour', 'Ignore' ),
+		'trail'   => array( 'Trail', 'The settings list what a page loaded from other sites.', 'Show', 'Hide' ),
+		'records' => array( 'Consent records', 'A random ID per browser, with no IP address.', 'Keep', 'Off' ),
+		'webmcp'  => array( 'WebMCP', 'Tools for agents that work in the browser.', 'On', 'Off' ),
 	);
 
+	/**
+	 * Setting => label, help and unit. Core's Settings::RANGES sets the lowest and highest value.
+	 */
 	private const NUMBERS = array(
-		'expiry_months'  => array( 'Ask again after', '', 'months', 1, 13 ),
-		'retention_days' => array( 'Keep records for', 'Only with records kept.', 'days', 30, 3650 ),
+		'expiry_months'  => array( 'Ask again after', '', 'months' ),
+		'retention_days' => array( 'Keep records for', 'Only with records kept.', 'days' ),
 	);
 
 	private const ICONS = array(
@@ -122,13 +126,13 @@ final class Panel {
 				$settings[ $key ] = 'true' === $value;
 			}
 		}
-		foreach ( self::CHOICES as $key => $choice ) {
+		foreach ( array_keys( self::CHOICES ) as $key ) {
 			$value = $this->value( $content, $key );
-			if ( null !== $value && isset( $choice[2][ $value ] ) ) {
+			if ( null !== $value && in_array( $value, Settings::CHOICES[ $key ] ?? array( 'yes', 'no' ), true ) ) {
 				$settings[ $key ] = 'require_choice' === $key ? 'yes' === $value : $value;
 			}
 		}
-		foreach ( array( 'expiry_months', 'retention_days' ) as $key ) {
+		foreach ( array_keys( self::NUMBERS ) as $key ) {
 			$value = $this->value( $content, $key );
 			if ( null !== $value && is_numeric( $value ) ) {
 				$settings[ $key ] = (int) $value;
@@ -508,7 +512,8 @@ final class Panel {
 	 * @return array<string, mixed>
 	 */
 	private function switch( string $key, string $width ): array {
-		[ $label, $help, $on, $off, $default ] = self::SWITCHES[ $key ];
+		[ $label, $help, $on, $off ] = self::SWITCHES[ $key ];
+		$default                     = Settings::defaults()[ $key ];
 		return $this->setting(
 			$key,
 			array(
@@ -539,12 +544,14 @@ final class Panel {
 	private function choice( string $key, string $width ): array {
 		[ $label, $help, $choices ] = self::CHOICES[ $key ];
 		$options                    = array();
-		foreach ( $choices as $value => [ $text, $icon ] ) {
-			$options[] = array(
-				'value' => $value,
-				'text'  => $text,
-				'icon'  => $icon,
-			);
+		foreach ( Settings::CHOICES[ $key ] ?? array_keys( $choices ) as $value ) {
+			if ( isset( $choices[ $value ] ) ) {
+				$options[] = array(
+					'value' => $value,
+					'text'  => $choices[ $value ][0],
+					'icon'  => $choices[ $value ][1],
+				);
+			}
 		}
 		$default = Settings::defaults()[ $key ] ?? null;
 		if ( is_string( $default ) && isset( $choices[ $default ] ) ) {
@@ -567,8 +574,9 @@ final class Panel {
 	 * @return array<string, mixed>
 	 */
 	private function number( string $key ): array {
-		[ $label, $help, $unit, $min, $max ] = self::NUMBERS[ $key ];
-		$default                             = Settings::defaults()[ $key ];
+		[ $label, $help, $unit ] = self::NUMBERS[ $key ];
+		[ $min, $max ]           = Settings::RANGES[ $key ];
+		$default                 = Settings::defaults()[ $key ];
 		return $this->setting(
 			$key,
 			array_filter(

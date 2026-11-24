@@ -282,6 +282,18 @@ final class PanelTest extends TestCase {
 		$this->assertSame( 'text', self::fields()['silvertrail_meta_pixel']['type'], 'A tracker is one ID field.' );
 	}
 
+	public function test_the_tab_offers_the_values_and_ranges_core_knows(): void {
+		$this->app();
+		$fields = self::fields();
+
+		foreach ( Settings::CHOICES as $key => $values ) {
+			$this->assertSame( array_values( array_diff( $values, array( 'theme' ) ) ), array_column( $fields[ 'silvertrail_' . $key ]['options'], 'value' ), "{$key} offers core's values. The theme appearance is the empty field." );
+		}
+		foreach ( Settings::RANGES as $key => [ $min, $max ] ) {
+			$this->assertSame( array( $min, $max ), array( $fields[ 'silvertrail_' . $key ]['min'], $fields[ 'silvertrail_' . $key ]['max'] ) );
+		}
+	}
+
 	/**
 	 * Every field of the tab, across its sections.
 	 *

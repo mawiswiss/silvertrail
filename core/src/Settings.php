@@ -35,6 +35,25 @@ final class Settings {
 	public const OPTION = 'silvertrail';
 
 	/**
+	 * The values of each setting with a fixed set. Any other value falls back to the default, for floating_button to auto.
+	 */
+	public const CHOICES = array(
+		'layout'            => array( 'modal', 'box', 'bar' ),
+		'bar_position'      => array( 'top', 'bottom' ),
+		'appearance'        => array( 'theme', 'light', 'dark' ),
+		'floating_button'   => array( 'never', 'auto', 'always' ),
+		'floating_position' => array( 'left', 'right' ),
+	);
+
+	/**
+	 * The lowest and highest value of each number setting.
+	 */
+	public const RANGES = array(
+		'expiry_months'  => array( 1, 13 ),
+		'retention_days' => array( 30, 3650 ),
+	);
+
+	/**
 	 * Settings with a code path of their own: presets through silvertrail_register_service(), texts through the theme's JSON.
 	 */
 	private const NOT_FILTERED = array( 'presets', 'texts' );
@@ -149,14 +168,10 @@ final class Settings {
 		$clean    = array();
 		foreach ( $values as $key => $value ) {
 			$clean[ $key ] = match ( $key ) {
-				'layout'            => self::layout( $value ),
-				'appearance'        => in_array( $value, array( 'light', 'dark' ), true ) ? $value : 'theme',
-				'imprint_page'      => abs( (int) $value ),
-				'expiry_months'     => self::clamp( $value, 1, 13, $defaults['expiry_months'] ),
-				'retention_days'    => self::clamp( $value, 30, 3650, $defaults['retention_days'] ),
+				'layout', 'bar_position', 'appearance', 'floating_position' => in_array( $value, self::CHOICES[ $key ], true ) ? $value : $defaults[ $key ],
 				'floating_button'   => self::floating_button( $value ),
-				'floating_position' => 'right' === $value ? 'right' : 'left',
-				'bar_position'      => 'bottom' === $value ? 'bottom' : 'top',
+				'expiry_months', 'retention_days' => is_numeric( $value ) ? max( self::RANGES[ $key ][0], min( self::RANGES[ $key ][1], (int) $value ) ) : $defaults[ $key ],
+				'imprint_page'      => abs( (int) $value ),
 				'webmcp_tokens'     => self::tokens( $value ),
 				'require_choice'    => null === $value ? null : (bool) $value,
 				'enabled', 'load_css', 'records', 'gpc', 'trail', 'webmcp' => (bool) $value,
@@ -233,15 +248,11 @@ final class Settings {
 		return $invalid;
 	}
 
-	private static function layout( mixed $value ): string {
-		return in_array( $value, array( 'box', 'bar' ), true ) ? $value : 'modal';
-	}
-
 	private static function floating_button( mixed $value ): string {
 		if ( true === $value ) {
 			return 'always';
 		}
-		return in_array( $value, array( 'always', 'never' ), true ) ? $value : 'auto';
+		return in_array( $value, self::CHOICES['floating_button'], true ) ? $value : 'auto';
 	}
 
 	/**
@@ -255,10 +266,6 @@ final class Settings {
 			}
 		}
 		return array_values( array_unique( $tokens ) );
-	}
-
-	private static function clamp( mixed $value, int $min, int $max, int $fallback ): int {
-		return is_numeric( $value ) ? max( $min, min( $max, (int) $value ) ) : $fallback;
 	}
 
 	private static function wrong( string $key, string $message ): void {
