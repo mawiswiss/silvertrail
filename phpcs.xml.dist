@@ -14,7 +14,7 @@
 	<arg value="sp"/>
 
 	<config name="minimum_wp_version" value="6.6"/>
-	<config name="testVersion" value="8.1-"/>
+	<config name="testVersion" value="8.2-"/>
 
 	<rule ref="WordPress-Extra">
 		<!-- PSR-4 class files, loaded by the autoloader in silvertrail.php. -->

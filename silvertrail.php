@@ -5,7 +5,7 @@
  * Description:       A consent and cookie banner for developers and AI agents. Nothing loads before yes, and the choice reaches Google, other plugins and the site's own code.
  * Version:           1.4.1
  * Requires at least: 6.6
- * Requires PHP:      8.1
+ * Requires PHP:      8.2
  * Author:            Marc Wieland
  * Author URI:        https://marcwieland.name
  * License:           GPL-2.0-or-later
