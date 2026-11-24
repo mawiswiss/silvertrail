@@ -37,3 +37,4 @@
 /core/phpunit.xml.dist
 /core/phpstan.neon.dist
 /kirby
+/web

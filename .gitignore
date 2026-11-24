@@ -1,6 +1,7 @@
 /vendor/
 /node_modules/
 /test-results/
+/web/test-results/
 /build/
 /playwright-report/
 .phpunit.result.cache
