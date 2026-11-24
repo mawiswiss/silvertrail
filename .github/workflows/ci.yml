@@ -42,7 +42,7 @@ jobs:
           - php: '8.2'
             core: 'WordPress/WordPress#6.6'
             wp-phpunit: '6.6.*'
-          - php: '8.4'
+          - php: '8.5'
             core: ''
     env:
       WP_ENV_PHP_VERSION: ${{ matrix.php }}
@@ -77,7 +77,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.4'
+          php-version: '8.5'
           coverage: none
       - run: composer install --no-interaction --no-progress
       - run: composer test:kirby
