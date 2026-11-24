@@ -1,0 +1,18 @@
+{
+	"layout": "sideways",
+	"expiry_months": 40,
+	"gpc": "yes",
+	"services": {
+		"google-analytics": { "tag_id": "UA-123" },
+		"hubspot": { "group": "sales", "name": "HubSpot" },
+		"chat": { "group": "preferences", "name": "Chat", "colour": "red", "google": ["analytics_storage", "fun_storage"], "consent": "maybe" },
+		"Bad ID": { "group": "marketing" }
+	},
+	"groups": {
+		"preferences": { "name": "Preferences", "icon": "star" }
+	},
+	"google": { "mode": "fast", "speed": 1 },
+	"texts": {
+		"en": { "accept_all": "Yes", "embed_text": "From %s at 100%", "greeting": "Hi" }
+	}
+}
