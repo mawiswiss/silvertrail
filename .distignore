@@ -29,6 +29,7 @@
 /.mwgrc
 /.wp-env.override.json
 /core/tests
+/core/translations
 /core/composer.json
 /core/phpunit.xml.dist
 /core/phpstan.neon.dist

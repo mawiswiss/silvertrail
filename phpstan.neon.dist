@@ -7,6 +7,8 @@ parameters:
         - silvertrail.php
         - uninstall.php
         - core/src
+        # PHPStan checks a trait only through a class that uses it.
+        - core/tests/PlainHost.php
         - includes
         - templates
     bootstrapFiles:

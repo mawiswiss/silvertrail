@@ -13,11 +13,11 @@ use Kirby\Http\Response;
 use Silvertrail\Core\Config;
 use Silvertrail\Core\Core;
 use Silvertrail\Core\Leaks;
+use Silvertrail\Core\RecordFile;
 use Silvertrail\Core\Records;
 use Silvertrail\Core\Settings;
 use Silvertrail\Kirby\KirbyHost;
 use Silvertrail\Kirby\LeakCheck;
-use Silvertrail\Kirby\RecordFile;
 use Silvertrail\Kirby\StylingBrief;
 use Silvertrail\Kirby\Visitor;
 
@@ -88,7 +88,7 @@ Kirby::plugin(
 					if ( ! $host instanceof KirbyHost || ! Records::listening() ) {
 						return $this->next();
 					}
-					return new Response( '', 'text/plain', Records::receive( kirby()->request()->body()->contents(), new RecordFile( $host ) ) );
+					return new Response( '', 'text/plain', Records::receive( kirby()->request()->body()->contents(), new RecordFile( $host->folder() ) ) );
 				},
 			),
 			array(
@@ -209,7 +209,7 @@ Kirby::plugin(
 						$cli->error( 'Records are turned off.' );
 						return;
 					}
-					$records = new RecordFile( $host );
+					$records = new RecordFile( $host->folder() );
 					if ( 'prune' === $cli->arg( 'action' ) ) {
 						$cli->success( sprintf( 'Pruned %d records.', Records::prune( $records ) ) );
 						return;

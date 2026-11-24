@@ -2,15 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Silvertrail\Kirby\Tests;
+namespace Silvertrail\Core\Tests;
 
 use Silvertrail\Core\Config;
+use Silvertrail\Core\Core;
 use Silvertrail\Core\Presets;
 use Silvertrail\Core\Texts;
 
 /**
- * WordPress gets German from its language packs, Kirby from translations/de.php. Both start from the same
- * English strings in languages/silvertrail.pot, so the file must cover what visitors read and nothing stale.
+ * WordPress gets German from its language packs, a host with PhpHost from core/translations/de.php. Both start
+ * from the same English strings in languages/silvertrail.pot, so the file must cover what visitors read and nothing stale.
  */
 final class TranslationTest extends TestCase {
 
@@ -22,15 +23,15 @@ final class TranslationTest extends TestCase {
 
 		foreach ( $english as $where => $text ) {
 			if ( ! in_array( $text, self::SAME_IN_GERMAN, true ) ) {
-				$this->assertNotSame( $text, $german[ $where ], "{$where} has no German in kirby/translations/de.php." );
+				$this->assertNotSame( $text, $german[ $where ], "{$where} has no German in core/translations/de.php." );
 			}
 		}
 	}
 
 	public function test_every_german_string_still_has_its_english_source(): void {
-		$pot = (string) file_get_contents( dirname( __DIR__, 3 ) . '/languages/silvertrail.pot' );
+		$pot = (string) file_get_contents( dirname( __DIR__, 2 ) . '/languages/silvertrail.pot' );
 
-		foreach ( array_keys( require dirname( __DIR__, 2 ) . '/translations/de.php' ) as $source ) {
+		foreach ( array_keys( require dirname( __DIR__ ) . '/translations/de.php' ) as $source ) {
 			$this->assertMatchesRegularExpression( '/^msgid(_plural)? "' . preg_quote( addcslashes( (string) $source, '"\\' ), '/' ) . '"$/m', $pot, "\"{$source}\" is no longer a Silvertrail string." );
 		}
 	}
@@ -41,8 +42,9 @@ final class TranslationTest extends TestCase {
 	 * @return array<string, string>
 	 */
 	private function visible( string $locale ): array {
-		$this->app( array( 'options' => array( 'mawiswiss.silvertrail' => array( 'locale' => $locale ) ) ) );
-		$host   = $this->host();
+		$host = new PlainHost( sys_get_temp_dir(), $locale );
+		Core::boot( $host );
+		Core::reset();
 		$values = array();
 		foreach ( Texts::all() as $key => $text ) {
 			$values[ "text {$key}" ] = $text;

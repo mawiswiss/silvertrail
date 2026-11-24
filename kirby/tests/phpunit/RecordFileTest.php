@@ -6,7 +6,7 @@ namespace Silvertrail\Kirby\Tests;
 
 use Kirby\Http\Response;
 use Silvertrail\Core\Records;
-use Silvertrail\Kirby\RecordFile;
+use Silvertrail\Core\RecordFile;
 
 final class RecordFileTest extends TestCase {
 
@@ -27,7 +27,7 @@ final class RecordFileTest extends TestCase {
 
 		$this->assertInstanceOf( Response::class, $response );
 		$this->assertSame( 204, $response->code() );
-		$records = new RecordFile( $this->host() );
+		$records = new RecordFile( $this->host()->folder() );
 		$this->assertSame( $this->root . '/logs/silvertrail/records.jsonl', $records->file() );
 		$this->assertSame( array( 'youtube' ), $records->all()[0]['choices'], 'Unknown and essential services are dropped.' );
 
@@ -41,7 +41,7 @@ final class RecordFileTest extends TestCase {
 
 	public function test_bad_or_large_bodies_are_refused(): void {
 		$this->app( array( 'options' => array( 'mawiswiss.silvertrail' => array( 'records' => true ) ) ) );
-		$records = new RecordFile( $this->host() );
+		$records = new RecordFile( $this->host()->folder() );
 
 		$this->assertSame( 400, Records::receive( (string) json_encode( array( 'i' => 'short' ) + $this->body() ), $records ) );
 		$this->assertSame( 400, Records::receive( (string) json_encode( array( 'n' => 9 ) + $this->body() ), $records ), 'A revision from the future does not hold.' );
@@ -63,7 +63,7 @@ final class RecordFileTest extends TestCase {
 				),
 			)
 		);
-		$records = new RecordFile( $this->host() );
+		$records = new RecordFile( $this->host()->folder() );
 
 		$this->assertTrue( Records::listening() );
 		$this->assertSame( 204, Records::receive( (string) json_encode( array( 'i' => '' ) + $this->body() ), $records ) );
@@ -83,7 +83,7 @@ final class RecordFileTest extends TestCase {
 				),
 			)
 		);
-		$records = new RecordFile( $this->host() );
+		$records = new RecordFile( $this->host()->folder() );
 		$this->assertSame( 204, Records::receive( (string) json_encode( $this->body() ), $records ) );
 		$this->assertSame( $this->root . '/private/records.jsonl', $records->file() );
 

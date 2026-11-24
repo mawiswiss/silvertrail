@@ -3,4 +3,6 @@ parameters:
     level: 8
     paths:
         - src
+        # PHPStan checks a trait only through a class that uses it.
+        - tests/PlainHost.php
     treatPhpDocTypesAsCertain: false

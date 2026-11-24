@@ -7,8 +7,8 @@ namespace Silvertrail\Kirby;
 use Kirby\Cms\App;
 use Silvertrail\Core\Config;
 use Silvertrail\Core\Host;
-use Silvertrail\Core\Markup;
 use Silvertrail\Core\Page;
+use Silvertrail\Core\PhpHost;
 use Silvertrail\Core\Scan;
 use Silvertrail\Core\Settings;
 
@@ -16,6 +16,10 @@ use Silvertrail\Core\Settings;
  * Core's view of Kirby. Settings and services come from the site's config, hooks from Kirby's own.
  */
 final class KirbyHost implements Host {
+
+	use PhpHost {
+		option as private stored_option;
+	}
 
 	public const PLUGIN = 'mawiswiss/silvertrail';
 	public const PREFIX = 'mawiswiss.silvertrail';
@@ -40,11 +44,6 @@ final class KirbyHost implements Host {
 		'silvertrail_register' => array( 'silvertrail.register', array() ),
 		'silvertrail_recorded' => array( 'silvertrail.recorded', array( 'record' ) ),
 	);
-
-	/** @var array<string, array<string, string>> */
-	private array $strings = array();
-
-	private ?string $forced = null;
 
 	/** @var array<string, mixed>|null */
 	private ?array $stored = null;
@@ -92,17 +91,7 @@ final class KirbyHost implements Host {
 		if ( Settings::OPTION === $name ) {
 			return $this->stored ??= $this->panel()->settings();
 		}
-		$file  = $this->stored_file( $name );
-		$value = is_file( $file ) ? json_decode( (string) file_get_contents( $file ), true ) : null;
-		return $value ?? $fallback;
-	}
-
-	public function save( string $name, mixed $value, bool $autoload ): void {
-		$file = $this->stored_file( $name );
-		if ( ! is_dir( dirname( $file ) ) ) {
-			mkdir( dirname( $file ), 0775, true );
-		}
-		file_put_contents( $file, (string) json_encode( $value ), LOCK_EX );
+		return $this->stored_option( $name, $fallback );
 	}
 
 	public function min_revision(): int {
@@ -151,16 +140,8 @@ final class KirbyHost implements Host {
 		return array( array(), array() );
 	}
 
-	public function translate( string $text ): string {
-		return $this->strings( $this->locale() )[ $text ] ?? $text;
-	}
-
-	public function translate_plural( string $single, string $plural, int $number ): string {
-		return $this->translate( 1 === $number ? $single : $plural );
-	}
-
-	public function locale(): string {
-		return $this->forced ?? $this->kirby->language()?->code() ?? (string) $this->setting( 'locale', 'en' );
+	protected function site_locale(): string {
+		return $this->kirby->language()?->code() ?? (string) $this->setting( 'locale', 'en' );
 	}
 
 	/**
@@ -170,37 +151,6 @@ final class KirbyHost implements Host {
 	 */
 	public function locales(): array {
 		return $this->kirby->multilang() ? array_values( $this->kirby->languages()->codes() ) : array( $this->locale() );
-	}
-
-	public function in_locale( string $locale, callable $callback ): mixed {
-		$previous     = $this->forced;
-		$this->forced = $locale;
-		try {
-			return $callback();
-		} finally {
-			$this->forced = $previous;
-		}
-	}
-
-	public function html( string $text ): string {
-		return Markup::escape( $text );
-	}
-
-	public function attr( string $text ): string {
-		return Markup::escape( $text );
-	}
-
-	public function url( string $url ): string {
-		return Markup::url( $url );
-	}
-
-	public function kses( string $html, array $allowed ): string {
-		return Markup::clean( $html, $allowed );
-	}
-
-	public function url_part( string $url, int $component ): ?string {
-		$part = parse_url( $url, $component );
-		return is_string( $part ) ? $part : null;
 	}
 
 	public function cookie( string $name ): ?string {
@@ -260,16 +210,6 @@ final class KirbyHost implements Host {
 		return '';
 	}
 
-	public function render( string $template, array $args ): string {
-		$file = $this->file( array( "{$template}.php" ) );
-		$file = '' !== $file ? $file : dirname( __DIR__ ) . "/templates/{$template}.php";
-		ob_start();
-		( static function ( string $file, array $args ): void {
-			include $file;
-		} )( $file, $args );
-		return (string) ob_get_clean();
-	}
-
 	/**
 	 * Kirby has no notice of its own for this. The Panel tab and kirby silvertrail:validate list core's problems.
 	 */
@@ -297,22 +237,5 @@ final class KirbyHost implements Host {
 			rtrim( $this->kirby->url( 'index' ), '/' ) . '/silvertrail/record',
 			$this->imprint_url(),
 		);
-	}
-
-	private function stored_file( string $name ): string {
-		return $this->folder() . '/' . preg_replace( '/[^a-z0-9_-]/', '', strtolower( $name ) ) . '.json';
-	}
-
-	/**
-	 * @return array<string, string>
-	 */
-	private function strings( string $locale ): array {
-		$language = strtolower( substr( $locale, 0, 2 ) );
-		if ( ! isset( $this->strings[ $language ] ) ) {
-			$file                       = dirname( __DIR__ ) . "/translations/{$language}.php";
-			$strings                    = is_file( $file ) ? include $file : array();
-			$this->strings[ $language ] = is_array( $strings ) ? $strings : array();
-		}
-		return $this->strings[ $language ];
 	}
 }
