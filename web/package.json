@@ -1,7 +1,7 @@
 {
 	"name": "silvertrail",
 	"version": "1.5.0",
-	"description": "A small cookie consent banner for pages without a CMS. It holds back every outside service until the visitor agrees, and checks a site on the shell.",
+	"description": "A consent framework for the web, for any HTML page. It holds back every outside service until the visitor agrees, asks through a cookie banner, and checks a site on the shell.",
 	"license": "MIT",
 	"author": "Marc Wieland <mail@marcwieland.name> (https://marcwieland.name)",
 	"homepage": "https://silvertrail.marcwieland.name/docs/?platform=html",
@@ -29,10 +29,13 @@
 		"node": ">=18"
 	},
 	"keywords": [
-		"cookie",
 		"consent",
+		"cookie",
+		"cookie-banner",
+		"consent-mode",
+		"global-privacy-control",
 		"gdpr",
-		"banner",
-		"privacy"
+		"privacy",
+		"html"
 	]
 }

@@ -1,6 +1,6 @@
 {
     "name": "mawiswiss/silvertrail",
-    "description": "A consent and cookie banner for WordPress, built for developers and AI agents.",
+    "description": "The Silvertrail consent framework and cookie banner as a WordPress plugin, built for developers and AI agents.",
     "type": "wordpress-plugin",
     "license": "GPL-2.0-or-later",
     "authors": [

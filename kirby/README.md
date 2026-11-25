@@ -1,6 +1,6 @@
 # Silvertrail for Kirby
 
-A consent and cookie banner for Kirby 5, built for developers and AI agents. Silvertrail holds back each tracker, script and embed until the visitor agrees, and passes the choice on to Google Consent Mode and to the site's own code. It is the same core as [Silvertrail for WordPress](https://wordpress.org/plugins/silvertrail/).
+A consent framework for Kirby 5, built for developers and AI agents. Silvertrail holds back each tracker, script and embed until the visitor agrees, asks through a cookie banner for now, and passes the choice on to Google Consent Mode and to the site's own code. The same core runs [Silvertrail for any HTML page](https://www.npmjs.com/package/silvertrail) and [for WordPress](https://wordpress.org/plugins/silvertrail/), and its code is on [GitHub](https://github.com/mawiswiss/silvertrail).
 
 ## Install
 

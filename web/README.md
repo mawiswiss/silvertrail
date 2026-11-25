@@ -1,6 +1,6 @@
-# Silvertrail for pages without a CMS
+# Silvertrail
 
-A consent and cookie banner for static HTML and simple PHP pages, built for AI agents that write a site and for the developers who check it. Silvertrail holds back each tracker, script and embed until the visitor agrees, and passes the choice on to Google Consent Mode and to the page's own code. It is the same core as [Silvertrail for WordPress](https://wordpress.org/plugins/silvertrail/), and it needs no build step and no server code.
+A consent framework for the web, for any HTML page, built for AI agents that write a site and for the developers who check it. Silvertrail holds back each tracker, script and embed until the visitor agrees, asks through a cookie banner for now, and passes the choice on to Google Consent Mode and to the page's own code. It needs no build step and no server code, and a simple PHP page works the same way. The same core runs Silvertrail for [WordPress](https://wordpress.org/plugins/silvertrail/) and for [Kirby](https://packagist.org/packages/mawiswiss/silvertrail-kirby).
 
 ## Set up
 
@@ -28,7 +28,9 @@ npx silvertrail check
 
 It lists every issue and warning in the HTML files, such as a script or font that loads before consent, a banner without a service's switch, or a mistake in the config, and exits with 1 on an issue. It reads files only and contacts nobody. `--browser` also opens the pages in the project's own Playwright, with every request to another site blocked.
 
-The [documentation](https://silvertrail.marcwieland.name/docs/?platform=html) covers the config, the markup and the check. Agents read the same pages for HTML as Markdown, starting at https://silvertrail.marcwieland.name/docs/html/index.md.
+## Documentation
+
+The [documentation](https://silvertrail.marcwieland.name/docs/?platform=html) covers the config, the markup and the check. Agents read the same pages for HTML as Markdown, starting at https://silvertrail.marcwieland.name/docs/html/index.md. Coding agents that read skills install the Silvertrail skill, which holds the markup to copy, with `npx skills add mawiswiss/silvertrail`.
 
 ## Free, with an honour licence
 
