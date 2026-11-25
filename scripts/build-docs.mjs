@@ -2,9 +2,9 @@ import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Marked, Renderer, TextRenderer } from 'marked';
+import { PLATFORMS, SITE, forPlatform, note } from './docs-platform.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const SITE = 'https://silvertrail.marcwieland.name';
 const SOURCE = 'https://github.com/mawiswiss/silvertrail/blob/main';
 const SUMMARY = 'Silvertrail is a consent framework for the web, on WordPress, Kirby and any HTML page. It is the one place where a site handles everything it loads from other servers: it holds each service back until the visitor agrees, asks through a cookie banner for now, and passes the choice on to Google Consent Mode, other code on the site and the site\'s own scripts. Agents set it up and check it on the shell, through abilities over MCP and with WebMCP tools. These pages are the complete reference for developers and their agents, with code for each platform where they differ.';
 
@@ -32,10 +32,15 @@ const pages = [{ label: 'Overview', name: 'README', summary: 'how Silvertrail wo
 	file: `docs/${page.name}.md`,
 	path: page.name === 'README' ? '/docs/' : `/docs/${page.name}/`,
 	markdown: page.name === 'README' ? '/docs/index.md' : `/docs/${page.name}.md`,
+	copy: page.name === 'README' ? 'index' : page.name,
 }));
+const ids = PLATFORMS.map((name) => name.toLowerCase());
+if (pages.some((page) => ids.includes(page.name))) {
+	throw new Error(`No page may be named ${ids.join(', ')}, because each platform's copy of the docs lives at /docs/<platform>/.`);
+}
 const byFile = new Map(pages.map((page) => [`${page.name}.md`, page]));
 
-function resolve(href, format) {
+function resolve(href, format, platform = '') {
 	if (/^([a-z]+:|#)/i.test(href)) {
 		return href;
 	}
@@ -43,19 +48,26 @@ function resolve(href, format) {
 	const anchor = hash ? `#${hash}` : '';
 	const page = byFile.get(target);
 	if (page) {
-		return format === 'html' ? `${page.path}${anchor}` : `${SITE}${page.markdown}${anchor}`;
+		if (format === 'html') {
+			return `${page.path}${anchor}`;
+		}
+		return platform ? `${SITE}/docs/${platform.toLowerCase()}/${page.copy}.md${anchor}` : `${SITE}${page.markdown}${anchor}`;
 	}
 	return `${SOURCE}/${new URL(target, 'https://x/docs/').pathname.slice(1)}${anchor}`;
 }
 
-function markdownFor(page) {
-	return read(page.file)
+function markdownFor(page, platform = '') {
+	const source = platform ? forPlatform(read(page.file), platform, page.file) : read(page.file);
+	const linked = source
 		.split(/(^```[\s\S]*?^```)/m)
-		.map((part) => (part.startsWith('```') ? part : part.replace(/\]\(([^)\s]+)\)/g, (match, href) => `](${resolve(href, 'md')})`)))
+		.map((part) => (part.startsWith('```') ? part : part.replace(/\]\(([^)\s]+)\)/g, (match, href) => `](${resolve(href, 'md', platform)})`)))
 		.join('');
+	if (!platform) {
+		return linked;
+	}
+	const others = PLATFORMS.filter((name) => name !== platform).map((name) => `[${name}](${SITE}/docs/${name.toLowerCase()}/${page.copy}.md)`);
+	return linked.replace(/^(# .+\n)/, `$1\n${note(platform, `The same page for ${others.join(' and ')}.`)}\n`);
 }
-
-const PLATFORMS = ['WordPress', 'Kirby', 'HTML'];
 
 function platformOf(token) {
 	const label = token?.type === 'code' ? (token.lang ?? '').match(/^\S*\s+(.+)$/)?.[1] : undefined;
@@ -200,6 +212,7 @@ for (const page of pages) {
 		description: escape(description),
 		canonical: `${SITE}${page.path}`,
 		markdown: page.markdown,
+		copy: page.copy,
 		source: `${SOURCE}/${page.file}`,
 		version,
 		nav: nav(page, toc),
@@ -207,9 +220,14 @@ for (const page of pages) {
 	};
 	write(`site${page.path}index.html`, template.replace(/\{\{(\w+)\}\}/g, (match, key) => values[key] ?? match));
 	write(`site${page.markdown}`, markdownFor(page));
+	for (const platform of PLATFORMS) {
+		write(`site/docs/${platform.toLowerCase()}/${page.copy}.md`, markdownFor(page, platform));
+	}
 }
 
-const links = pages.map((page) => `- [${page.label}](${SITE}${page.markdown}): ${page.summary.charAt(0).toUpperCase()}${page.summary.slice(1)}`);
-write('site/llms.txt', `# Silvertrail\n\n> ${SUMMARY}\n\nThe WordPress plugin ships the same pages in its folder under \`docs/\`, for the version it runs.\n\n## Docs\n\n${links.join('\n')}\n\n## Optional\n\n- [README](${SOURCE}/README.md): What Silvertrail does, how to install it and the honour licence.\n- [WordPress.org](https://wordpress.org/plugins/silvertrail/): The plugin's page and its changelog.\n`);
+const sentence = (text) => `${text.charAt(0).toUpperCase()}${text.slice(1)}`;
+const sections = PLATFORMS.map((platform) => `## ${platform}\n\n${pages.map((page) => `- [${page.label}](${SITE}/docs/${platform.toLowerCase()}/${page.copy}.md): ${sentence(page.summary)}`).join('\n')}`);
+const intro = 'Read the pages for the platform the site runs on. Each holds only what applies to that platform. The WordPress plugin ships the pages for every platform in its folder under `docs/`, for the version it runs, where text for some platforms only sits between a `::: Kirby` line and a `:::` line, and code is labelled with its platform. The Kirby plugin ships the Kirby pages in its own `docs/` folder.';
+write('site/llms.txt', `# Silvertrail\n\n> ${SUMMARY}\n\n${intro}\n\n${sections.join('\n\n')}\n\n## Optional\n\n- [README](${SOURCE}/README.md): What Silvertrail does, how to install it and the honour licence.\n- [WordPress.org](https://wordpress.org/plugins/silvertrail/): The plugin's page and its changelog.\n`);
 
 console.log(`Built ${pages.length} pages for Silvertrail ${version}.`);

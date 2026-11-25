@@ -601,7 +601,7 @@
 {{content}}
 			</article>
 			<footer class="docs-meta">
-				<p>Generated from Silvertrail {{version}}. <a href="{{markdown}}">Markdown</a> · <a href="{{source}}">Source on GitHub</a></p>
+				<p>Generated from Silvertrail {{version}}. <a href="{{markdown}}" data-copy="{{copy}}">Markdown</a> · <a href="{{source}}">Source on GitHub</a></p>
 			</footer>
 		</main>
 	</div>
@@ -627,6 +627,9 @@
 				}
 				chip.value = platform;
 				chip.previousElementSibling.textContent = chip.selectedOptions[0].textContent;
+				for (const link of document.querySelectorAll('a[data-copy]')) {
+					link.href = `/docs/${platform}/${link.dataset.copy}.md`;
+				}
 			};
 			const choose = (platform, anchor) => {
 				const before = anchor?.getBoundingClientRect().top;

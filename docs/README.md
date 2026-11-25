@@ -2,7 +2,7 @@
 
 Silvertrail is a consent framework for the web. It is the one place where a site handles everything it loads from other servers: it knows each service, holds it back until the visitor agrees and passes the choice on to Google, to other code on the site and to the site's own scripts. For now a cookie banner asks visitors, and it steps aside wherever the browser or an agent answers instead. It runs on WordPress, on Kirby and on any HTML page, with the same rules, script and banner. This is the complete reference for developers and their agents. The same pages are in the WordPress plugin's folder under `docs/` and on https://silvertrail.marcwieland.name/docs/, where https://silvertrail.marcwieland.name/llms.txt lists them as Markdown for agents.
 
-These pages describe the platform picked at the top, WordPress until you pick another. Everything they do not mark is the same on every platform, and WordPress is the reference, so every name of a setting, service, group or text is the one WordPress uses. In the Markdown, code is labelled with its platform, as in `php Kirby`, and text for some platforms only sits between a `::: Kirby` line and a `:::` line.
+Where the platforms differ, these pages say so, and WordPress is the reference, so every name of a setting, service, group or text is the one WordPress uses. The website shows the platform you pick. For agents, each platform has a Markdown copy with only its parts, which https://silvertrail.marcwieland.name/llms.txt lists, and the Kirby plugin ships its copy in its `docs/` folder. In the shared pages, which the WordPress plugin ships in its `docs/` folder, code is labelled with its platform, as in `php Kirby`, and text for some platforms only sits between a `::: Kirby` line and a `:::` line.
 
 ## Install
 
@@ -209,7 +209,7 @@ Silvertrail does not implement the IAB Transparency and Consent Framework, so an
 ## Pages
 
 - [Services and groups](services.md): services, presets, groups, gated scripts and embeds.
-- [Settings](settings.md): every setting, its values, where it is set and the keys only Kirby and HTML have.
+- [Settings](settings.md): every setting, its values, where it is set and the keys of each platform.
 - [API](api.md): reading and changing the choice, the events, the cookie and every hook.
 - [Reopen the preferences](reopen.md): links, menus and the floating button.
 - [Style the banner](styling.md): the design values, your own stylesheet, writing it with AI and templates.
