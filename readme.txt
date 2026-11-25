@@ -5,7 +5,7 @@ Tags: cookie consent, cookie banner, gdpr, consent mode, privacy
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 1.4.1
+Stable tag: 1.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -242,6 +242,13 @@ Write with AI, on WordPress 7.0 and later, sends the styling prompt and the admi
 
 == Changelog ==
 
+= 1.5.0 =
+
+* New: Silvertrail also runs on Kirby and on plain HTML pages, from the same core as this plugin. On WordPress it works as before.
+* Changed: Silvertrail needs PHP 8.2 or later.
+* Changed: the core, the script, the stylesheet, the templates, the test helpers and the documentation are MIT licensed, so other platforms can build on them. The plugin as a whole stays GPL-2.0-or-later.
+* Docs: one documentation covers WordPress, Kirby and HTML pages, and shows the code and text for the platform you pick. llms.txt lists a Markdown copy for each platform.
+
 = 1.4.1 =
 
 * Fixed: with the imprint page set to none, the banner no longer links the page being viewed as the imprint.
@@ -311,3 +318,9 @@ Write with AI, on WordPress 7.0 and later, sends the styling prompt and the admi
 * The banner takes its colours from the theme's `theme.json`, and the `silvertrail_design` filter, a theme stylesheet or templates change its look.
 * Optional records keep each decision without an IP address.
 * A link, block, shortcode or floating button reopens the preferences.
+
+== Upgrade Notice ==
+
+= 1.5.0 =
+
+Silvertrail 1.5.0 needs PHP 8.2 or later.
