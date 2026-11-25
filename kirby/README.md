@@ -28,7 +28,7 @@ return [
 
 Add `silvertrail: extends: silvertrail/tab` to the tabs of `site/blueprints/site.yml`, and editors pick the layout, the presets and the texts in the Panel, while the config still wins. Put `<?php snippet('silvertrail/reopen') ?>` in the footer, so visitors can change their choice. Run `kirby silvertrail:validate` to check the config, and open `/silvertrail/leak-check` from the Panel to see what loads before consent.
 
-The [documentation](https://silvertrail.marcwieland.name/docs/?platform=kirby) covers every option, the hooks and how scripts and embeds are held back, with the code for Kirby in each place.
+The [documentation](https://silvertrail.marcwieland.name/docs/?platform=kirby) covers every option, the hooks and how scripts and embeds are held back. The plugin ships the same pages for Kirby as Markdown in its `docs/` folder, for agents and for the version the site runs.
 
 ## Free, with an honour licence
 
