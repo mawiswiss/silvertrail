@@ -23,13 +23,13 @@ The plugin also installs from Plugins › Add New. From then on, YouTube, Vimeo 
 :::
 
 ::: Kirby
-The Kirby plugin arrives with its first release, and the command works once it is out. `silvertrail-kirby.zip` from a `kirby-` release on [GitHub](https://github.com/mawiswiss/silvertrail/releases) also unpacks to `site/plugins`, and `https://github.com/mawiswiss/silvertrail-kirby.git` goes there as a Git submodule.
+`silvertrail-kirby.zip` from a release on [GitHub](https://github.com/mawiswiss/silvertrail/releases) also unpacks to `site/plugins`, and `https://github.com/mawiswiss/silvertrail-kirby.git` goes there as a Git submodule.
 
 From then on, YouTube, Vimeo and Google Maps embeds wait behind a placeholder. Silvertrail adds the banner, the script and the stylesheet to every page with an `<html>` or `<body>` tag after its template renders, so the templates need no change. A fragment without them, such as a partial that a script loads, only has its scripts and embeds held back. Empty Kirby's page cache after each update of Silvertrail, because a cached page still links to the old script, which Kirby no longer serves.
 :::
 
 ::: HTML
-The `silvertrail` package on npm arrives with its first release, and the command works once it is out. `npx silvertrail init` copies `silvertrail.js`, `silvertrail.css` and `webmcp.js` to `silvertrail/`, writes `.well-known/gpc.json` and adds a few lines to the project's `AGENTS.md`, so a later agent session keeps to the markup and runs the check. `--no-agents` leaves that file alone. Without npm, copy the three files from `silvertrail-web.zip` of a `web-` release on [GitHub](https://github.com/mawiswiss/silvertrail/releases). Each page then carries the markup WordPress and Kirby print, as [The markup on an HTML page](services.md#the-markup-on-an-html-page) shows.
+`npx silvertrail init` copies `silvertrail.js`, `silvertrail.css` and `webmcp.js` to `silvertrail/`, writes `.well-known/gpc.json` and adds a few lines to the project's `AGENTS.md`, so a later agent session keeps to the markup and runs the check. `--no-agents` leaves that file alone. Without npm, copy the three files from `silvertrail-web.zip` of a release on [GitHub](https://github.com/mawiswiss/silvertrail/releases). Each page then carries the markup WordPress and Kirby print, as [The markup on an HTML page](services.md#the-markup-on-an-html-page) shows.
 :::
 
 ## Set up in code

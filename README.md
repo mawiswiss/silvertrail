@@ -26,7 +26,7 @@ the ID GTM-XXXXXXX, register HubSpot from js.hs-scripts.com as marketing, keep
 choices for 12 months, and run wp silvertrail validate until it reports no problem.
 ```
 
-On Kirby, `composer require mawiswiss/silvertrail-kirby` installs it, and on any HTML page `npx silvertrail init`, both from their first releases, which are still to come. The [documentation](https://silvertrail.marcwieland.name/docs/) shows the setup for each platform.
+On Kirby, `composer require mawiswiss/silvertrail-kirby` installs it, and on any HTML page `npx silvertrail init`. The [documentation](https://silvertrail.marcwieland.name/docs/) shows the setup for each platform.
 
 Silvertrail does not implement the IAB Transparency and Consent Framework, detect countries or crawl the site for cookies. [What it does not do](docs/README.md#what-it-does-not-do) says what to use instead.
 

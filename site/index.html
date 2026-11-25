@@ -281,36 +281,9 @@
 			.hero__grid .demo { margin-top: 0; }
 		}
 
-		.install pre { padding-bottom: 1rem; }
-
-		.install p {
-			display: flex;
-			flex-wrap: wrap;
-			align-items: center;
-			gap: 0.75rem 1.25rem;
-			margin: 0;
-			padding: 0 1.5rem 1.5rem;
-			color: #aab39a;
-			font-size: 0.9375rem;
-		}
-
-
 		@media (max-width: 30rem) {
 			.code.install [role="tab"] { padding-inline: 0.5rem; }
 			.code.install pre { padding-inline: 1rem; font-size: 0.8125rem; }
-			.code.install p { padding-inline: 1rem; }
-		}
-
-		.soon {
-			margin-left: 0.25rem;
-			padding: 0.0625rem 0.375rem;
-			border-radius: 999px;
-			background: #3a4332;
-			color: var(--lime);
-			font-size: 0.6875rem;
-			font-weight: 700;
-			letter-spacing: 0.04em;
-			text-transform: uppercase;
 		}
 
 		/* The preview: a page behind the dialog */
@@ -1000,26 +973,24 @@
 					<div class="install code" data-tabs>
 						<div role="tablist" aria-label="Platforms">
 							<button type="button" role="tab" id="install-tab-wordpress" aria-controls="install-wordpress" aria-selected="true">WordPress</button>
-							<button type="button" role="tab" id="install-tab-kirby" aria-controls="install-kirby" aria-selected="false">Kirby <span class="soon">Soon</span></button>
-							<button type="button" role="tab" id="install-tab-html" aria-controls="install-html" aria-selected="false">HTML <span class="soon">Soon</span></button>
+							<button type="button" role="tab" id="install-tab-kirby" aria-controls="install-kirby" aria-selected="false">Kirby</button>
+							<button type="button" role="tab" id="install-tab-html" aria-controls="install-html" aria-selected="false">HTML</button>
 						</div>
 						<div role="tabpanel" id="install-wordpress" aria-labelledby="install-tab-wordpress">
 <pre><code><span class="c">$</span> wp plugin install silvertrail --activate</code></pre>
 						</div>
 						<div role="tabpanel" id="install-kirby" aria-labelledby="install-tab-kirby" hidden>
 <pre><code><span class="c">$</span> composer require mawiswiss/silvertrail-kirby</code></pre>
-							<p>Arrives with the first Kirby release.</p>
 						</div>
 						<div role="tabpanel" id="install-html" aria-labelledby="install-tab-html" hidden>
 <pre><code><span class="c">$</span> npx silvertrail init</code></pre>
-							<p>Arrives with the first release for HTML pages.</p>
 						</div>
 					</div>
 
 					<div class="cta">
 						<a class="get" href="https://wordpress.org/plugins/silvertrail/" data-tab-for="install-wordpress">Get it on WordPress.org</a>
-						<a class="get" href="/docs/?platform=kirby#install" data-tab-for="install-kirby" hidden>Read the Kirby setup</a>
-						<a class="get" href="/docs/?platform=html#install" data-tab-for="install-html" hidden>Read the HTML setup</a>
+						<a class="get" href="https://packagist.org/packages/mawiswiss/silvertrail-kirby" data-tab-for="install-kirby" hidden>Get it on Packagist</a>
+						<a class="get" href="https://www.npmjs.com/package/silvertrail" data-tab-for="install-html" hidden>Get it on npm</a>
 						<a href="#licence">Free, with an honour licence</a>
 					</div>
 

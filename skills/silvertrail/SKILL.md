@@ -26,7 +26,7 @@ In each, `README.md` (`index.md` online) explains how Silvertrail works and list
 
 ## Set up or change a Kirby site
 
-1. Install the plugin with `composer require mawiswiss/silvertrail-kirby` once its first `kirby-` release is out.
+1. Install the plugin with `composer require mawiswiss/silvertrail-kirby`.
 2. Put the setup under `mawiswiss.silvertrail` in `site/config/config.php`: `services` with the same keys as in WordPress, `groups`, and the settings under their own names. The config wins over the Panel, so set things there, not in the Panel.
 3. Run `kirby silvertrail:validate` until it reports no problem. `kirby silvertrail:services` and `kirby silvertrail:settings` show what is active and where each value comes from. They need Kirby CLI.
 4. Put `<?php snippet('silvertrail/reopen') ?>` in the footer, or turn on the floating button.

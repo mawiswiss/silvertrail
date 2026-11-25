@@ -4,7 +4,7 @@ A consent and cookie banner for Kirby 5, built for developers and AI agents. Sil
 
 ## Install
 
-Download `silvertrail-kirby.zip` from a `kirby-` release on [GitHub](https://github.com/mawiswiss/silvertrail/releases) and unpack it to `site/plugins`, or:
+Download `silvertrail-kirby.zip` from a release on [GitHub](https://github.com/mawiswiss/silvertrail/releases) and unpack it to `site/plugins`, or:
 
 ```bash
 composer require mawiswiss/silvertrail-kirby
