@@ -15,15 +15,15 @@ The last two sections of this file are briefs written for WordPress. On this pla
 ### Set up a site
 
 ::: WordPress
-A coding agent with a shell sets Silvertrail up in code, reads `docs/README.md` and the pages it links for every hook and key, and runs `wp silvertrail validate` until it reports no problem. Under Settings › Silvertrail › Agents, Set up with an agent copies a prompt with this brief, the services the site has now, and its privacy and imprint pages with whether each is published.
+A coding agent with a shell sets Silvertrail up in code, reads `docs/README.md` in the plugin folder and the pages it links for every hook and key, and runs `wp silvertrail validate` until it reports no problem. Those pages cover every platform, so it follows what is marked for WordPress and skips what is marked for Kirby or HTML. https://silvertrail.marcwieland.name/docs/wordpress/index.md holds the WordPress parts alone. Under Settings › Silvertrail › Agents, Set up with an agent copies a prompt with this brief, the services the site has now, and its privacy and imprint pages with whether each is published.
 :::
 
 ::: Kirby
-A coding agent with a shell sets Silvertrail up in the site config, reads `docs/README.md` and the pages it links for every hook and key, and runs `kirby silvertrail:validate` until it reports no problem.
+A coding agent with a shell sets Silvertrail up in the site config, reads `site/plugins/silvertrail/docs/README.md` and the pages it links for every hook and key, and runs `kirby silvertrail:validate` until it reports no problem. That folder holds the Kirby copy of these pages, for the version the site runs.
 :::
 
 ::: HTML
-A coding agent writes the head block and the markup itself, reads `docs/README.md` and the pages it links for every key, and runs `npx silvertrail check` until it reports no issue. [The markup on an HTML page](services.md#the-markup-on-an-html-page) describes it. `npx silvertrail init` adds a few lines to the project's `AGENTS.md`, so a later session keeps to the markup and runs the check.
+A coding agent writes the head block and the markup itself, reads https://silvertrail.marcwieland.name/docs/html/index.md and the pages it links for every key, and runs `npx silvertrail check` until it reports no issue. That is the copy of these pages for HTML. [The markup on an HTML page](services.md#the-markup-on-an-html-page) describes it. `npx silvertrail init` adds a few lines to the project's `AGENTS.md`, so a later session keeps to the markup and runs the check.
 :::
 
 Coding agents that read skills can also install the Silvertrail skill, which covers WordPress and HTML pages and holds the markup for the latter:
@@ -181,7 +181,7 @@ Reply with one table per page: state, host, service or "unknown", allowed or not
 
 ## Brief: set up the site
 
-You set up Silvertrail on a WordPress site. Silvertrail holds back each service until the visitor agrees, and passes the choice on to Google, to other plugins and to the site's own code. The documentation in the plugin folder is the complete reference: start at `docs/README.md` and read the pages it links for your task. The same pages are at https://silvertrail.marcwieland.name/docs/, and https://silvertrail.marcwieland.name/llms.txt lists them as Markdown.
+You set up Silvertrail on a WordPress site. Silvertrail holds back each service until the visitor agrees, and passes the choice on to Google, to other plugins and to the site's own code. The documentation in the plugin folder is the complete reference: start at `docs/README.md` and read the pages it links for your task. It covers every platform Silvertrail runs on, so follow what is marked for WordPress, and skip text between a `::: Kirby` or `::: HTML` line and a `:::` line, and code labelled Kirby or HTML. https://silvertrail.marcwieland.name/docs/wordpress/index.md holds the WordPress parts alone.
 
 Work in code, not in the admin. Register services in a small plugin or the theme with `silvertrail_register_service()` on the `silvertrail_register` action, and set settings with the `silvertrail_settings` filter. A preset turns on by its ID, and a tracker needs its tag ID. Every other script or embed from another host becomes a service with its hosts or its script handles.
 
