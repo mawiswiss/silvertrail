@@ -16,7 +16,7 @@ const AGENTS = `
 <!-- silvertrail -->
 ## Consent
 
-This site uses Silvertrail without a CMS. Every page loads \`/silvertrail/silvertrail.js\` as its first script, right after \`<script type="application/json" id="silvertrail-config">\`. A script from another site gets \`type="text/plain" data-silvertrail="<service>"\`, an embed goes into Silvertrail's placeholder, and each page carries the banner. \`npx silvertrail markup\` prints that markup. Run \`npx silvertrail check\` after every change, and fix what it reports.
+This site uses Silvertrail without a CMS. Every page loads \`/silvertrail/silvertrail.js\` as its first script, right after \`<script type="application/json" id="silvertrail-config">\`. A script from another site gets \`type="text/plain" data-silvertrail="<service>"\`, an embed goes into Silvertrail's placeholder, and each page carries the banner. \`npx silvertrail markup\` prints that markup, and https://silvertrail.marcwieland.name/docs/html/index.md is the reference. Run \`npx silvertrail check\` after every change, and fix what it reports.
 <!-- /silvertrail -->
 `;
 
