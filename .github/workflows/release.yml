@@ -8,18 +8,25 @@ permissions:
   contents: write
 
 jobs:
-  release:
-    if: ${{ !startsWith(github.ref_name, 'kirby-') && !startsWith(github.ref_name, 'web-') }}
+  versions:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
-      - name: Match the tag to the version
+      - name: Match the tag to every package's version
         run: |
           v="${GITHUB_REF_NAME#v}"
           grep -Eq "^ \* Version: +$v\$" silvertrail.php || { echo "::error::The Version header in silvertrail.php is not $v."; exit 1; }
           grep -Eq "^const SILVERTRAIL_VERSION += '$v';" silvertrail.php || { echo "::error::SILVERTRAIL_VERSION is not $v."; exit 1; }
           grep -Eq "^Stable tag: $v\$" readme.txt || { echo "::error::The Stable tag in readme.txt is not $v."; exit 1; }
+          grep -Eq "^    \"version\": \"$v\",$" kirby/composer.json || { echo "::error::The version in kirby/composer.json is not $v."; exit 1; }
+          grep -Eq "^\s\"version\": \"$v\",$" web/package.json || { echo "::error::The version in web/package.json is not $v."; exit 1; }
+
+  wordpress:
+    needs: versions
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
 
       - name: Build
         shell: bash
@@ -46,15 +53,10 @@ jobs:
           SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
 
   kirby:
-    if: ${{ startsWith(github.ref_name, 'kirby-') }}
+    needs: versions
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
-      - name: Match the tag to the version
-        run: |
-          v="${GITHUB_REF_NAME#kirby-}"
-          grep -Eq "^    \"version\": \"$v\",$" kirby/composer.json || { echo "::error::The version in kirby/composer.json is not $v."; exit 1; }
 
       - name: Build
         run: scripts/build-kirby.sh
@@ -71,10 +73,10 @@ jobs:
         if: vars.KIRBY_DEPLOY == 'true'
         env:
           KIRBY_DEPLOY_KEY: ${{ secrets.KIRBY_DEPLOY_KEY }}
-        run: scripts/publish-kirby.sh "${GITHUB_REF_NAME#kirby-}" git@github.com:mawiswiss/silvertrail-kirby.git
+        run: scripts/publish-kirby.sh "${GITHUB_REF_NAME#v}" git@github.com:mawiswiss/silvertrail-kirby.git
 
   web:
-    if: ${{ startsWith(github.ref_name, 'web-') }}
+    needs: versions
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -91,11 +93,6 @@ jobs:
         with:
           node-version: 22
           registry-url: https://registry.npmjs.org
-
-      - name: Match the tag to the version
-        run: |
-          v="${GITHUB_REF_NAME#web-}"
-          grep -Eq "^\s\"version\": \"$v\",$" web/package.json || { echo "::error::The version in web/package.json is not $v."; exit 1; }
 
       - name: Build and test
         run: |
