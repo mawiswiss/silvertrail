@@ -2,7 +2,7 @@
     "name": "mawiswiss/silvertrail-kirby",
     "description": "A consent framework for Kirby, built for developers and AI agents. It holds back every outside service until the visitor agrees and asks through a cookie banner.",
     "type": "kirby-plugin",
-    "version": "1.5.0",
+    "version": "1.5.1",
     "license": "MIT",
     "homepage": "https://silvertrail.marcwieland.name",
     "support": {
