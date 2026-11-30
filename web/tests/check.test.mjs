@@ -128,7 +128,7 @@ test('init copies the files, writes gpc.json and keeps one block in AGENTS.md', 
 	const agents = readFileSync(join(folder, 'AGENTS.md'), 'utf8');
 	assert.match(agents, /^# Site\n\nOwn notes\.\n/);
 	assert.equal(agents.match(/<!-- silvertrail -->/g).length, 1);
-	assert.match(agents, /npx silvertrail check/);
+	assert.match(agents, /npx @mawiswiss\/silvertrail check/);
 });
 
 test('the check on the shell exits with 1 on an issue and 0 when clean', { skip: !existsSync(bin) && 'Run scripts/build-web.sh first.' }, () => {

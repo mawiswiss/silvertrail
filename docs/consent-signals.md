@@ -39,7 +39,7 @@ Silvertrail answers `/.well-known/gpc.json` with `{"gpc": true}`, plus `lastUpda
 :::
 
 ::: HTML
-`npx silvertrail init` writes `.well-known/gpc.json` with `{"gpc": true, "lastUpdate": "…"}`, dated the day it ran. Tools that look for the file learn from it that the site honours the signal, so keep it in the site's root.
+`npx @mawiswiss/silvertrail init` writes `.well-known/gpc.json` with `{"gpc": true, "lastUpdate": "…"}`, dated the day it ran. Tools that look for the file learn from it that the site honours the signal, so keep it in the site's root.
 :::
 
 ::: WordPress

@@ -16,7 +16,7 @@ The [website](https://silvertrail.marcwieland.name/) shows the banner, and the [
 On any HTML page:
 
 ```bash
-npx silvertrail init
+npx @mawiswiss/silvertrail init
 ```
 
 It copies the script and the stylesheet to `silvertrail/`. Put the head block first in each page's `<head>`, with the page's services in its config:
@@ -29,20 +29,21 @@ It copies the script and the stylesheet to `silvertrail/`. Put the head block fi
 <script src="/silvertrail/silvertrail.js"></script>
 ```
 
-Each page also carries the banner, which `npx silvertrail markup banner` prints. Then check the site:
+Each page also carries the banner, which `npx @mawiswiss/silvertrail markup banner` prints. Then check the site:
 
 ```bash
-npx silvertrail check
+npx @mawiswiss/silvertrail check
 ```
 
 Or give an agent something like this:
 
 ```text
 Read https://silvertrail.marcwieland.name/docs/html/index.md and the pages it
-links. Then set up Silvertrail on this site with npx silvertrail init: turn on
-Google Tag Manager with the ID GTM-XXXXXXX, register HubSpot from
-js.hs-scripts.com as marketing, keep choices for 12 months, and run
-npx silvertrail check until it reports no issue.
+links. Then set up Silvertrail on this site with
+npx @mawiswiss/silvertrail init: turn on Google Tag Manager with the ID
+GTM-XXXXXXX, register HubSpot from js.hs-scripts.com as marketing, keep
+choices for 12 months, and run npx @mawiswiss/silvertrail check until it
+reports no issue.
 ```
 
 On another platform, the same setup goes where the platform keeps its code:

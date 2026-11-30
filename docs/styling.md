@@ -86,7 +86,7 @@ To change more than these values, add `site/silvertrail/silvertrail.css`. Silver
 :::
 
 ::: HTML
-`silvertrail/silvertrail.css` is Silvertrail's own stylesheet, so put your rules into the site's CSS after it, where a rule with the same selector wins. Leave that file as it is, because `npx silvertrail update` overwrites it.
+`silvertrail/silvertrail.css` is Silvertrail's own stylesheet, so put your rules into the site's CSS after it, where a rule with the same selector wins. Leave that file as it is, because `npx @mawiswiss/silvertrail update` overwrites it.
 :::
 
 An AI assistant writes these rules best:
@@ -106,7 +106,7 @@ An AI assistant writes these rules best:
 ::: HTML
 1. Copy the brief at the end of this page into an AI assistant, or let a coding agent read this file, and describe the look you want, or add a screenshot of the site.
 2. The assistant answers with one CSS block. Add it to the site's CSS after `silvertrail/silvertrail.css`.
-3. Check the centred banner, the box and the bar at the top and the bottom, with and without a required choice, the preferences view behind Choose, every appearance, an embed placeholder, the reopen button, a 320px wide screen and the keyboard. `npx silvertrail check` should report no new issue.
+3. Check the centred banner, the box and the bar at the top and the bottom, with and without a required choice, the preferences view behind Choose, every appearance, an embed placeholder, the reopen button, a 320px wide screen and the keyboard. `npx @mawiswiss/silvertrail check` should report no new issue.
 :::
 
 ::: WordPress

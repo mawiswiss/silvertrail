@@ -5,7 +5,7 @@ A consent framework for the web, for any HTML page, built for AI agents that wri
 ## Set up
 
 ```bash
-npx silvertrail init
+npx @mawiswiss/silvertrail init
 ```
 
 It copies `silvertrail.js`, `silvertrail.css` and `webmcp.js` to `silvertrail/`, writes `.well-known/gpc.json`, and adds a few lines to `AGENTS.md` so a coding agent keeps to the markup. Then put this first in each page's `<head>`:
@@ -18,12 +18,12 @@ It copies `silvertrail.js`, `silvertrail.css` and `webmcp.js` to `silvertrail/`,
 <script src="/silvertrail/silvertrail.js"></script>
 ```
 
-Each page also carries the banner, and each embed sits in a placeholder. `npx silvertrail markup banner` and `npx silvertrail markup embeds` print them, in German with `--lang=de`. A script from another site gets `type="text/plain" data-silvertrail="<service>"`.
+Each page also carries the banner, and each embed sits in a placeholder. `npx @mawiswiss/silvertrail markup banner` and `npx @mawiswiss/silvertrail markup embeds` print them, in German with `--lang=de`. A script from another site gets `type="text/plain" data-silvertrail="<service>"`.
 
 ## Check
 
 ```bash
-npx silvertrail check
+npx @mawiswiss/silvertrail check
 ```
 
 It lists every issue and warning in the HTML files, such as a script or font that loads before consent, a banner without a service's switch, or a mistake in the config, and exits with 1 on an issue. It reads files only and contacts nobody. `--browser` also opens the pages in the project's own Playwright, with every request to another site blocked.

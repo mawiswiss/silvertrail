@@ -32,7 +32,7 @@ The `privacy` and `imprint` options, or the Panel's Banner section, pick the two
 :::
 
 ::: HTML
-The banner's markup links the two pages, so point those links at the site's own pages, and delete the imprint link on a site without one. `npx silvertrail check` warns about a banner link to a page the site does not have.
+The banner's markup links the two pages, so point those links at the site's own pages, and delete the imprint link on a site without one. `npx @mawiswiss/silvertrail check` warns about a banner link to a page the site does not have.
 :::
 
 ## What the preferences already list
@@ -190,5 +190,5 @@ In step 3, create the pages as drafts in the Panel. In step 4, set the `privacy`
 :::
 
 ::: HTML
-In step 3, write the pages as files that nothing links yet. In step 4, point the banner's links at them once they are published, and run `npx silvertrail check`.
+In step 3, write the pages as files that nothing links yet. In step 4, point the banner's links at them once they are published, and run `npx @mawiswiss/silvertrail check`.
 :::

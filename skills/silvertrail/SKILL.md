@@ -37,7 +37,7 @@ In each, `README.md` (`index.md` online) explains how Silvertrail works and list
 
 Static HTML and simple PHP pages get Silvertrail without a build step. You write the markup a CMS would print, and the script works on it in the browser. `web/` in this skill's folder holds that markup, rendered by Silvertrail's core: `banner.en.html`, `embeds.en.html` and `reopen.en.html`, and each in German as `*.de.html`. The full reference is https://silvertrail.marcwieland.name/docs/html/index.md and the pages it links.
 
-1. Run `npx silvertrail init` in the site's folder. It copies the files to `silvertrail/`, writes `.well-known/gpc.json` and adds a few lines to `AGENTS.md`.
+1. Run `npx @mawiswiss/silvertrail init` in the site's folder. It copies the files to `silvertrail/`, writes `.well-known/gpc.json` and adds a few lines to `AGENTS.md`.
 2. Put this first in each page's `<head>`, with the page's services in the config. Nothing may run before the script, and it has no `defer` or `async`:
 
    ```html
@@ -51,7 +51,7 @@ Static HTML and simple PHP pages get Silvertrail without a build step. You write
 3. Copy the banner in the page's language before `</body>`. Keep a switch for every service in the config, delete the others and any group left empty, and copy a service's `<li>` for one of your own. YouTube, Vimeo and Google Maps are on by default, and `"vimeo": false` in `services` turns one off. Point its privacy and imprint links at the site's own pages, and delete the imprint link on a site without one.
 4. Put each embed in its placeholder, with the iframe inside the `<template>`. A preset's tag comes from its ID in the config, so delete the page's own copy of it, such as Google's gtag snippet. Any other script from another site gets `type="text/plain" data-silvertrail="<service>"`, and the service needs its `hosts` in the config.
 5. Link `#silvertrail` in the footer, or add the floating button.
-6. Run `npx silvertrail check` until it reports no issue, after every change. `npx silvertrail check --browser` also runs the Leak check in the project's Playwright, with every request to another site refused.
+6. Run `npx @mawiswiss/silvertrail check` until it reports no issue, after every change. `npx @mawiswiss/silvertrail check --browser` also runs the Leak check in the project's Playwright, with every request to another site refused.
 
 Do not load Silvertrail or anything else from a CDN: a request to another site before consent is what the check reports.
 
@@ -77,4 +77,4 @@ A host that loads without consent usually has one of these causes:
 - An embed whose host is missing from the service's `hosts`.
 - A service the site never registered: register it with its hosts.
 
-The Leak check names what runs without consent: under Settings › Silvertrail › Tools on WordPress, at `/silvertrail/leak-check` on Kirby, and with `npx silvertrail check --browser` on HTML pages.
+The Leak check names what runs without consent: under Settings › Silvertrail › Tools on WordPress, at `/silvertrail/leak-check` on Kirby, and with `npx @mawiswiss/silvertrail check --browser` on HTML pages.

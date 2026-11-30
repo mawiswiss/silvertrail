@@ -51,7 +51,7 @@ The Panel's Banner section turns it on too. The `silvertrail.reopenIcon` hook sw
 :::
 
 ::: HTML
-The button is markup from `reopen.en.html`, which `npx silvertrail markup reopen` prints, and a page without it has none. Its `data-silvertrail-reopen` attribute takes `auto`, which hides it on pages with a link to `#silvertrail`, or `always`. The class `silvertrail-reopen--left` or `silvertrail-reopen--right` picks the corner, and its icon is the SVG inside it.
+The button is markup from `reopen.en.html`, which `npx @mawiswiss/silvertrail markup reopen` prints, and a page without it has none. Its `data-silvertrail-reopen` attribute takes `auto`, which hides it on pages with a link to `#silvertrail`, or `always`. The class `silvertrail-reopen--left` or `silvertrail-reopen--right` picks the corner, and its icon is the SVG inside it.
 :::
 
 ```php WordPress

@@ -38,7 +38,7 @@ The Texts tab shows the same JSON with every key, ready to copy into the file. `
 :::
 
 ::: HTML
-The banner's texts are part of its markup, so you change them there. `npx silvertrail markup banner --lang=de` prints the German banner. The config's `texts` holds only the texts the script shows itself, such as the Trail's, keyed by language code such as `de`.
+The banner's texts are part of its markup, so you change them there. `npx @mawiswiss/silvertrail markup banner --lang=de` prints the German banner. The config's `texts` holds only the texts the script shows itself, such as the Trail's, keyed by language code such as `de`.
 :::
 
 ## Text keys

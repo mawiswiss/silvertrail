@@ -99,7 +99,7 @@ final class DocsTest extends WP_UnitTestCase {
 		$commands = self::found( "/case '([a-z]+)':/", (string) file_get_contents( self::root() . '/web/bin/silvertrail.mjs' ) );
 		$this->assertNotEmpty( $commands );
 		foreach ( $commands as $command ) {
-			$this->assertDocumented( "`npx silvertrail {$command}`", 'the command' );
+			$this->assertDocumented( "`npx @mawiswiss/silvertrail {$command}`", 'the command' );
 		}
 		preg_match( '/const OWN_KEYS = \[([^\]]+)\]/', (string) file_get_contents( self::root() . '/web/src/setup.js' ), $keys );
 		$this->assertNotEmpty( $keys );

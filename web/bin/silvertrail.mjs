@@ -16,7 +16,7 @@ const AGENTS = `
 <!-- silvertrail -->
 ## Consent
 
-This site uses Silvertrail without a CMS. Every page loads \`/silvertrail/silvertrail.js\` as its first script, right after \`<script type="application/json" id="silvertrail-config">\`. A script from another site gets \`type="text/plain" data-silvertrail="<service>"\`, an embed goes into Silvertrail's placeholder, and each page carries the banner. \`npx silvertrail markup\` prints that markup, and https://silvertrail.marcwieland.name/docs/html/index.md is the reference. Run \`npx silvertrail check\` after every change, and fix what it reports.
+This site uses Silvertrail without a CMS. Every page loads \`/silvertrail/silvertrail.js\` as its first script, right after \`<script type="application/json" id="silvertrail-config">\`. A script from another site gets \`type="text/plain" data-silvertrail="<service>"\`, an embed goes into Silvertrail's placeholder, and each page carries the banner. \`npx @mawiswiss/silvertrail markup\` prints that markup, and https://silvertrail.marcwieland.name/docs/html/index.md is the reference. Run \`npx @mawiswiss/silvertrail check\` after every change, and fix what it reports.
 <!-- /silvertrail -->
 `;
 
@@ -33,7 +33,7 @@ const args = rest.filter((arg) => !arg.startsWith('--'));
 const folder = resolve(args[0] && command !== 'markup' ? args[0] : '.');
 
 function help() {
-	console.log(`Usage: npx silvertrail <command>
+	console.log(`Usage: npx @mawiswiss/silvertrail <command>
 
   check [folder]        Lists what is wrong or loads before consent in every HTML file.
                         --browser also opens the pages with the project's Playwright.
@@ -70,7 +70,7 @@ function init(target) {
 		writeFileSync(file, without.trimEnd() + (without.trim() === '' ? '' : '\n') + AGENTS);
 		console.log('Added the Silvertrail lines to AGENTS.md.');
 	}
-	console.log('Next: add the head block to each page (npx silvertrail markup head), then run npx silvertrail check.');
+	console.log('Next: add the head block to each page (npx @mawiswiss/silvertrail markup head), then run npx @mawiswiss/silvertrail check.');
 	console.log(data.license);
 }
 

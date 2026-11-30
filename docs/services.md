@@ -137,7 +137,7 @@ add_action( 'silvertrail_register', function () {
 A tracker preset prints the provider's official tag, held back until consent, so the page needs no copy of its own, such as Google's gtag snippet.
 
 ::: HTML
-`npx silvertrail check` names such a copy and the config line that replaces it.
+`npx @mawiswiss/silvertrail check` names such a copy and the config line that replaces it.
 :::
 
 To remove a service, even one turned on elsewhere:
@@ -293,7 +293,7 @@ Each triggers a `_doing_it_wrong` notice, and `wp silvertrail validate` lists th
 :::
 
 ::: HTML
-`npx silvertrail check` lists them.
+`npx @mawiswiss/silvertrail check` lists them.
 :::
 
 ## Gate a script
@@ -441,7 +441,7 @@ A grant counts like "Always allow": it is recorded with the source `embed`, and 
 ::: HTML
 ## The markup on an HTML page
 
-An HTML page has no server to print the banner and the placeholders, so the page carries the markup WordPress and Kirby print, and Silvertrail's script works on it. An agent usually writes it, and `npx silvertrail check` tells it what is wrong. A PHP page is HTML in the end, so it works the same way.
+An HTML page has no server to print the banner and the placeholders, so the page carries the markup WordPress and Kirby print, and Silvertrail's script works on it. An agent usually writes it, and `npx @mawiswiss/silvertrail check` tells it what is wrong. A PHP page is HTML in the end, so it works the same way.
 
 | For | The page has |
 | --- | --- |
@@ -452,7 +452,7 @@ An HTML page has no server to print the banner and the placeholders, so the page
 | The link to the preferences | `<a href="#silvertrail">Privacy settings</a>`, or the floating button from `reopen.en.html`. |
 | Colours | The custom properties from [Style the banner](styling.md) in the site's CSS, and `data-silvertrail-appearance` on the banner and the placeholders. |
 
-`npx silvertrail markup banner`, `embeds`, `reopen` and `head` print each part, and `--lang=de` prints it in German. The same files are in `reference/` of `silvertrail-web.zip`, and in the Silvertrail skill, which coding agents install with `npx skills add mawiswiss/silvertrail`. Keep every `data-silvertrail-*` attribute, because the script finds the parts through them. The banner's markup is yours, so a change to the shared templates reaches a page only when its markup is copied again, and the check names what is missing.
+`npx @mawiswiss/silvertrail markup banner`, `embeds`, `reopen` and `head` print each part, and `--lang=de` prints it in German. The same files are in `reference/` of `silvertrail-web.zip`, and in the Silvertrail skill, which coding agents install with `npx skills add mawiswiss/silvertrail`. Keep every `data-silvertrail-*` attribute, because the script finds the parts through them. The banner's markup is yours, so a change to the shared templates reaches a page only when its markup is copied again, and the check names what is missing.
 
 Without the check, open the page, open the preferences and read the list under Loaded on this page, the Trail. It names every other site the page loaded from.
 :::

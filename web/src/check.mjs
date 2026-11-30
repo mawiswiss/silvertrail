@@ -124,10 +124,10 @@ export function checkPage(html, setup, { own = '', exists = null } = {}) {
 	const configTag = scripts.find((script) => script.attributes.id === 'silvertrail-config');
 	const main = scripts.find((script) => /(^|\/)silvertrail(\.min)?\.js(\?|#|$)/.test(script.attributes.src ?? ''));
 	if (!main) {
-		issues.push('The page does not load silvertrail.js. Add the head block from the skill, or run npx silvertrail markup head.');
+		issues.push('The page does not load silvertrail.js. Add the head block from the skill, or run npx @mawiswiss/silvertrail markup head.');
 	} else {
 		if (exists && !exists(main.attributes.src)) {
-			issues.push(`${main.attributes.src} is not in the site. Run npx silvertrail init, or fix the path.`);
+			issues.push(`${main.attributes.src} is not in the site. Run npx @mawiswiss/silvertrail init, or fix the path.`);
 		}
 		if ('defer' in main.attributes || 'async' in main.attributes || main.attributes.type === 'module') {
 			issues.push('The silvertrail.js tag has defer, async or type="module". Remove them, so it runs before every other script.');
@@ -195,7 +195,7 @@ export function checkPage(html, setup, { own = '', exists = null } = {}) {
 			} else if (name === 'iframe') {
 				issues.push(
 					id
-						? `<iframe> loads ${named} before consent. Put it inside the <template> of the ${id} placeholder from embeds.${result.language}.html, or npx silvertrail markup embeds.`
+						? `<iframe> loads ${named} before consent. Put it inside the <template> of the ${id} placeholder from embeds.${result.language}.html, or npx @mawiswiss/silvertrail markup embeds.`
 						: `<iframe> loads ${host} before consent. Add a service for it to the config with "hosts": ["${host}"] and the group "external-media", then put it in a placeholder like the one in embeds.${result.language}.html.`,
 				);
 			} else {
@@ -247,7 +247,7 @@ function banner(html, result, issues, warnings, exists) {
 	const start = html.search(/<dialog\b[^>]*id=["']silvertrail-banner["']/i);
 	if (start === -1) {
 		if (payload.needsBanner) {
-			issues.push(`The page has no banner, so nobody can agree. Add the <dialog id="silvertrail-banner"> from banner.${result.language}.html before </body>, or npx silvertrail markup banner.`);
+			issues.push(`The page has no banner, so nobody can agree. Add the <dialog id="silvertrail-banner"> from banner.${result.language}.html before </body>, or npx @mawiswiss/silvertrail markup banner.`);
 		}
 		return;
 	}
