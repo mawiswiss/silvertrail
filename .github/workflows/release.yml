@@ -108,6 +108,12 @@ jobs:
 
       - name: Publish to npm
         if: vars.WEB_DEPLOY == 'true'
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: npm publish ./build/silvertrail-web --provenance --access public
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          name=$(node -p "require('./build/silvertrail-web/package.json').name")
+          if [ "$(npm view "$name@$v" version 2>/dev/null)" = "$v" ]; then
+            echo "$name $v is already on npm."
+            exit 0
+          fi
+          npm install --global npm@11
+          npm publish ./build/silvertrail-web --provenance --access public
