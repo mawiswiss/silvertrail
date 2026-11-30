@@ -78,6 +78,8 @@
 			padding: 0 1rem;
 		}
 
+		.bleed { padding-inline: clamp(1rem, 3vw, 2.5rem); }
+
 		.skip {
 			position: absolute;
 			inset-inline-start: 1rem;
@@ -569,7 +571,7 @@
 	<a class="skip" href="#content">Skip to content</a>
 	<header class="site-header">
 		<div class="site-header__bar">
-			<nav class="wrap topbar" aria-label="Main">
+			<nav class="bleed topbar" aria-label="Main">
 				<div class="topbar__brand">
 					<a class="wordmark" href="/"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="7" fill="#d9dbd5"/><rect x="4" y="13" width="11" height="6" rx="3" fill="#22241f"/><rect x="17" y="13" width="11" height="6" rx="3" fill="#22241f"/></svg><span>Silvertrail</span></a>
 					<span class="platform-chip">

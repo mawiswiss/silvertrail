@@ -73,10 +73,12 @@
 		}
 
 		.wrap {
-			max-width: 68rem;
+			max-width: 76rem;
 			margin: 0 auto;
 			padding: 0 1rem;
 		}
+
+		.bleed { padding-inline: clamp(1rem, 3vw, 2.5rem); }
 
 		section {
 			padding: 6rem 0;
@@ -266,10 +268,10 @@
 
 		.hero__grid .cta { margin-top: 1.5rem; }
 
-		@media (min-width: 60rem) {
+		@media (min-width: 72rem) {
 			.hero__grid {
 				display: grid;
-				grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+				grid-template-columns: minmax(32rem, 1fr) minmax(0, 1.1fr);
 				align-items: center;
 				gap: 4rem;
 			}
@@ -278,7 +280,11 @@
 
 			.hero__grid .lead { margin-top: 2rem; }
 
-			.hero__grid .demo { margin-top: 0; }
+			.hero__grid .demo {
+				justify-self: end;
+				width: 100%;
+				margin-top: 0;
+			}
 		}
 
 		@media (max-width: 30rem) {
@@ -288,7 +294,10 @@
 
 		/* The preview: a page behind the dialog */
 
-		.demo { margin-top: 4rem; }
+		.demo {
+			max-width: 44rem;
+			margin-top: 4rem;
+		}
 
 		@media (min-width: 60rem) {
 			.demo { margin-top: 5.5rem; }
@@ -951,7 +960,7 @@
 <body>
 	<header class="site-header">
 		<div class="site-header__bar">
-			<nav class="wrap topbar" aria-label="Main">
+			<nav class="bleed topbar" aria-label="Main">
 				<a class="wordmark" href="/"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="7" fill="#d9dbd5"/><rect x="4" y="13" width="11" height="6" rx="3" fill="#22241f"/><rect x="17" y="13" width="11" height="6" rx="3" fill="#22241f"/></svg><span>Silvertrail</span></a>
 				<div class="topbar__links">
 					<a href="/#how">How it works</a>
@@ -966,7 +975,7 @@
 
 	<main>
 		<div class="hero">
-			<div class="wrap hero__grid">
+			<div class="bleed hero__grid">
 				<div class="hero__text">
 					<h1>Consent framework for the&nbsp;<em>web.</em></h1>
 
