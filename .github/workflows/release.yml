@@ -40,8 +40,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          (cd build && zip -qr ../silvertrail.zip silvertrail)
-          gh release upload "$GITHUB_REF_NAME" silvertrail.zip --clobber
+          (cd build && zip -qr ../silvertrail-wordpress.zip silvertrail)
+          gh release upload "$GITHUB_REF_NAME" silvertrail-wordpress.zip --clobber
 
       - name: Deploy to WordPress.org
         if: vars.WPORG_DEPLOY == 'true'
