@@ -5,6 +5,11 @@
     "version": "1.5.0",
     "license": "MIT",
     "homepage": "https://silvertrail.marcwieland.name",
+    "support": {
+        "issues": "https://github.com/mawiswiss/silvertrail/issues",
+        "source": "https://github.com/mawiswiss/silvertrail/tree/main/kirby",
+        "docs": "https://silvertrail.marcwieland.name/docs/?platform=kirby"
+    },
     "keywords": ["kirby", "kirby-plugin", "consent", "cookie banner", "consent mode", "global privacy control"],
     "authors": [
         {
