@@ -93,6 +93,7 @@ function platformTabs(tokens, marked, file) {
 			index++;
 		}
 		index--;
+		blocks.sort((a, b) => PLATFORMS.indexOf(platformOf(a)) - PLATFORMS.indexOf(platformOf(b)));
 		const names = blocks.map(platformOf);
 		if (new Set(names).size !== names.length) {
 			throw new Error(`${file} shows ${names.join(', ')} in one set of tabs. Each platform comes once.`);

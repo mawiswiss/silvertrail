@@ -562,7 +562,7 @@
 					platform = localStorage.getItem('silvertrail-platform');
 				}
 			} catch {}
-			document.documentElement.dataset.platform = ['wordpress', 'kirby', 'html'].includes(platform) ? platform : 'wordpress';
+			document.documentElement.dataset.platform = ['html', 'wordpress', 'kirby'].includes(platform) ? platform : 'html';
 		})();
 	</script>
 	<script src="/header.js" defer></script>
@@ -575,11 +575,11 @@
 				<div class="topbar__brand">
 					<a class="wordmark" href="/"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="7" fill="#d9dbd5"/><rect x="4" y="13" width="11" height="6" rx="3" fill="#22241f"/><rect x="17" y="13" width="11" height="6" rx="3" fill="#22241f"/></svg><span>Silvertrail</span></a>
 					<span class="platform-chip">
-						<span class="platform-chip__text" aria-hidden="true">for WordPress</span>
+						<span class="platform-chip__text" aria-hidden="true">for HTML</span>
 						<select aria-label="Show the docs for">
+							<option value="html">for HTML</option>
 							<option value="wordpress">for WordPress</option>
 							<option value="kirby">for Kirby</option>
-							<option value="html">for HTML</option>
 						</select>
 					</span>
 				</div>

@@ -3,7 +3,7 @@ import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export const PLATFORMS = ['WordPress', 'Kirby', 'HTML'];
+export const PLATFORMS = ['HTML', 'WordPress', 'Kirby'];
 export const SITE = 'https://silvertrail.marcwieland.name';
 
 function check(names, where) {
