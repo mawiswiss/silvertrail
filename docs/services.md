@@ -452,7 +452,7 @@ An HTML page has no server to print the banner and the placeholders, so the page
 | The link to the preferences | `<a href="#silvertrail">Privacy settings</a>`, or the floating button from `reopen.en.html`. |
 | Colours | The custom properties from [Style the banner](styling.md) in the site's CSS, and `data-silvertrail-appearance` on the banner and the placeholders. |
 
-`npx @mawiswiss/silvertrail markup banner`, `embeds`, `reopen` and `head` print each part, and `--lang=de` prints it in German. The same files are in `reference/` of `silvertrail-web.zip`, and in the Silvertrail skill, which coding agents install with `npx skills add mawiswiss/silvertrail`. Keep every `data-silvertrail-*` attribute, because the script finds the parts through them. The banner's markup is yours, so a change to the shared templates reaches a page only when its markup is copied again, and the check names what is missing.
+`npx @mawiswiss/silvertrail markup banner`, `embeds`, `reopen` and `head` print each part, and `--lang=de` prints it in German. The same files are in `reference/` of `silvertrail-web.zip`, and as Markdown in the Silvertrail skill, which coding agents install with `npx skills add mawiswiss/silvertrail`. Keep every `data-silvertrail-*` attribute, because the script finds the parts through them. The banner's markup is yours, so a change to the shared templates reaches a page only when its markup is copied again, and the check names what is missing.
 
 Without the check, open the page, open the preferences and read the list under Loaded on this page, the Trail. It names every other site the page loaded from.
 :::

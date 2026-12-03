@@ -21,7 +21,7 @@ mkdir -p "$out/bin" "$out/lib" "$out/reference" "$out/testing" "$out/assets"
 cp assets/silvertrail.css assets/webmcp.js build/web/silvertrail.schema.json "$out/"
 cp web/bin/silvertrail.mjs "$out/bin/"
 cp web/src/setup.js web/src/load.mjs web/src/check.mjs build/web/data.json "$out/lib/"
-cp skills/silvertrail/web/*.html "$out/reference/"
+php scripts/build-web-reference.php "$out/reference" --html > /dev/null
 cp testing/expect-no-leaks.mjs "$out/testing/"
 cp assets/scan-findings.js "$out/assets/"
 cp web/package.json web/README.md web/LICENSE "$out/"

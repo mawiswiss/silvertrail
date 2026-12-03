@@ -82,8 +82,8 @@ test('a banner link to a page the site lacks is a warning, and /page finds page.
 
 for (const lang of ['en', 'de']) {
 	test(`core's reference banner and placeholders pass the check in ${lang}`, () => {
-		const banner = readFileSync(path(`skills/silvertrail/web/banner.${lang}.html`), 'utf8');
-		const embeds = readFileSync(path(`skills/silvertrail/web/embeds.${lang}.html`), 'utf8');
+		const banner = readFileSync(path(`build/silvertrail-web/reference/banner.${lang}.html`), 'utf8');
+		const embeds = readFileSync(path(`build/silvertrail-web/reference/embeds.${lang}.html`), 'utf8');
 		const services = {};
 		for (const [id, preset] of Object.entries(data.presets)) {
 			services[id] = preset.tagId ? { tag_id: preset.tagId.example } : {};

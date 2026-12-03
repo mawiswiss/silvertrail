@@ -43,7 +43,7 @@ In each, `README.md` (`index.md` online) explains how Silvertrail works and list
 
 ## A site without a CMS
 
-Static HTML and simple PHP pages get Silvertrail without a build step. You write the markup a CMS would print, and the script works on it in the browser. `web/` in this skill's folder holds that markup, rendered by Silvertrail's core: `banner.en.html`, `embeds.en.html` and `reopen.en.html`, and each in German as `*.de.html`. The full reference is https://silvertrail.marcwieland.name/docs/html/index.md and the pages it links.
+Static HTML and simple PHP pages get Silvertrail without a build step. You write the markup a CMS would print, and the script works on it in the browser. `web/` in this skill's folder holds that markup, rendered by Silvertrail's core: `banner.en.md`, `embeds.en.md` and `reopen.en.md`, and each in German as `*.de.md`. Each file has a note on what to keep, and the markup to copy in its `html` block. The full reference is https://silvertrail.marcwieland.name/docs/html/index.md and the pages it links.
 
 1. Run `npx @mawiswiss/silvertrail init` in the site's folder. It copies the files to `silvertrail/`, writes `.well-known/gpc.json` and adds a few lines to `AGENTS.md`. Without Node, download `silvertrail-web.zip` from the latest release at https://github.com/mawiswiss/silvertrail/releases/latest, copy `silvertrail.js`, `silvertrail.css` and `webmcp.js` from its `silvertrail-web/` folder into the site's `silvertrail/` folder, and write `.well-known/gpc.json` as `{ "gpc": true, "lastUpdate": "<today as YYYY-MM-DD>" }`.
 2. Put this first in each page's `<head>`, with the page's services in the config. Nothing may run before the script, and it has no `defer` or `async`:

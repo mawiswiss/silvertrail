@@ -8,6 +8,7 @@ const LINKS = ['stylesheet', 'preload', 'modulepreload', 'prefetch', 'preconnect
 const SCRIPT_TYPES = ['', 'text/javascript', 'application/javascript', 'module'];
 const ACTIONS = ['accept-all', 'reject-all', 'preferences', 'save', 'close'];
 const SKIP = new Set(['node_modules', '.git', 'vendor']);
+const markupCommand = (part, language) => `npx @mawiswiss/silvertrail markup ${part}${language === 'en' ? '' : ` --lang=${language}`}`;
 
 const decode = (value) =>
 	value
@@ -195,8 +196,8 @@ export function checkPage(html, setup, { own = '', exists = null } = {}) {
 			} else if (name === 'iframe') {
 				issues.push(
 					id
-						? `<iframe> loads ${named} before consent. Put it inside the <template> of the ${id} placeholder from embeds.${result.language}.html, or npx @mawiswiss/silvertrail markup embeds.`
-						: `<iframe> loads ${host} before consent. Add a service for it to the config with "hosts": ["${host}"] and the group "external-media", then put it in a placeholder like the one in embeds.${result.language}.html.`,
+						? `<iframe> loads ${named} before consent. Put it inside the <template> of the ${id} placeholder that ${markupCommand('embeds', result.language)} prints.`
+						: `<iframe> loads ${host} before consent. Add a service for it to the config with "hosts": ["${host}"] and the group "external-media", then put it in a placeholder like the ones ${markupCommand('embeds', result.language)} prints.`,
 				);
 			} else {
 				issues.push(`<${name}> loads ${named} before consent. Serve the file from this site instead.`);
@@ -234,7 +235,7 @@ export function checkPage(html, setup, { own = '', exists = null } = {}) {
 
 	const links = /href=["'][^"']*#silvertrail["']|data-silvertrail-open/i.test(html);
 	if (!links) {
-		warnings.push('Nothing on the page opens the privacy settings. Add <a href="#silvertrail">…</a>, or the floating button from reopen.' + result.language + '.html.');
+		warnings.push(`Nothing on the page opens the privacy settings. Add <a href="#silvertrail">…</a>, or the floating button that ${markupCommand('reopen', result.language)} prints.`);
 	}
 	if (!raw.privacy) {
 		warnings.push('The config names no privacy page. Set "privacy" to its URL, so the banner and Silvertrail\'s own service link to it.');
@@ -247,7 +248,7 @@ function banner(html, result, issues, warnings, exists) {
 	const start = html.search(/<dialog\b[^>]*id=["']silvertrail-banner["']/i);
 	if (start === -1) {
 		if (payload.needsBanner) {
-			issues.push(`The page has no banner, so nobody can agree. Add the <dialog id="silvertrail-banner"> from banner.${result.language}.html before </body>, or npx @mawiswiss/silvertrail markup banner.`);
+			issues.push(`The page has no banner, so nobody can agree. Add the <dialog id="silvertrail-banner"> that ${markupCommand('banner', result.language)} prints before </body>.`);
 		}
 		return;
 	}
@@ -263,7 +264,7 @@ function banner(html, result, issues, warnings, exists) {
 	}
 	for (const action of ACTIONS) {
 		if (!markup.includes(`data-silvertrail-action="${action}"`)) {
-			issues.push(`The banner has no button with data-silvertrail-action="${action}". Copy it from banner.${result.language}.html.`);
+			issues.push(`The banner has no button with data-silvertrail-action="${action}". Copy it from the banner that ${markupCommand('banner', result.language)} prints.`);
 		}
 	}
 	if (!/data-silvertrail-view=["']preferences["']/.test(markup)) {
@@ -274,7 +275,7 @@ function banner(html, result, issues, warnings, exists) {
 	const listed = new Map(switches.map((input) => [input.attributes.value, input.attributes['data-group']]));
 	for (const [id, service] of Object.entries(config.services)) {
 		if (!listed.has(id)) {
-			issues.push(`The banner has no switch for ${service.name} ("${id}"). Copy its <li> from banner.${result.language}.html, or one like it for a service of your own.`);
+			issues.push(`The banner has no switch for ${service.name} ("${id}"). Copy its <li> from the banner that ${markupCommand('banner', result.language)} prints, or one like it for a service of your own.`);
 		} else if (listed.get(id) !== service.group) {
 			issues.push(`The switch for "${id}" has data-group="${listed.get(id)}", but the service is in "${service.group}".`);
 		}
@@ -287,7 +288,7 @@ function banner(html, result, issues, warnings, exists) {
 	const groups = new Set(tags(markup, 'input').map((input) => input.attributes['data-silvertrail-group']).filter(Boolean));
 	for (const id of new Set(Object.values(config.services).map((service) => service.group))) {
 		if (!groups.has(id)) {
-			issues.push(`The banner has no group switch for "${id}". Copy that group's <li> from banner.${result.language}.html.`);
+			issues.push(`The banner has no group switch for "${id}". Copy that group's <li> from the banner that ${markupCommand('banner', result.language)} prints.`);
 		}
 	}
 	for (const id of groups) {

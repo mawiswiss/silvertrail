@@ -1,5 +1,6 @@
-<!-- Silvertrail's embed placeholders, rendered by core from templates/embed.php. The iframe goes inside the <template> unchanged, with its own src, size and title. -->
+Silvertrail's embed placeholders, rendered by core from `templates/embed.php`. The iframe goes inside the `<template>` unchanged, with its own src, size and title.
 
+```html
 <!-- youtube -->
 <div style="--silvertrail-embed-width:560px;--silvertrail-embed-height:315px;--silvertrail-embed-ratio:auto" class="silvertrail-embed" data-silvertrail-embed="youtube" data-silvertrail-appearance="light">
 	<div class="silvertrail-embed__inner">
@@ -37,5 +38,4 @@
 			</div>
 	<template><iframe data-silvertrail-wrapped src="https://maps.google.com/maps?q=PLACE&amp;output=embed" width="600" height="400" title="Map of PLACE" loading="lazy"></iframe></template>
 </div>
-
-
+```

@@ -1,4 +1,6 @@
-<!-- Silvertrail's banner, rendered by core from templates/banner.php with every preset and one service of your own, HubSpot. Keep the services the page's config has, delete the others and any group left empty, and copy a service's <li> for one of your own. Point the privacy and imprint links at the site's own pages, and delete the imprint link on a site without one. Keep every data-silvertrail-* attribute. -->
+Silvertrail's banner, rendered by core from `templates/banner.php` with every preset and one service of your own, HubSpot. Keep the services the page's config has, delete the others and any group left empty, and copy a service's `<li>` for one of your own. Point the privacy and imprint links at the site's own pages, and delete the imprint link on a site without one. Keep every `data-silvertrail-*` attribute.
+
+```html
 <dialog
 	id="silvertrail-banner"
 	class="silvertrail silvertrail--modal"
@@ -315,3 +317,4 @@
 		<span aria-hidden="true">&times;</span>
 	</button>
 </dialog>
+```
