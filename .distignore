@@ -26,6 +26,7 @@
 /.env*
 /scripts
 /.wordpress-org
+/.getkirby
 /.mwgrc
 /.wp-env.override.json
 /core/tests
