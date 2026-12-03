@@ -1,8 +1,8 @@
 # Silvertrail documentation
 
-Silvertrail is a consent framework for the web. It is the one place where a site handles everything it loads from other servers: it knows each service, holds it back until the visitor agrees and passes the choice on to Google, to other code on the site and to the site's own scripts. For now a cookie banner asks visitors, and it steps aside wherever the browser or an agent answers instead. It runs on WordPress, on Kirby and on any HTML page, with the same rules, script and banner. This is the complete reference for developers and their agents. The same pages are in the WordPress plugin's folder under `docs/` and on https://silvertrail.marcwieland.name/docs/, where https://silvertrail.marcwieland.name/llms.txt lists them as Markdown for agents.
+Silvertrail holds back everything a site loads from other servers until the visitor agrees, and passes the choice on to Google and to the site's own code. It runs on any HTML page, on WordPress and on Kirby, with the same rules, script and banner.
 
-Where the platforms differ, these pages say so, and WordPress is the reference, so every name of a setting, service, group or text is the one WordPress uses. The website shows the platform you pick. For agents, each platform has a Markdown copy with only its parts, which https://silvertrail.marcwieland.name/llms.txt lists, and the Kirby plugin ships its copy in its `docs/` folder. In the shared pages, which the WordPress plugin ships in its `docs/` folder, code is labelled with its platform, as in `php Kirby`, and text for some platforms only sits between a `::: Kirby` line and a `:::` line.
+These pages are the complete reference for developers and their agents, and WordPress's names are the names on every platform. The website shows the platform you pick, and https://silvertrail.marcwieland.name/llms.txt lists a Markdown copy for each. In the pages themselves, code is labelled with its platform, as in `php Kirby`, and text for some platforms sits between a `::: Kirby` line and a `:::` line.
 
 ## Install
 
