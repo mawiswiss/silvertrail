@@ -333,7 +333,13 @@
 			background: #f7f8f3;
 			color: var(--olive);
 			font-size: 0.8125rem;
+			text-decoration: none;
+			white-space: nowrap;
+			overflow: hidden;
+			text-overflow: ellipsis;
 		}
+
+		.browser__url:hover { text-decoration: underline; }
 
 		.browser__tag {
 			margin-left: auto;
@@ -343,121 +349,11 @@
 		}
 
 		.page {
-			position: relative;
-			display: grid;
-			place-items: center;
-			min-height: 27rem;
-			padding: 1.5rem;
-		}
-
-		.skeleton {
-			position: absolute;
-			inset: 1.5rem;
-			display: grid;
-			grid-template-rows: 1rem 1fr auto;
-			gap: 1.5rem;
-		}
-
-		.skeleton > div { background: #dde3d0; }
-
-		.skeleton .skeleton__nav {
-			display: flex;
-			justify-content: space-between;
-			background: none;
-		}
-
-		.skeleton__nav span {
-			width: 6rem;
-			background: #d3dac4;
-		}
-
-		.skeleton__nav span:last-child { width: 10rem; }
-
-		.skeleton .skeleton__lines {
-			display: grid;
-			gap: 0.625rem;
-			background: none;
-		}
-
-		.skeleton__lines span {
-			height: 0.75rem;
-			background: #dde3d0;
-		}
-
-		.skeleton__lines span:last-child { width: 60%; }
-
-		.backdrop {
-			position: absolute;
-			inset: 0;
-			background: rgb(31 37 27 / 0.45);
-		}
-
-		.dialog {
-			position: relative;
-			width: min(27rem, 100%);
-			padding: 1.75rem;
-			background: var(--sage);
-			color: var(--olive);
-			box-shadow: 0 1rem 3rem rgb(0 0 0 / 0.25);
-		}
-
-		.dialog strong {
 			display: block;
-			margin-bottom: 0.5rem;
-			color: var(--dark);
-			font-size: 1.25rem;
-			font-weight: 600;
-		}
-
-		.dialog p { margin-bottom: 1.5rem; }
-
-		.dialog__buttons {
-			display: grid;
-			grid-template-columns: 1fr 1fr;
-			gap: 0.5rem;
-		}
-
-		.dialog__button {
-			padding: 0.875rem 0.5rem;
+			width: 100%;
+			height: 27rem;
 			border: 0;
-			background: var(--olive);
-			color: var(--pale);
-			font: inherit;
-			font-weight: 400;
-			cursor: pointer;
 		}
-
-		.dialog__button:hover { background: var(--dark); }
-
-		.dialog__choose {
-			margin-top: 1rem;
-			text-align: center;
-			font-size: 0.875rem;
-			text-decoration: underline;
-			text-underline-offset: 0.2em;
-		}
-
-		.reopen {
-			position: absolute;
-			left: 1rem;
-			bottom: 1rem;
-			display: none;
-			place-items: center;
-			width: 3rem;
-			height: 3rem;
-			padding: 0;
-			border: 0;
-			border-radius: 50%;
-			background: var(--olive);
-			color: var(--pale);
-			box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.2);
-			cursor: pointer;
-		}
-
-		.demo[data-choice] .backdrop,
-		.demo[data-choice] .dialog { display: none; }
-
-		.demo[data-choice] .reopen { display: grid; }
 
 		.demo__status {
 			margin-top: 1.25rem;
@@ -1008,33 +904,14 @@
 
 					<div class="demo" id="demo">
 						<div class="browser">
-							<div class="browser__bar" aria-hidden="true">
+							<div class="browser__bar">
 								<i></i><i></i><i></i>
-								<span class="browser__url">example.com</span>
+								<a class="browser__url" href="/demo/">silvertrail.marcwieland.name/demo</a>
 								<span class="browser__tag">Preview</span>
 							</div>
-							<div class="page">
-								<div class="skeleton" aria-hidden="true">
-									<div class="skeleton__nav"><span></span><span></span></div>
-									<div></div>
-									<div class="skeleton__lines"><span></span><span></span><span></span></div>
-								</div>
-								<div class="backdrop"></div>
-								<div class="dialog" role="group" aria-label="Preview of the cookie banner">
-									<strong>Privacy settings</strong>
-									<p>We use cookies and similar technologies. Some are needed for this site to work. Everything else only runs if you agree.</p>
-									<div class="dialog__buttons">
-										<button type="button" class="dialog__button" data-choice="all">Accept all</button>
-										<button type="button" class="dialog__button" data-choice="essential">Only essential</button>
-									</div>
-									<div class="dialog__choose" aria-hidden="true">Choose</div>
-								</div>
-								<button type="button" class="reopen" aria-label="Show the banner again" data-choice="">
-									<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-4.6-4.2A4 4 0 0 1 12 2Zm-3.5 6a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Zm7 6a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Zm-6 2a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z"/></svg>
-								</button>
-							</div>
+							<iframe class="page" src="/demo/" title="Preview of the cookie banner"></iframe>
 						</div>
-						<p class="demo__status" aria-live="polite">A demonstration of the banner in its default look.</p>
+						<p class="demo__status" aria-live="polite">The real banner, running on a page of its own. Its services load nothing, so try any choice.</p>
 					</div>
 			</div>
 		</div>
@@ -1313,29 +1190,39 @@ Silvertrail found no issue in 4 pages.</code></pre>
 	</footer>
 
 	<script>
-		const demo = document.getElementById('demo');
-		const status = demo.querySelector('.demo__status');
-		const messages = {
-			'': status.innerHTML,
-			all: '<b>Accept all.</b> On a real site, the trackers load now. The button in the corner opens the banner again.',
-			essential: '<b>Only essential.</b> On a real site, Google, Meta and YouTube stay blocked. The button in the corner opens the banner again.',
-		};
-
-		demo.addEventListener('click', (event) => {
-			const button = event.target.closest('button[data-choice]');
-			if (!button) {
+		const frame = document.querySelector('#demo iframe');
+		const status = document.querySelector('.demo__status');
+		const describe = () => {
+			const { silvertrail, silvertrailConfig: config } = frame.contentWindow;
+			if (!silvertrail?.decided()) {
 				return;
 			}
-			const choice = button.dataset.choice;
-			status.innerHTML = messages[choice];
-			if (choice) {
-				demo.dataset.choice = choice;
-				demo.querySelector('.reopen').focus();
-			} else {
-				delete demo.dataset.choice;
-				demo.querySelector('.dialog__button').focus();
+			const ids = [...frame.contentDocument.querySelectorAll('[data-silvertrail-service]:not([disabled])')].map((input) => input.value);
+			const names = (allowed) => ids.filter((id) => silvertrail.has(id) === allowed).map((id) => config.services[id].name);
+			const [on, off] = [names(true), names(false)];
+			const list = (items) => new Intl.ListFormat('en-GB').format(items);
+			const gpc = frame.contentWindow.navigator.globalPrivacyControl === true && on.length === 0;
+			const result = [
+				gpc && 'Your browser sends Global Privacy Control, so the banner stayed away.',
+				on.length && `<b>Allowed:</b> ${list(on)}.`,
+				off.length && `<b>Held back:</b> ${list(off)}.`,
+			]
+				.filter(Boolean)
+				.join(' ');
+			status.innerHTML = `${result}<br>To change your choice, click the button in the bottom left corner of the preview.`;
+		};
+		const watch = () => {
+			// The banner's autofocus pulls the visitor's focus into the frame in Chrome.
+			if (document.activeElement === frame) {
+				frame.blur();
 			}
-		});
+			describe();
+			frame.contentWindow.addEventListener('silvertrail:change', describe);
+		};
+		if (frame.contentWindow.silvertrail && frame.contentDocument.readyState === 'complete') {
+			watch();
+		}
+		frame.addEventListener('load', watch);
 
 		for (const tabs of document.querySelectorAll('[data-tabs]')) {
 			tabs.addEventListener('click', (event) => {

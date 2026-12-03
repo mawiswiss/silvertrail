@@ -7,7 +7,7 @@
 		"env": "wp-env",
 		"test:php": "wp-env run tests-cli --env-cwd=wp-content/plugins/silvertrail vendor/bin/phpunit",
 		"test:e2e": "playwright test",
-		"docs": "node scripts/build-docs.mjs",
+		"docs": "scripts/build-web.sh && mkdir -p site/silvertrail && cp build/silvertrail-web/silvertrail.js build/silvertrail-web/silvertrail.css build/silvertrail-web/webmcp.js site/silvertrail/ && node scripts/build-docs.mjs",
 		"test:web": "scripts/build-web.sh && node --test web/tests/*.test.mjs"
 	},
 	"devDependencies": {

@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<!-- Services of its own stand in for the Google Analytics and Meta Pixel presets, so no choice loads their tags. -->
+	<link rel="stylesheet" href="/silvertrail/silvertrail.css">
+	<script type="application/json" id="silvertrail-config">
+	{
+		"services": {
+			"analytics": {
+				"group": "statistics",
+				"name": "Google Analytics",
+				"provider": "Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland",
+				"purpose": "Measures how visitors use this site.",
+				"privacy_url": "https://business.safety.google/privacy/"
+			},
+			"pixel": {
+				"group": "marketing",
+				"name": "Meta Pixel",
+				"provider": "Meta Platforms Ireland Limited, Merrion Road, Dublin 4, D04 X2K5, Ireland",
+				"purpose": "Measures conversions and builds audiences for Facebook and Instagram ads.",
+				"privacy_url": "https://www.facebook.com/privacy/policy/"
+			},
+			"vimeo": false,
+			"google-maps": false
+		},
+		"privacy": "https://marcwieland.name/privacy-policy/",
+		"layout": "modal",
+		"path": "/demo"
+	}
+	</script>
+	<script src="/silvertrail/silvertrail.js"></script>
+	<meta name="robots" content="noindex">
+	<title>Silvertrail preview</title>
+	<style>
+		@font-face {
+			font-family: Manrope;
+			src: url("/fonts/manrope.woff2") format("woff2");
+			font-weight: 200 800;
+			font-display: swap;
+		}
+
+		html {
+			height: 100%;
+			background: #eef1e6;
+			font-family: Manrope, system-ui, sans-serif;
+		}
+
+		body {
+			display: grid;
+			grid-template-rows: 1rem 1fr auto;
+			gap: 1.5rem;
+			box-sizing: border-box;
+			height: 100%;
+			margin: 0;
+			padding: 1.5rem;
+		}
+
+		.nav {
+			display: flex;
+			justify-content: space-between;
+		}
+
+		.nav span { width: 6rem; background: #d3dac4; }
+		.nav span:last-child { width: 10rem; }
+		.block { background: #dde3d0; }
+		.lines { display: grid; gap: 0.625rem; }
+		.lines span { height: 0.75rem; background: #dde3d0; }
+		.lines span:last-child { width: 60%; }
+
+		.silvertrail,
+		.silvertrail-reopen {
+			--silvertrail-accent: #5a6646;
+			--silvertrail-on-accent: #f4f6ef;
+			--silvertrail-background: #e3e8d8;
+			--silvertrail-text: #2b3326;
+			--silvertrail-radius: 0;
+		}
+
+		.silvertrail::backdrop { background: rgb(31 37 27 / 0.45); }
+
+		/* The package keeps scrolling inside the modal, which would stop the landing page scrolling over the preview. */
+		.silvertrail:modal,
+		.silvertrail::backdrop { overscroll-behavior: auto; }
+	</style>
+</head>
+<body>
+	<div class="nav" aria-hidden="true"><span></span><span></span></div>
+	<div class="block" aria-hidden="true"></div>
+	<div class="lines" aria-hidden="true"><span></span><span></span><span></span></div>
+
+	<dialog
+		id="silvertrail-banner"
+		class="silvertrail silvertrail--modal"
+		aria-labelledby="silvertrail-title"
+		data-silvertrail-banner
+		data-silvertrail-appearance="light"
+		popover
+	>
+		<div class="silvertrail__inner">
+			<h2 id="silvertrail-title" class="silvertrail__title" tabindex="-1" autofocus>Privacy settings</h2>
+
+			<div class="silvertrail__view" data-silvertrail-view="entrance">
+				<p class="silvertrail__text">We use cookies and similar technologies. Some are needed for this site to work. Everything else only runs if you agree.</p>
+			</div>
+
+			<div class="silvertrail__view" data-silvertrail-view="preferences" hidden>
+				<p class="silvertrail__text">Choose what may run on this site. You can change it at any time.</p>
+				<p class="silvertrail__note" data-silvertrail-gpc hidden>Your browser sends Global Privacy Control, so only essential services run unless you allow more here.</p>
+				<ul class="silvertrail__groups">
+					<li class="silvertrail__group">
+						<label class="silvertrail__switch">
+							<input type="checkbox" switch data-silvertrail-group="essential" checked disabled>
+							<span class="silvertrail__group-name">Essential</span>
+						</label>
+						<p class="silvertrail__group-text">Needed for the site to work. They are always on.</p>
+						<details class="silvertrail__details">
+							<summary>1 service</summary>
+							<ul class="silvertrail__services">
+								<li class="silvertrail__service">
+									<label class="silvertrail__switch">
+										<input type="checkbox" switch value="silvertrail" data-silvertrail-service data-group="essential" checked disabled>
+										<span class="silvertrail__service-name">Silvertrail</span>
+									</label>
+									<dl class="silvertrail__info">
+										<dt>Provider</dt>
+										<dd>The owner of this site</dd>
+										<dt>Purpose</dt>
+										<dd>Stores your consent choices.</dd>
+										<dt>Cookies</dt>
+										<dd>silvertrail</dd>
+										<dt>Lifetime</dt>
+										<dd>6 months</dd>
+										<dt>Privacy policy</dt>
+										<dd><a href="https://marcwieland.name/privacy-policy/" rel="noopener" target="_blank">marcwieland.name</a></dd>
+									</dl>
+								</li>
+							</ul>
+						</details>
+					</li>
+					<li class="silvertrail__group">
+						<label class="silvertrail__switch">
+							<input type="checkbox" switch data-silvertrail-group="statistics">
+							<span class="silvertrail__group-name">Statistics</span>
+						</label>
+						<p class="silvertrail__group-text">Show us how visitors use this site, so we can improve it.</p>
+						<details class="silvertrail__details">
+							<summary>1 service</summary>
+							<ul class="silvertrail__services">
+								<li class="silvertrail__service">
+									<label class="silvertrail__switch">
+										<input type="checkbox" switch value="analytics" data-silvertrail-service data-group="statistics">
+										<span class="silvertrail__service-name">Google Analytics</span>
+									</label>
+									<dl class="silvertrail__info">
+										<dt>Provider</dt>
+										<dd>Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland</dd>
+										<dt>Purpose</dt>
+										<dd>Measures how visitors use this site.</dd>
+										<dt>Privacy policy</dt>
+										<dd><a href="https://business.safety.google/privacy/" rel="noopener" target="_blank">business.safety.google</a></dd>
+									</dl>
+								</li>
+							</ul>
+						</details>
+					</li>
+					<li class="silvertrail__group">
+						<label class="silvertrail__switch">
+							<input type="checkbox" switch data-silvertrail-group="marketing">
+							<span class="silvertrail__group-name">Marketing</span>
+						</label>
+						<p class="silvertrail__group-text">Measure ads and show you ads that fit your interests, also on other sites.</p>
+						<details class="silvertrail__details">
+							<summary>1 service</summary>
+							<ul class="silvertrail__services">
+								<li class="silvertrail__service">
+									<label class="silvertrail__switch">
+										<input type="checkbox" switch value="pixel" data-silvertrail-service data-group="marketing">
+										<span class="silvertrail__service-name">Meta Pixel</span>
+									</label>
+									<dl class="silvertrail__info">
+										<dt>Provider</dt>
+										<dd>Meta Platforms Ireland Limited, Merrion Road, Dublin 4, D04 X2K5, Ireland</dd>
+										<dt>Purpose</dt>
+										<dd>Measures conversions and builds audiences for Facebook and Instagram ads.</dd>
+										<dt>Privacy policy</dt>
+										<dd><a href="https://www.facebook.com/privacy/policy/" rel="noopener" target="_blank">www.facebook.com</a></dd>
+									</dl>
+								</li>
+							</ul>
+						</details>
+					</li>
+					<li class="silvertrail__group">
+						<label class="silvertrail__switch">
+							<input type="checkbox" switch data-silvertrail-group="external-media">
+							<span class="silvertrail__group-name">External media</span>
+						</label>
+						<p class="silvertrail__group-text">Videos, maps and posts embedded from other platforms. The platform can see your visit when they load.</p>
+						<details class="silvertrail__details">
+							<summary>1 service</summary>
+							<ul class="silvertrail__services">
+								<li class="silvertrail__service">
+									<label class="silvertrail__switch">
+										<input type="checkbox" switch value="youtube" data-silvertrail-service data-group="external-media">
+										<span class="silvertrail__service-name">YouTube</span>
+									</label>
+									<dl class="silvertrail__info">
+										<dt>Provider</dt>
+										<dd>Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland</dd>
+										<dt>Purpose</dt>
+										<dd>Shows embedded YouTube videos.</dd>
+										<dt>Privacy policy</dt>
+										<dd><a href="https://policies.google.com/privacy" rel="noopener" target="_blank">policies.google.com</a></dd>
+									</dl>
+								</li>
+							</ul>
+						</details>
+					</li>
+				</ul>
+				<button type="button" class="silvertrail__link silvertrail__save has-background has-text-color" data-silvertrail-action="save">Save choices</button>
+				<section class="silvertrail__trail" data-silvertrail-trail hidden>
+					<h3 class="silvertrail__trail-title">Loaded on this page</h3>
+				</section>
+			</div>
+
+			<div class="silvertrail__footer">
+				<div class="silvertrail__actions">
+					<button type="button" class="silvertrail__button has-background has-text-color" data-silvertrail-action="accept-all">Accept all</button>
+					<button type="button" class="silvertrail__button has-background has-text-color" data-silvertrail-action="reject-all">Only essential</button>
+					<button type="button" class="silvertrail__link has-background has-text-color" data-silvertrail-action="preferences" data-silvertrail-view="entrance">Choose</button>
+				</div>
+			</div>
+		</div>
+
+		<button type="button" class="silvertrail__close has-background has-text-color" data-silvertrail-action="close" aria-label="Close" hidden>
+			<span aria-hidden="true">&times;</span>
+		</button>
+	</dialog>
+
+	<button
+		type="button"
+		class="silvertrail-reopen silvertrail-reopen--left has-background has-text-color"
+		data-silvertrail-open
+		data-silvertrail-reopen="auto"
+		data-silvertrail-appearance="light"
+		aria-label="Privacy settings"
+		hidden
+	>
+		<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-4.6-4.2A4 4 0 0 1 12 2Zm-3.5 6a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Zm7 6a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Zm-6 2a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z"/></svg>
+	</button>
+</body>
+</html>

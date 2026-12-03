@@ -8,6 +8,7 @@
 /.wp-env.override.json
 /site/docs/
 /site/llms.txt
+/site/silvertrail/
 /.env*
 
 # AI
