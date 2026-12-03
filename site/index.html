@@ -877,25 +877,25 @@
 
 					<div class="install code" data-tabs>
 						<div role="tablist" aria-label="Platforms">
-							<button type="button" role="tab" id="install-tab-wordpress" aria-controls="install-wordpress" aria-selected="true">WordPress</button>
+							<button type="button" role="tab" id="install-tab-html" aria-controls="install-html" aria-selected="true">HTML</button>
+							<button type="button" role="tab" id="install-tab-wordpress" aria-controls="install-wordpress" aria-selected="false">WordPress</button>
 							<button type="button" role="tab" id="install-tab-kirby" aria-controls="install-kirby" aria-selected="false">Kirby</button>
-							<button type="button" role="tab" id="install-tab-html" aria-controls="install-html" aria-selected="false">HTML</button>
 						</div>
-						<div role="tabpanel" id="install-wordpress" aria-labelledby="install-tab-wordpress">
+						<div role="tabpanel" id="install-html" aria-labelledby="install-tab-html">
+<pre><code><span class="c">$</span> npx @mawiswiss/silvertrail init</code></pre>
+						</div>
+						<div role="tabpanel" id="install-wordpress" aria-labelledby="install-tab-wordpress" hidden>
 <pre><code><span class="c">$</span> wp plugin install silvertrail --activate</code></pre>
 						</div>
 						<div role="tabpanel" id="install-kirby" aria-labelledby="install-tab-kirby" hidden>
 <pre><code><span class="c">$</span> composer require mawiswiss/silvertrail-kirby</code></pre>
 						</div>
-						<div role="tabpanel" id="install-html" aria-labelledby="install-tab-html" hidden>
-<pre><code><span class="c">$</span> npx @mawiswiss/silvertrail init</code></pre>
-						</div>
 					</div>
 
 					<div class="cta">
-						<a class="get" href="https://wordpress.org/plugins/silvertrail/" data-tab-for="install-wordpress">Get it on WordPress.org</a>
+						<a class="get" href="https://www.npmjs.com/package/@mawiswiss/silvertrail" data-tab-for="install-html">Get it on npm</a>
+						<a class="get" href="https://wordpress.org/plugins/silvertrail/" data-tab-for="install-wordpress" hidden>Get it on WordPress.org</a>
 						<a class="get" href="https://packagist.org/packages/mawiswiss/silvertrail-kirby" data-tab-for="install-kirby" hidden>Get it on Packagist</a>
-						<a class="get" href="https://www.npmjs.com/package/@mawiswiss/silvertrail" data-tab-for="install-html" hidden>Get it on npm</a>
 						<a href="#licence">Free, with an honour licence</a>
 					</div>
 
