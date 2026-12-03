@@ -25,6 +25,7 @@
 /context7.json
 /skills/.claude-plugin
 /skills/evals
+/skills/README.md
 /site
 /wrangler.jsonc
 /.env*
