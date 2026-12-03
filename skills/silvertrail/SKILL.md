@@ -38,7 +38,7 @@ In each, `README.md` (`index.md` online) explains how Silvertrail works and list
 
 ## Set up or change a Kirby site
 
-1. Install the plugin with `composer require mawiswiss/silvertrail-kirby`.
+1. Install the plugin as the Install section of https://silvertrail.marcwieland.name/docs/kirby/index.md says.
 2. Put the setup under `mawiswiss.silvertrail` in `site/config/config.php`: `services` with the same keys as in WordPress, `groups`, and the settings under their own names. The config wins over the Panel, so set things there, not in the Panel.
 3. Run `kirby silvertrail:validate` until it reports no problem. `kirby silvertrail:services` and `kirby silvertrail:settings` show what is active and where each value comes from. They need Kirby CLI.
 4. Put `<?php snippet('silvertrail/reopen') ?>` in the footer, or turn on the floating button.
@@ -49,7 +49,7 @@ In each, `README.md` (`index.md` online) explains how Silvertrail works and list
 
 Static HTML and simple PHP pages get Silvertrail without a build step. You write the markup a CMS would print, and the script works on it in the browser. `web/` in this skill's folder holds that markup, rendered by Silvertrail's core: `banner.en.md`, `embeds.en.md` and `reopen.en.md`, and each in German as `*.de.md`. Each file has a note on what to keep, and the markup to copy in its `html` block. The full reference is https://silvertrail.marcwieland.name/docs/html/index.md and the pages it links.
 
-1. Run `npx @mawiswiss/silvertrail init` in the site's folder. It copies the files to `silvertrail/`, writes `.well-known/gpc.json` and adds a few lines to `AGENTS.md`. Without Node, download `silvertrail-web.zip` from the latest release at https://github.com/mawiswiss/silvertrail/releases/latest, copy `silvertrail.js`, `silvertrail.css` and `webmcp.js` from its `silvertrail-web/` folder into the site's `silvertrail/` folder, and write `.well-known/gpc.json` as `{ "gpc": true, "lastUpdate": "<today as YYYY-MM-DD>" }`.
+1. Install Silvertrail in the site's folder as the Install section of https://silvertrail.marcwieland.name/docs/html/index.md says. It puts `silvertrail.js`, `silvertrail.css` and `webmcp.js` into `silvertrail/` and writes `.well-known/gpc.json`.
 2. Put this first in each page's `<head>`, with the page's services in the config. Nothing may run before the script, and it has no `defer` or `async`:
 
    ```html
@@ -63,7 +63,7 @@ Static HTML and simple PHP pages get Silvertrail without a build step. You write
 3. Copy the banner in the page's language before `</body>`. Keep a switch for every service in the config, delete the others and any group left empty, and copy a service's `<li>` for one of your own. YouTube, Vimeo and Google Maps are on by default, and `"vimeo": false` in `services` turns one off. Point its privacy and imprint links at the site's own pages, and delete the imprint link on a site without one.
 4. Put each embed in its placeholder, with the iframe inside the `<template>`. A preset's tag comes from its ID in the config, so delete the page's own copy of it, such as Google's gtag snippet. Any other script from another site gets `type="text/plain" data-silvertrail="<service>"`, and the service needs its `hosts` in the config.
 5. Link `#silvertrail` in the footer, or add the floating button.
-6. Run `npx @mawiswiss/silvertrail check` until it reports no issue, after every change. `npx @mawiswiss/silvertrail check --browser` also runs the Leak check in the project's Playwright, with every request to another site refused. Without Node, check the page in a browser instead, as below.
+6. Run Silvertrail's check after every change, until it reports no issue. https://silvertrail.marcwieland.name/docs/html/cli.md describes it, and https://silvertrail.marcwieland.name/docs/html/leak-check.md its browser option, which needs Playwright in the project. Without either, check the page in a browser instead, as below.
 
 Do not load Silvertrail or anything else from a CDN: a request to another site before consent is what the check reports.
 
@@ -89,4 +89,4 @@ A host that loads without consent usually has one of these causes:
 - An embed whose host is missing from the service's `hosts`.
 - A service the site never registered: register it with its hosts.
 
-The Leak check names what runs without consent: under Settings › Silvertrail › Tools on WordPress, at `/silvertrail/leak-check` on Kirby, and with `npx @mawiswiss/silvertrail check --browser` on HTML pages.
+The Leak check names what runs without consent: under Settings › Silvertrail › Tools on WordPress, at `/silvertrail/leak-check` on Kirby, and with `check --browser` on HTML pages.

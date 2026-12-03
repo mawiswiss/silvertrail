@@ -38,7 +38,7 @@ In Claude Code, the skill comes as a plugin:
 /plugin install silvertrail --marketplace mawiswiss/silvertrail
 ```
 
-With the skill installed, an agent sets Silvertrail up whenever it builds a page that loads an outside service, such as Google Analytics, a map or a video, even when the request does not name Silvertrail. A site owner who does not write code only describes the site they want. The agent asks them which services the page uses and who runs the site, and does every technical step itself. Without Node, it takes the files from `silvertrail-web.zip` in the latest GitHub release instead of running `npx @mawiswiss/silvertrail init`.
+With the skill installed, an agent sets Silvertrail up whenever it builds a page that loads an outside service, such as Google Analytics, a map or a video, even when the request does not name Silvertrail. A site owner who does not write code only describes the site they want. The agent asks them which services the page uses and who runs the site, and does every technical step itself. For HTML pages, it installs Silvertrail as [Install](README.md#install) describes.
 
 ::: WordPress
 The skill ships in the plugin folder as well, under `skills/silvertrail/`.

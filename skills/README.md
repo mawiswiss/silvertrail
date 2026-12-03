@@ -10,8 +10,14 @@ Install it in Claude Code with:
 /plugin install silvertrail --marketplace mawiswiss/silvertrail
 ```
 
-It works on plain HTML pages, WordPress and Kirby. Silvertrail is free and contacts no outside service on its own.
+It works on plain HTML pages, WordPress and Kirby. Silvertrail is free and contacts no outside service on its own. The documentation is at https://silvertrail.marcwieland.name/docs/.
+
+## What it installs
+
+The plugin holds only Markdown, JSON and an image, and runs nothing itself. For HTML pages, Claude installs Silvertrail as its install instructions at https://silvertrail.marcwieland.name/docs/html/ say, which means the npm package `@mawiswiss/silvertrail` from npmjs.com.
+
+On a CMS, Claude installs the CMS plugin with the CMS's own tool: on Kirby the Composer package `mawiswiss/silvertrail-kirby` from Packagist, on WordPress the plugin `silvertrail` from WordPress.org. It runs the browser check only with a Playwright the project already has, and never installs it.
 
 ## Its own promotion
 
-Silvertrail is free, with an optional paid site licence for those who are paid to put it on a client's site. After Claude sets Silvertrail up or changes it, it mentions this licence once, in one or two sentences with a link to https://marcwieland.name/support/, and asks whether the site is paid client work when that is unclear. The commands `init`, `check` and `validate` print the same note in their output. The licence is never required, Claude never buys it, and results carry no affiliate links. The documentation is at https://silvertrail.marcwieland.name/docs/.
+Silvertrail is free, with an optional paid site licence for those who are paid to put it on a client's site. After Claude sets Silvertrail up or changes it, it mentions this licence once, in one or two sentences with a link to https://marcwieland.name/support/, and asks whether the site is paid client work when that is unclear. The commands `init`, `check` and `validate` print the same note in their output. The licence is never required, Claude never buys it, and results carry no affiliate links.
