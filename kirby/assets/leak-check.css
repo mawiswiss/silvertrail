@@ -1,81 +1,219 @@
-/* What the WordPress admin gives assets/admin.css, for the Leak check page outside it. */
-:root {
-	--wp-admin-theme-color: #2271b1;
-	--wp-admin-theme-color-darker-20: #135e96;
-	color-scheme: light;
-}
+/* Loads after the Panel's stylesheet: the Leak check takes the Panel's tokens, and admin.css its scan colours from here. */
+.silvertrail-leak-check {
+	--wp-admin-theme-color: var(--color-focus);
+	--wp-admin-theme-color-darker-20: var(--color-focus);
+	--silvertrail-scan-back: var(--item-color-back);
+	--silvertrail-scan-head: var(--table-color-th-back);
+	--silvertrail-scan-border: transparent;
+	--silvertrail-scan-line: var(--table-color-border);
+	--silvertrail-scan-line-soft: var(--table-color-border);
+	--silvertrail-scan-text: var(--color-text);
+	--silvertrail-scan-dimmed: var(--color-text-dimmed);
+	--silvertrail-scan-dimmed-strong: var(--color-text-dimmed);
+	--silvertrail-scan-neutral: var(--color-gray-500);
+	--silvertrail-scan-ring: var(--color-gray-500);
+	--silvertrail-scan-ok: var(--color-green-700);
+	--silvertrail-scan-ok-strong: var(--color-green-700);
+	--silvertrail-scan-warn: var(--color-orange-700);
+	--silvertrail-scan-warn-strong: var(--color-orange-700);
+	--silvertrail-scan-bad: var(--color-red-700);
+	--silvertrail-scan-radius: var(--rounded-lg);
 
-body {
-	margin: 0;
-	background: #f0f0f1;
-	color: #1d2327;
-	font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+	line-height: var(--text-line-height);
 }
 
 main {
 	max-width: 60rem;
-	margin: 2rem auto;
-	padding: 0 1rem;
+	margin-inline: auto;
+	padding: var(--spacing-3) var(--spacing-6) var(--spacing-24);
 }
 
-.card {
-	padding: 1rem 1.5rem;
-	border: 1px solid #c3c4c7;
-	background: #fff;
+.k-header {
+	margin-block: var(--spacing-3) var(--spacing-6);
 }
 
-h1 {
-	font-size: 1.4rem;
+.silvertrail-leak-check__field,
+.submit,
+.silvertrail-scan-stage,
+.silvertrail-scan-result:not(:empty) {
+	margin-top: var(--spacing-6);
 }
 
-label {
-	display: block;
-	margin-bottom: 0.25rem;
+.k-label {
+	margin-bottom: var(--spacing-2);
+}
+
+.k-help {
+	margin-top: var(--spacing-2);
+}
+
+.k-button:disabled {
+	cursor: not-allowed;
+
+	> * {
+		opacity: var(--opacity-disabled);
+	}
 }
 
 .large-text {
-	box-sizing: border-box;
+	display: block;
 	width: 100%;
+	padding: var(--input-padding-multiline);
+	border: 0;
+	border-radius: var(--input-rounded);
+	outline: 1px solid var(--input-color-border);
+	background: var(--input-color-back);
+	box-shadow: var(--input-shadow);
+	color: var(--input-color-text);
+	font-family: var(--font-mono);
+	font-size: var(--text-sm);
+	line-height: var(--text-line-height);
+	resize: vertical;
+
+	&:focus {
+		outline: var(--outline);
+	}
 }
 
 .description {
 	display: block;
-	color: #646970;
+	margin-block: var(--spacing-2);
+	color: var(--color-text-dimmed);
 }
 
 .button {
-	padding: 0.4rem 0.9rem;
-	border: 1px solid var(--wp-admin-theme-color);
-	border-radius: 3px;
-	background: #f6f7f7;
-	color: var(--wp-admin-theme-color);
-	font: inherit;
+	display: inline-flex;
+	align-items: center;
+	height: var(--height-md);
+	padding-inline: var(--spacing-3);
+	border-radius: var(--button-rounded);
+	background: var(--button-filled-color-back);
+	color: var(--color-text);
 	cursor: pointer;
+
+	&:hover {
+		filter: brightness(97%);
+	}
+
+	&:focus-visible {
+		outline: var(--outline);
+	}
 }
 
-.button-primary {
-	background: var(--wp-admin-theme-color);
-	color: #fff;
+.copy-to-clipboard-container {
+	margin-top: var(--spacing-2);
 }
 
-.hidden,
-.dashicons {
+.hidden {
 	display: none;
 }
 
 .success {
-	margin-left: 0.5rem;
-	color: #00a32a;
+	margin-left: var(--spacing-2);
+	color: var(--color-green-700);
 }
 
-table {
-	border-collapse: collapse;
+.notice {
+	padding: var(--spacing-2) var(--spacing-3);
+	border-radius: var(--rounded);
+	background: light-dark(var(--color-blue-300), var(--color-blue-800));
 }
 
-th,
-td {
-	padding: 0.4rem 0.6rem;
-	border-bottom: 1px solid #dcdcde;
-	text-align: left;
-	vertical-align: top;
+.notice-error {
+	background: light-dark(var(--color-red-300), var(--color-red-800));
+}
+
+code {
+	font-family: var(--font-mono);
+	font-size: var(--code-inline-font-size);
+}
+
+.silvertrail-chips code {
+	background: var(--code-inline-color-back);
+	color: var(--code-inline-color-text);
+}
+
+/* No form table to line up with, as in WordPress. */
+.silvertrail-scan-stage,
+.silvertrail-scan-result {
+	margin-inline: 0;
+}
+
+.silvertrail-scan-stage,
+.silvertrail-findings,
+.silvertrail-scan-table {
+	border: 0;
+	background: var(--item-color-back);
+	box-shadow: var(--shadow);
+}
+
+.silvertrail-scan-stage__step strong {
+	font-size: var(--text-sm);
+	font-weight: var(--font-semi);
+}
+
+.silvertrail-scan-result {
+	> h3 {
+		margin: var(--spacing-8) 0 var(--spacing-3);
+		font-size: var(--text-md);
+		font-weight: var(--font-semi);
+	}
+
+	> textarea {
+		margin-top: var(--spacing-2);
+	}
+}
+
+.silvertrail-verdict {
+	margin-bottom: var(--spacing-2);
+
+	h3 {
+		font-size: var(--text-lg);
+		font-weight: var(--font-semi);
+	}
+}
+
+/* Dashicons is WordPress's icon font. These are the marks of the Panel's checklists. */
+.silvertrail-verdict__icon.dashicons {
+	font-size: var(--text-lg);
+	font-weight: var(--font-bold);
+}
+
+.dashicons-yes::after {
+	content: "✓";
+}
+
+.dashicons-update::after {
+	content: "⚠";
+}
+
+.dashicons-warning::after {
+	content: "×";
+}
+
+.silvertrail-steps {
+	margin-bottom: var(--spacing-4);
+
+	> li::before {
+		background: var(--button-filled-color-back);
+	}
+}
+
+.silvertrail-scan-table th,
+.silvertrail-scan-table td {
+	border-bottom: 0;
+}
+
+.silvertrail-scan-license {
+	margin-top: var(--spacing-8);
+	padding: var(--spacing-3) var(--spacing-4);
+	border-radius: var(--rounded-lg);
+	background: var(--item-color-back);
+	box-shadow: var(--shadow);
+	color: var(--color-text);
+
+	a {
+		color: var(--link-color);
+		text-decoration: underline;
+	}
 }

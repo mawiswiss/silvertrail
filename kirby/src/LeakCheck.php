@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Silvertrail\Kirby;
 
 use Kirby\Cms\App;
+use Kirby\Panel\Assets;
 use Silvertrail\Core\Scan;
 
 /**
@@ -68,10 +69,23 @@ final class LeakCheck {
 				'host'   => $this->host,
 				'home'   => rtrim( $this->kirby->url( 'index' ), '/' ) . '/',
 				'panel'  => $this->kirby->url( 'panel' ) . '/site?tab=silvertrail',
-				'styles' => array( $asset( 'admin.css' ), $asset( 'leak-check.css' ) ),
+				'styles' => array( ...$this->panelStyles(), $asset( 'admin.css' ), $asset( 'leak-check.css' ) ),
+				'theme'  => (string) $this->kirby->option( 'panel.theme', 'system' ),
 				'script' => array( $asset( 'scan-findings.js' ), $asset( 'scan.js' ) ),
 			)
 		);
 		return (string) ob_get_clean();
+	}
+
+	/**
+	 * The Panel's own stylesheet and the site's panel.css, so the page takes the Panel's tokens and theme.
+	 *
+	 * @return list<string>
+	 */
+	private function panelStyles(): array {
+		$assets = new Assets();
+		$assets->link();
+		$css = array_filter( $assets->css(), static fn( $key ): bool => 'index' === $key || str_starts_with( (string) $key, 'custom-' ), ARRAY_FILTER_USE_KEY );
+		return array_values( $css );
 	}
 }
