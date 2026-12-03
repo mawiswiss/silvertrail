@@ -249,6 +249,13 @@
 				align-self: start;
 				max-block-size: calc(100dvh - 3rem);
 				overflow: auto;
+				--scrollbar-thumb: var(--line-strong);
+				scrollbar-width: thin;
+				scrollbar-color: var(--scrollbar-thumb) transparent;
+			}
+
+			@media (prefers-contrast: more) {
+				.docs-nav { --scrollbar-thumb: var(--pale); }
 			}
 
 			html:has(.site-header[data-state="shown"]) .docs-nav {
