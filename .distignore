@@ -21,6 +21,9 @@
 /playwright.config.js
 /AGENTS.md
 /.claude
+/.claude-plugin
+/skills/.claude-plugin
+/skills/evals
 /site
 /wrangler.jsonc
 /.env*

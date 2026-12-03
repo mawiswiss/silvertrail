@@ -1,0 +1,13 @@
+{
+	"name": "silvertrail",
+	"description": "Sets up Silvertrail on a website or landing page: holds Google Analytics, Maps, YouTube and every other outside service back until the visitor agrees, adds the cookie banner and checks what the page loads. Plain HTML, WordPress and Kirby.",
+	"author": {
+		"name": "Marc Wieland",
+		"url": "https://marcwieland.name"
+	},
+	"homepage": "https://silvertrail.marcwieland.name",
+	"repository": "https://github.com/mawiswiss/silvertrail",
+	"license": "GPL-2.0-or-later",
+	"keywords": ["cookie-banner", "cookie-consent", "consent", "gdpr", "privacy", "landing-page", "static-site", "wordpress", "kirby"],
+	"skills": ["./silvertrail"]
+}

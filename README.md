@@ -46,6 +46,14 @@ choices for 12 months, and run npx @mawiswiss/silvertrail check until it
 reports no issue.
 ```
 
+In Claude Code, install the plugin once. Claude then sets Silvertrail up whenever it builds a page that loads Google Analytics, a map, a video or another outside service, so a site owner only describes the site they want:
+
+```text
+/plugin install silvertrail --marketplace mawiswiss/silvertrail
+```
+
+Other agents that read skills install the same skill with `npx skills add mawiswiss/silvertrail`.
+
 On another platform, the same setup goes where the platform keeps its code:
 
 - **WordPress:** install the plugin from [WordPress.org](https://wordpress.org/plugins/silvertrail/), or with `wp plugin install silvertrail --activate`, and check the setup with `wp silvertrail validate`.
@@ -65,7 +73,7 @@ Marc Wieland, the developer of Silvertrail, builds new functionality for it as p
 
 ## Documentation
 
-[`docs/`](docs/README.md) is the complete reference, the same pages as on the website, with the code and text for each platform marked. https://silvertrail.marcwieland.name/llms.txt lists a Markdown copy for each platform. The WordPress plugin ships `docs/` in its folder, and the Kirby plugin ships its own copy. Coding agents that read skills can install the Silvertrail skill with `npx skills add mawiswiss/silvertrail`.
+[`docs/`](docs/README.md) is the complete reference, the same pages as on the website, with the code and text for each platform marked. https://silvertrail.marcwieland.name/llms.txt lists a Markdown copy for each platform. The WordPress plugin ships `docs/` in its folder, and the Kirby plugin ships its own copy. Coding agents that read skills can install the Silvertrail skill with `npx skills add mawiswiss/silvertrail`, and Claude Code installs it as a plugin with `/plugin install silvertrail --marketplace mawiswiss/silvertrail`.
 
 ## Develop
 

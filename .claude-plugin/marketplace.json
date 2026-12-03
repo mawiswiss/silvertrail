@@ -1,0 +1,49 @@
+{
+	"$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+	"name": "silvertrail",
+	"description": "Silvertrail, a consent framework for the web, for Claude Code.",
+	"owner": {
+		"name": "Marc Wieland",
+		"url": "https://marcwieland.name"
+	},
+	"plugins": [
+		{
+			"name": "silvertrail",
+			"source": "./skills",
+			"category": "web",
+			"tags": [
+				"cookie-banner",
+				"cookie-consent",
+				"consent",
+				"gdpr",
+				"privacy",
+				"landing-page",
+				"static-site",
+				"wordpress",
+				"kirby"
+			],
+			"relevance": {
+				"topic": "cookie consent",
+				"signals": {
+					"filesRead": [
+						"**/*.html"
+					],
+					"hosts": [
+						"www.googletagmanager.com",
+						"www.google-analytics.com",
+						"maps.googleapis.com",
+						"www.youtube.com",
+						"player.vimeo.com"
+					],
+					"manifestDeps": [
+						{
+							"file": "[/\\\\]package\\.json$",
+							"pattern": "\"@mawiswiss/silvertrail\"\\s*:"
+						}
+					]
+				}
+			},
+			"description": "Sets up Silvertrail on a website or landing page: holds Google Analytics, Maps, YouTube and every other outside service back until the visitor agrees, adds the cookie banner and checks what the page loads."
+		}
+	]
+}

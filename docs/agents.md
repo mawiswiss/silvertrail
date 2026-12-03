@@ -26,11 +26,19 @@ A coding agent with a shell sets Silvertrail up in the site config, reads `site/
 A coding agent writes the head block and the markup itself, reads https://silvertrail.marcwieland.name/docs/html/index.md and the pages it links for every key, and runs `npx @mawiswiss/silvertrail check` until it reports no issue. That is the copy of these pages for HTML. [The markup on an HTML page](services.md#the-markup-on-an-html-page) describes it. `npx @mawiswiss/silvertrail init` adds a few lines to the project's `AGENTS.md`, so a later session keeps to the markup and runs the check.
 :::
 
-Coding agents that read skills can also install the Silvertrail skill, which covers WordPress and HTML pages and holds the markup for the latter:
+Coding agents that read skills can also install the Silvertrail skill, which covers WordPress, Kirby and HTML pages and holds the markup for the latter:
 
 ```sh
 npx skills add mawiswiss/silvertrail
 ```
+
+In Claude Code, the skill comes as a plugin:
+
+```text
+/plugin install silvertrail --marketplace mawiswiss/silvertrail
+```
+
+With the skill installed, an agent sets Silvertrail up whenever it builds a page that loads an outside service, such as Google Analytics, a map or a video, even when the request does not name Silvertrail. A site owner who does not write code only describes the site they want. The agent asks them which services the page uses and who runs the site, and does every technical step itself. Without Node, it takes the files from `silvertrail-web.zip` in the latest GitHub release instead of running `npx @mawiswiss/silvertrail init`.
 
 ::: WordPress
 The skill ships in the plugin folder as well, under `skills/silvertrail/`.
