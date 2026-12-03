@@ -10,6 +10,18 @@
 declare(strict_types=1);
 
 use Kirby\Form\Field;
+use Silvertrail\Kirby\Field as Silvertrail;
+
+// Kirby 6 takes field classes only. Kirby 5 has no class for toggles, toggle, number or text to extend.
+if ( class_exists( Kirby\Form\Field\ValueField::class ) ) {
+	return array(
+		'silvertrail-toggles'  => Silvertrail\TogglesField::class,
+		'silvertrail-toggle'   => Silvertrail\ToggleField::class,
+		'silvertrail-number'   => Silvertrail\NumberField::class,
+		'silvertrail-text'     => Silvertrail\TextField::class,
+		'silvertrail-revision' => Silvertrail\RevisionField::class,
+	);
+}
 
 $types = array();
 foreach ( array( 'toggles', 'toggle', 'number', 'text' ) as $base ) {

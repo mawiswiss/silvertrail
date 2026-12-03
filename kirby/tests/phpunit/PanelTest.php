@@ -7,6 +7,7 @@ namespace Silvertrail\Kirby\Tests;
 use Kirby\Api\Controller\Changes;
 use Kirby\Cms\Blueprint;
 use Kirby\Exception\PermissionException;
+use Kirby\Form\Form;
 use Silvertrail\Core\Config;
 use Silvertrail\Core\Settings;
 use Silvertrail\Core\Texts;
@@ -132,6 +133,34 @@ final class PanelTest extends TestCase {
 		$content = $app->site()->content();
 		$this->assertSame( 'box', $content->get( 'silvertrail_layout' )->value(), 'Saving neither takes the edit nor writes the code value.' );
 		$this->assertSame( 'G-PANEL1', $content->get( 'silvertrail_google_analytics' )->value() );
+	}
+
+	public function test_the_panel_builds_every_field_of_the_tab(): void {
+		$app = $this->app(
+			array(
+				'blueprints' => array( 'site' => array( 'tabs' => array( 'silvertrail' => array( 'extends' => 'silvertrail/tab' ) ) ) ),
+				'options'    => array(
+					'mawiswiss.silvertrail' => array(
+						'layout'        => 'bar',
+						'expiry_months' => 6,
+						'services'      => array(
+							'google-analytics' => array( 'tag_id' => 'G-CODE1' ),
+							'youtube'          => false,
+						),
+					),
+				),
+			)
+		);
+
+		$built = Form::for( $app->site() )->fields();
+		$types = array();
+		foreach ( self::fields() as $name => $field ) {
+			if ( str_starts_with( $field['type'], 'silvertrail-' ) ) {
+				$types[ $field['type'] ] = true;
+				$this->assertSame( $field['type'], $built->get( $name )?->toArray()['type'], "Kirby builds {$name} as it is." );
+			}
+		}
+		$this->assertCount( 5, $types, 'The tab uses every field type of the plugin.' );
 	}
 
 	public function test_settings_and_presets_from_hooks_are_locked_too(): void {
