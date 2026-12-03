@@ -197,7 +197,7 @@ Code wins over the admin. The admin holds only decisions, and it marks every fie
 | Texts | the banner's markup and the config's `texts`, see [Texts](texts.md) |
 | Records | a URL of your own in `record`, see [Records](records.md) |
 | Shell | `npx @mawiswiss/silvertrail init`, `update`, `check` and `markup`, see [Shell](cli.md) |
-| Agents | the Silvertrail skill, `npx @mawiswiss/silvertrail check` and the WebMCP tools, see [Agents](agents.md) |
+| Agents | the Silvertrail skill, also as a Claude Code plugin, `npx @mawiswiss/silvertrail check` and the WebMCP tools, see [Agents](agents.md) |
 | Privacy page and imprint | the banner's links, see [Privacy and imprint pages](privacy-pages.md) |
 | What Silvertrail does not ship | regions, opt-out and other needs solved in the site's own code, see [Recipes](recipes.md) |
 :::
@@ -219,6 +219,7 @@ Silvertrail does not implement the IAB Transparency and Consent Framework, so an
 - [Leak check](leak-check.md): what a page loads before and after consent, and the same check in CI.
 - [Shell](cli.md): every command on the shell.
 - [Agents](agents.md): setting up and checking a site with an agent, and the WebMCP tools.
+- [Cookie consent on a landing page](landing-pages.md): a new landing page with a map, a video or analytics, set up by hand or with an agent.
 - [Recipes](recipes.md): use cases Silvertrail does not ship, solved with the site's own code, such as regions and opt-out.
 - [Privacy and imprint pages](privacy-pages.md): which pages a site needs, what goes on them and how Silvertrail links them.
 - [Core and platforms](platforms.md): how one core and a small adapter per platform fit together, and their licences.

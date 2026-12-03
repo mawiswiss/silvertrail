@@ -30,7 +30,7 @@ It lists every issue and warning in the HTML files, such as a script or font tha
 
 ## Documentation
 
-The [documentation](https://silvertrail.marcwieland.name/docs/?platform=html) covers the config, the markup and the check. Agents read the same pages for HTML as Markdown, starting at https://silvertrail.marcwieland.name/docs/html/index.md. Coding agents that read skills install the Silvertrail skill, which holds the markup to copy, with `npx skills add mawiswiss/silvertrail`.
+The [documentation](https://silvertrail.marcwieland.name/docs/?platform=html) covers the config, the markup and the check. Agents read the same pages for HTML as Markdown, starting at https://silvertrail.marcwieland.name/docs/html/index.md. Coding agents that read skills install the Silvertrail skill, which holds the markup to copy, with `npx skills add mawiswiss/silvertrail`, and Claude Code installs it as a plugin with `/plugin install silvertrail --marketplace mawiswiss/silvertrail`. [Cookie consent on a landing page](https://silvertrail.marcwieland.name/docs/landing-pages/?platform=html) walks through a new page.
 
 ## Free, with an honour licence
 
