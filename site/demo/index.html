@@ -22,6 +22,14 @@
 				"purpose": "Measures conversions and builds audiences for Facebook and Instagram ads.",
 				"privacy_url": "https://www.facebook.com/privacy/policy/"
 			},
+			"cloudflare-web-analytics": {
+				"group": "essential",
+				"name": "Cloudflare Web Analytics",
+				"provider": "Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA",
+				"purpose": "Counts visits to this site without cookies.",
+				"privacy_url": "https://www.cloudflare.com/privacypolicy/",
+				"hosts": ["static.cloudflareinsights.com", "cloudflareinsights.com"]
+			},
 			"vimeo": false,
 			"google-maps": false
 		},
@@ -116,7 +124,7 @@
 						</label>
 						<p class="silvertrail__group-text">Needed for the site to work. They are always on.</p>
 						<details class="silvertrail__details">
-							<summary>1 service</summary>
+							<summary>2 services</summary>
 							<ul class="silvertrail__services">
 								<li class="silvertrail__service">
 									<label class="silvertrail__switch">
@@ -134,6 +142,20 @@
 										<dd>6 months</dd>
 										<dt>Privacy policy</dt>
 										<dd><a href="https://marcwieland.name/privacy-policy/" rel="noopener" target="_blank">marcwieland.name</a></dd>
+									</dl>
+								</li>
+								<li class="silvertrail__service">
+									<label class="silvertrail__switch">
+										<input type="checkbox" switch value="cloudflare-web-analytics" data-silvertrail-service data-group="essential" checked disabled>
+										<span class="silvertrail__service-name">Cloudflare Web Analytics</span>
+									</label>
+									<dl class="silvertrail__info">
+										<dt>Provider</dt>
+										<dd>Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA</dd>
+										<dt>Purpose</dt>
+										<dd>Counts visits to this site without cookies.</dd>
+										<dt>Privacy policy</dt>
+										<dd><a href="https://www.cloudflare.com/privacypolicy/" rel="noopener" target="_blank">www.cloudflare.com</a></dd>
 									</dl>
 								</li>
 							</ul>
