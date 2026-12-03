@@ -1,0 +1,12 @@
+{
+	"$schema": "https://context7.com/schema/context7.json",
+	"projectTitle": "Silvertrail",
+	"description": "A consent framework for the web, on WordPress, Kirby and plain HTML pages. It holds Google Analytics, Tag Manager, Maps, YouTube and every other outside service back until the visitor agrees, asks through a cookie banner, passes the choice on to Google Consent Mode and checks on the shell what a page loads before consent.",
+	"folders": ["docs"],
+	"rules": [
+		"On an HTML page, load /silvertrail/silvertrail.js as the first script in <head>, right after the silvertrail-config JSON block, without defer or async.",
+		"Serve Silvertrail's files from the site itself, never from a CDN, because a request to another host before consent is what the check reports.",
+		"Give a third-party script type=\"text/plain\" and data-silvertrail=\"<service>\" so it waits for consent, and list the hosts it loads from on the service.",
+		"Run the platform's check after every change: npx @mawiswiss/silvertrail check, wp silvertrail validate or kirby silvertrail:validate."
+	]
+}
