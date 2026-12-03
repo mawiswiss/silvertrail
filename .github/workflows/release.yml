@@ -21,6 +21,7 @@ jobs:
           grep -Eq "^Stable tag: $v\$" readme.txt || { echo "::error::The Stable tag in readme.txt is not $v."; exit 1; }
           grep -Eq "^    \"version\": \"$v\",$" kirby/composer.json || { echo "::error::The version in kirby/composer.json is not $v."; exit 1; }
           grep -Eq "^\s\"version\": \"$v\",$" web/package.json || { echo "::error::The version in web/package.json is not $v."; exit 1; }
+          grep -Eq "^\s\"version\": \"$v\",$" skills/.claude-plugin/plugin.json || { echo "::error::The version in skills/.claude-plugin/plugin.json is not $v."; exit 1; }
 
   wordpress:
     needs: versions
