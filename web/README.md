@@ -1,6 +1,6 @@
 # Silvertrail
 
-A consent framework for the web, for any HTML page, built for AI agents that write a site and for the developers who check it. Silvertrail holds back each tracker, script and embed until the visitor agrees, asks through a cookie banner for now, and passes the choice on to Google Consent Mode and to the page's own code. It needs no build step and no server code, and a simple PHP page works the same way. The same core runs Silvertrail for [WordPress](https://wordpress.org/plugins/silvertrail/) and for [Kirby](https://packagist.org/packages/mawiswiss/silvertrail-kirby).
+A consent framework for the web, for any HTML page, built for AI agents that write a site and for the developers who check it. Silvertrail holds back each tracker, script and embed until the visitor agrees, asks through a cookie banner for now, and passes the choice on to Google Consent Mode and to the page's own code. It needs no build step and no server code, and a simple PHP page works the same way. The same core runs Silvertrail for [WordPress](https://wordpress.org/plugins/silvertrail/) and for [Kirby](https://plugins.getkirby.com/mawiswiss/silvertrail).
 
 ## Set up
 

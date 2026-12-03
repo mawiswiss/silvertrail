@@ -13,7 +13,7 @@ The [website](https://silvertrail.marcwieland.name/) shows the banner, and the [
 
 ## Get started
 
-On any HTML page:
+On any HTML page, with the package from [npm](https://www.npmjs.com/package/@mawiswiss/silvertrail):
 
 ```bash
 npx @mawiswiss/silvertrail init
@@ -57,7 +57,7 @@ Other agents that read skills install the same skill with `npx skills add mawisw
 On another platform, the same setup goes where the platform keeps its code:
 
 - **WordPress:** install the plugin from [WordPress.org](https://wordpress.org/plugins/silvertrail/), or with `wp plugin install silvertrail --activate`, and check the setup with `wp silvertrail validate`.
-- **Kirby:** `composer require mawiswiss/silvertrail-kirby`, then set it up in `site/config/config.php` and check it with `kirby silvertrail:validate`.
+- **Kirby:** install the plugin from [Kirby's plugin directory](https://plugins.getkirby.com/mawiswiss/silvertrail), or with `composer require mawiswiss/silvertrail-kirby`, then set it up in `site/config/config.php` and check it with `kirby silvertrail:validate`.
 
 Silvertrail does not implement the IAB Transparency and Consent Framework, detect countries or crawl the site for cookies. [What it does not do](docs/README.md#what-it-does-not-do) says what to use instead.
 

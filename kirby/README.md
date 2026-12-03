@@ -4,7 +4,7 @@ A consent framework for Kirby 5, built for developers and AI agents. Silvertrail
 
 ## Install
 
-Download `silvertrail-kirby.zip` from a release on [GitHub](https://github.com/mawiswiss/silvertrail/releases) and unpack it to `site/plugins`, or:
+Silvertrail is in [Kirby's plugin directory](https://plugins.getkirby.com/mawiswiss/silvertrail). Download `silvertrail-kirby.zip` from a release on [GitHub](https://github.com/mawiswiss/silvertrail/releases) and unpack it to `site/plugins`, or:
 
 ```bash
 composer require mawiswiss/silvertrail-kirby
