@@ -71,7 +71,7 @@ The presets and the texts are not in this filter. They have their own code paths
 :::
 
 ::: HTML
-`npx @mawiswiss/silvertrail check` names them, and it compares the banner with `layout` and `bar_position`.
+`npx @mawiswiss/silvertrail validate` names them, and it compares the banner with `layout` and `bar_position`.
 
 An HTML page has no setting for the appearance, the floating button or its corner, because they are part of the page's markup: `data-silvertrail-appearance` on the banner and the placeholders, and the floating button from `reopen.en.html`. There is no `load_css` either, because the page links its own stylesheet, and the check reports it as an unknown key. Records are kept by your own `record` endpoint, so there is no `retention_days`, and a WebMCP trial token goes into the head as `<meta http-equiv="origin-trial">`, so there is no `webmcp_tokens`.
 :::

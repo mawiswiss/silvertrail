@@ -13,7 +13,7 @@ A Panel user opens the Leak check at `/silvertrail/leak-check`, which the Privac
 :::
 
 ::: HTML
-An HTML site has no admin. `npx @mawiswiss/silvertrail check --browser` runs the same scenarios, as [On the shell](#on-the-shell) shows.
+An HTML site has no admin. `npx @mawiswiss/silvertrail validate --browser` runs the same scenarios, as [On the shell](#on-the-shell) shows.
 :::
 
 ::: WordPress Kirby
@@ -46,7 +46,7 @@ It runs no JavaScript, so a clean result says nothing about what scripts load on
 :::
 
 ::: HTML
-`npx @mawiswiss/silvertrail check` reads every HTML file in the folder, makes no request, and exits with 1 when it finds an issue:
+`npx @mawiswiss/silvertrail validate` reads every HTML file in the folder, makes no request, and exits with 1 when it finds an issue:
 
 - a script, iframe, stylesheet, font or image from another site that loads before consent, with the markup that holds it back, also on a page without the head block. For a preset's own tag, such as Google's gtag snippet, it names the config line that replaces it;
 - a mistake in the config, in the words WordPress uses;
@@ -55,7 +55,7 @@ It runs no JavaScript, so a clean result says nothing about what scripts load on
 
 It warns when nothing opens the preferences, when a held-back script waits for an unknown service or loads a tag the config's `tag_id` already adds, when the banner links a page the site does not have, such as an imprint, when the config names no privacy page, and when pages carry different configs. `--host=example.com` counts that host as the site's own, and `--json` prints the findings for a script.
 
-It runs no JavaScript, so a clean result says nothing about what scripts load once they run. `npx @mawiswiss/silvertrail check --browser` also opens the pages in the project's own Playwright and runs the scenarios above: a first visit, declining, agreeing, a reload and each service on its own. Every request to another site is recorded and refused, so a test run sends nothing out. It sees the requests the page makes itself, not those a refused script would have made.
+It runs no JavaScript, so a clean result says nothing about what scripts load once they run. `npx @mawiswiss/silvertrail validate --browser` also opens the pages in the project's own Playwright and runs the scenarios above: a first visit, declining, agreeing, a reload and each service on its own. Every request to another site is recorded and refused, so a test run sends nothing out. It sees the requests the page makes itself, not those a refused script would have made.
 :::
 
 ## In CI

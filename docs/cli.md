@@ -65,8 +65,8 @@ The commands run with Node 18 or later, in the site's folder or with the folder 
 | --- | --- |
 | `npx @mawiswiss/silvertrail init` | Copies `silvertrail.js`, `silvertrail.css` and `webmcp.js` to `silvertrail/`, writes `.well-known/gpc.json` and adds a few lines to `AGENTS.md`. `--no-agents` leaves that file alone. |
 | `npx @mawiswiss/silvertrail update` | Copies the three files again, from the version `npx` runs. |
-| `npx @mawiswiss/silvertrail check` | Lists every issue and warning in the site's HTML files and exits with 1 on an issue. Run it after each change until it reports no issue. The [Leak check](leak-check.md#on-the-shell) describes it. |
+| `npx @mawiswiss/silvertrail validate` | Lists every issue and warning in the site's HTML files and exits with 1 on an issue. Run it after each change until it reports no issue. The [Leak check](leak-check.md#on-the-shell) describes it. |
 | `npx @mawiswiss/silvertrail markup` | Prints `head`, `banner`, `embeds` or `reopen`, in German with `--lang=de`. |
 
-`init` and a clean `check` print the honour licence's one sentence. To ask every visitor again, raise `revision` in the config.
+`init` and a clean `validate` print the honour licence's one sentence. To ask every visitor again, raise `revision` in the config.
 :::

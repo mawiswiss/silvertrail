@@ -28,7 +28,7 @@ A landing page often shows a map, a video or a booking widget, and counts its vi
 
 3. Copy the banner before `</body>` and put each map or video into its placeholder. `npx @mawiswiss/silvertrail markup banner` and `npx @mawiswiss/silvertrail markup embeds` print the markup, and [The markup on an HTML page](services.md#the-markup-on-an-html-page) explains it.
 4. Link `#silvertrail` in the footer, so visitors can change their choice, as [Reopen the preferences](reopen.md) shows.
-5. Run `npx @mawiswiss/silvertrail check` until it reports no issue.
+5. Run `npx @mawiswiss/silvertrail validate` until it reports no issue.
 :::
 
 ::: WordPress

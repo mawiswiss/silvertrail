@@ -32,7 +32,7 @@ It copies the script and the stylesheet to `silvertrail/`. Put the head block fi
 Each page also carries the banner, which `npx @mawiswiss/silvertrail markup banner` prints. Then check the site:
 
 ```bash
-npx @mawiswiss/silvertrail check
+npx @mawiswiss/silvertrail validate
 ```
 
 Or give an agent something like this:
@@ -42,7 +42,7 @@ Read https://silvertrail.marcwieland.name/docs/html/index.md and the pages it
 links. Then set up Silvertrail on this site with
 npx @mawiswiss/silvertrail init: turn on Google Tag Manager with the ID
 GTM-XXXXXXX, register HubSpot from js.hs-scripts.com as marketing, keep
-choices for 12 months, and run npx @mawiswiss/silvertrail check until it
+choices for 12 months, and run npx @mawiswiss/silvertrail validate until it
 reports no issue.
 ```
 

@@ -116,7 +116,7 @@ The options go into `site/config/config.php`. Run `kirby silvertrail:validate` u
 :::
 
 ::: HTML
-The head block comes first in each page's `<head>`, without `defer` or `async`, so Google Consent Mode's defaults are set before any Google tag and `window.silvertrail` exists for every later script. The config comes right before the script, which reads it while it runs, and a returning visitor who allowed an embed sees it without its placeholder first. The floating button is part of the page's markup, so it is not in this config. Run `npx @mawiswiss/silvertrail check` until it reports no issue.
+The head block comes first in each page's `<head>`, without `defer` or `async`, so Google Consent Mode's defaults are set before any Google tag and `window.silvertrail` exists for every later script. The config comes right before the script, which reads it while it runs, and a returning visitor who allowed an embed sees it without its placeholder first. The floating button is part of the page's markup, so it is not in this config. Run `npx @mawiswiss/silvertrail validate` until it reports no issue.
 :::
 
 ## Platforms
@@ -133,7 +133,7 @@ The rules, the presets, the groups, the JavaScript API, the events, the cookie, 
 | Hooks | actions and filters | [Kirby hooks](api.md#hooks), such as `silvertrail.config` | the browser's events |
 | Asking again | a revision that rises when the services change | the same | a hash of the services, and `revision` by hand |
 | Consent records | a database table | a JSON file under `data_root` | a URL of your own in `record` |
-| The Leak check | in the admin | `/silvertrail/leak-check` for Panel users | `npx @mawiswiss/silvertrail check --browser` |
+| The Leak check | in the admin | `/silvertrail/leak-check` for Panel users | `npx @mawiswiss/silvertrail validate --browser` |
 | Abilities over MCP, Write with AI and the WP Consent API | yes | no | no |
 
 ## How it works
@@ -196,8 +196,8 @@ Code wins over the admin. The admin holds only decisions, and it marks every fie
 | Look | the `--silvertrail-*` custom properties in the site's CSS, see [Style the banner](styling.md) |
 | Texts | the banner's markup and the config's `texts`, see [Texts](texts.md) |
 | Records | a URL of your own in `record`, see [Records](records.md) |
-| Shell | `npx @mawiswiss/silvertrail init`, `update`, `check` and `markup`, see [Shell](cli.md) |
-| Agents | the Silvertrail skill, also as a Claude Code plugin, `npx @mawiswiss/silvertrail check` and the WebMCP tools, see [Agents](agents.md) |
+| Shell | `npx @mawiswiss/silvertrail init`, `update`, `validate` and `markup`, see [Shell](cli.md) |
+| Agents | the Silvertrail skill, also as a Claude Code plugin, `npx @mawiswiss/silvertrail validate` and the WebMCP tools, see [Agents](agents.md) |
 | Privacy page and imprint | the banner's links, see [Privacy and imprint pages](privacy-pages.md) |
 | What Silvertrail does not ship | regions, opt-out and other needs solved in the site's own code, see [Recipes](recipes.md) |
 :::

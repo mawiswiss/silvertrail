@@ -20,10 +20,10 @@ It copies `silvertrail.js`, `silvertrail.css` and `webmcp.js` to `silvertrail/`,
 
 Each page also carries the banner, and each embed sits in a placeholder. `npx @mawiswiss/silvertrail markup banner` and `npx @mawiswiss/silvertrail markup embeds` print them, in German with `--lang=de`. A script from another site gets `type="text/plain" data-silvertrail="<service>"`.
 
-## Check
+## Validate
 
 ```bash
-npx @mawiswiss/silvertrail check
+npx @mawiswiss/silvertrail validate
 ```
 
 It lists every issue and warning in the HTML files, such as a script or font that loads before consent, a banner without a service's switch, or a mistake in the config, and exits with 1 on an issue. It reads files only and contacts nobody. `--browser` also opens the pages in the project's own Playwright, with every request to another site blocked.

@@ -7,6 +7,6 @@
 		"On an HTML page, load /silvertrail/silvertrail.js as the first script in <head>, right after the silvertrail-config JSON block, without defer or async.",
 		"Serve Silvertrail's files from the site itself, never from a CDN, because a request to another host before consent is what the check reports.",
 		"Give a third-party script type=\"text/plain\" and data-silvertrail=\"<service>\" so it waits for consent, and list the hosts it loads from on the service.",
-		"Run the platform's check after every change: npx @mawiswiss/silvertrail check, wp silvertrail validate or kirby silvertrail:validate."
+		"Run the platform's check after every change: npx @mawiswiss/silvertrail validate, wp silvertrail validate or kirby silvertrail:validate."
 	]
 }

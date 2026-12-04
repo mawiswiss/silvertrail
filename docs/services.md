@@ -137,7 +137,7 @@ add_action( 'silvertrail_register', function () {
 A tracker preset prints the provider's official tag, held back until consent, so the page needs no copy of its own, such as Google's gtag snippet.
 
 ::: HTML
-`npx @mawiswiss/silvertrail check` names such a copy and the config line that replaces it.
+`npx @mawiswiss/silvertrail validate` names such a copy and the config line that replaces it.
 :::
 
 To remove a service, even one turned on elsewhere:
@@ -293,7 +293,7 @@ Each triggers a `_doing_it_wrong` notice, and `wp silvertrail validate` lists th
 :::
 
 ::: HTML
-`npx @mawiswiss/silvertrail check` lists them.
+`npx @mawiswiss/silvertrail validate` lists them.
 :::
 
 ## Gate a script
@@ -441,7 +441,7 @@ A grant counts like "Always allow": it is recorded with the source `embed`, and 
 ::: HTML
 ## The markup on an HTML page
 
-An HTML page has no server to print the banner and the placeholders, so the page carries the markup WordPress and Kirby print, and Silvertrail's script works on it. An agent usually writes it, and `npx @mawiswiss/silvertrail check` tells it what is wrong. A PHP page is HTML in the end, so it works the same way.
+An HTML page has no server to print the banner and the placeholders, so the page carries the markup WordPress and Kirby print, and Silvertrail's script works on it. An agent usually writes it, and `npx @mawiswiss/silvertrail validate` tells it what is wrong. A PHP page is HTML in the end, so it works the same way.
 
 | For | The page has |
 | --- | --- |

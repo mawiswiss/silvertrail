@@ -28,7 +28,7 @@ The Kirby plugin takes its setup from the site config and the Panel's Privacy ta
 
 ### HTML
 
-An HTML page has no server, so the core runs ahead of time. The package for HTML pages carries the core's presets, groups, texts and setting rules as data, and turns the config in a page's head into the script's data in the browser. The banner, the placeholders and the floating button are the core's templates, rendered once as reference markup that a page carries. `npx @mawiswiss/silvertrail check` holds a site to the same rules on the shell.
+An HTML page has no server, so the core runs ahead of time. The package for HTML pages carries the core's presets, groups, texts and setting rules as data, and turns the config in a page's head into the script's data in the browser. The banner, the placeholders and the floating button are the core's templates, rendered once as reference markup that a page carries. `npx @mawiswiss/silvertrail validate` holds a site to the same rules on the shell.
 
 ## Licences
 

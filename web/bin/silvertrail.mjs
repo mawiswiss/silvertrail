@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Silvertrail for pages without a CMS: check a site, set one up, and print the markup a page carries.
+// Silvertrail for pages without a CMS: validate a site, set one up, and print the markup a page carries.
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
@@ -16,11 +16,15 @@ const AGENTS = `
 <!-- silvertrail -->
 ## Consent
 
-This site uses Silvertrail without a CMS. Every page loads \`/silvertrail/silvertrail.js\` as its first script, right after \`<script type="application/json" id="silvertrail-config">\`. A script from another site gets \`type="text/plain" data-silvertrail="<service>"\`, an embed goes into Silvertrail's placeholder, and each page carries the banner. \`npx @mawiswiss/silvertrail markup\` prints that markup, and https://silvertrail.marcwieland.name/docs/html/index.md is the reference. Run \`npx @mawiswiss/silvertrail check\` after every change, and fix what it reports.
+This site uses Silvertrail without a CMS. Every page loads \`/silvertrail/silvertrail.js\` as its first script, right after \`<script type="application/json" id="silvertrail-config">\`. A script from another site gets \`type="text/plain" data-silvertrail="<service>"\`, an embed goes into Silvertrail's placeholder, and each page carries the banner. \`npx @mawiswiss/silvertrail markup\` prints that markup, and https://silvertrail.marcwieland.name/docs/html/index.md is the reference. Run \`npx @mawiswiss/silvertrail validate\` after every change, and fix what it reports.
 <!-- /silvertrail -->
 `;
 
-const [command = 'help', ...rest] = process.argv.slice(2);
+const [given = 'help', ...rest] = process.argv.slice(2);
+const command = given === 'check' ? 'validate' : given;
+if (given === 'check') {
+	console.error('check is now validate, and Silvertrail 2.0 drops check. Run npx @mawiswiss/silvertrail validate instead, and replace check with validate wherever the project names it, such as AGENTS.md.');
+}
 const flags = Object.fromEntries(
 	rest
 		.filter((arg) => arg.startsWith('--'))
@@ -35,7 +39,7 @@ const folder = resolve(args[0] && command !== 'markup' ? args[0] : '.');
 function help() {
 	console.log(`Usage: npx @mawiswiss/silvertrail <command>
 
-  check [folder]        Lists what is wrong or loads before consent in every HTML file.
+  validate [folder]     Lists what is wrong or loads before consent in every HTML file.
                         --browser also opens the pages with the project's Playwright.
                         --host=example.com counts that host as the site's own.
                         --json prints the findings as JSON.
@@ -70,7 +74,7 @@ function init(target) {
 		writeFileSync(file, without.trimEnd() + (without.trim() === '' ? '' : '\n') + AGENTS);
 		console.log('Added the Silvertrail lines to AGENTS.md.');
 	}
-	console.log('Next: add the head block to each page (npx @mawiswiss/silvertrail markup head), then run npx @mawiswiss/silvertrail check.');
+	console.log('Next: add the head block to each page (npx @mawiswiss/silvertrail markup head), then run npx @mawiswiss/silvertrail validate.');
 	console.log(data.license);
 }
 
@@ -137,7 +141,7 @@ async function browser(target, files) {
 	}
 }
 
-async function check(target) {
+async function validate(target) {
 	if (pages(target).length === 0) {
 		console.error(`No HTML files in ${target}.`);
 		process.exitCode = 2;
@@ -175,8 +179,8 @@ async function check(target) {
 }
 
 switch (command) {
-	case 'check':
-		await check(folder);
+	case 'validate':
+		await validate(folder);
 		break;
 	case 'init':
 		init(folder);

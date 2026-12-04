@@ -23,7 +23,7 @@ A coding agent with a shell sets Silvertrail up in the site config, reads `site/
 :::
 
 ::: HTML
-A coding agent writes the head block and the markup itself, reads https://silvertrail.marcwieland.name/docs/html/index.md and the pages it links for every key, and runs `npx @mawiswiss/silvertrail check` until it reports no issue. That is the copy of these pages for HTML. [The markup on an HTML page](services.md#the-markup-on-an-html-page) describes it. `npx @mawiswiss/silvertrail init` adds a few lines to the project's `AGENTS.md`, so a later session keeps to the markup and runs the check.
+A coding agent writes the head block and the markup itself, reads https://silvertrail.marcwieland.name/docs/html/index.md and the pages it links for every key, and runs `npx @mawiswiss/silvertrail validate` until it reports no issue. That is the copy of these pages for HTML. [The markup on an HTML page](services.md#the-markup-on-an-html-page) describes it. `npx @mawiswiss/silvertrail init` adds a few lines to the project's `AGENTS.md`, so a later session keeps to the markup and runs the check.
 :::
 
 Coding agents that read skills can also install the Silvertrail skill, which covers WordPress, Kirby and HTML pages and holds the markup for the latter:
@@ -77,7 +77,7 @@ The [Leak check](leak-check.md) in the Panel does a similar job without an agent
 :::
 
 ::: HTML
-`npx @mawiswiss/silvertrail check --browser` does a similar job without an agent, as the [Leak check](leak-check.md#on-the-shell) shows.
+`npx @mawiswiss/silvertrail validate --browser` does a similar job without an agent, as the [Leak check](leak-check.md#on-the-shell) shows.
 :::
 
 ### Visiting agents

@@ -128,19 +128,22 @@ test('init copies the files, writes gpc.json and keeps one block in AGENTS.md', 
 	const agents = readFileSync(join(folder, 'AGENTS.md'), 'utf8');
 	assert.match(agents, /^# Site\n\nOwn notes\.\n/);
 	assert.equal(agents.match(/<!-- silvertrail -->/g).length, 1);
-	assert.match(agents, /npx @mawiswiss\/silvertrail check/);
+	assert.match(agents, /npx @mawiswiss\/silvertrail validate/);
 });
 
-test('the check on the shell exits with 1 on an issue and 0 when clean', { skip: !existsSync(bin) && 'Run scripts/build-web.sh first.' }, () => {
+test('validate on the shell exits with 1 on an issue and 0 when clean', { skip: !existsSync(bin) && 'Run scripts/build-web.sh first.' }, () => {
 	const folder = mkdtempSync(join(tmpdir(), 'silvertrail-check-'));
 	writeFileSync(join(folder, 'index.html'), demo);
-	const missing = spawnSync(process.execPath, [bin, 'check', folder, '--json'], { encoding: 'utf8' });
+	const missing = spawnSync(process.execPath, [bin, 'validate', folder, '--json'], { encoding: 'utf8' });
 	assert.equal(missing.status, 1);
 	assert.match(JSON.parse(missing.stdout).pages[0].issues[0], /silvertrail\.js is not in the site/);
 	spawnSync(process.execPath, [bin, 'init', folder, '--no-agents']);
-	assert.equal(spawnSync(process.execPath, [bin, 'check', folder]).status, 0);
+	assert.equal(spawnSync(process.execPath, [bin, 'validate', folder]).status, 0);
+	const old = spawnSync(process.execPath, [bin, 'check', folder], { encoding: 'utf8' });
+	assert.equal(old.status, 0);
+	assert.match(old.stderr, /check is now validate/);
 	writeFileSync(join(folder, 'index.html'), demo.replace('<p><a href="#silvertrail">', '<iframe src="https://www.youtube.com/embed/xyz"></iframe><p><a href="#silvertrail">'));
-	const run = spawnSync(process.execPath, [bin, 'check', folder, '--json'], { encoding: 'utf8' });
+	const run = spawnSync(process.execPath, [bin, 'validate', folder, '--json'], { encoding: 'utf8' });
 	assert.equal(run.status, 1);
 	assert.equal(JSON.parse(run.stdout).issues, 1);
 });
