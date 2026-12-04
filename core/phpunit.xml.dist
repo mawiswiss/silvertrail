@@ -4,6 +4,7 @@
 	colors="true"
 	failOnRisky="true"
 	failOnWarning="true"
+	convertDeprecationsToExceptions="true"
 >
 	<testsuites>
 		<testsuite name="core">

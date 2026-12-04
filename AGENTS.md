@@ -46,3 +46,5 @@
 ## Quality Assurance
 
 Run `composer lint`, `composer analyse`, `composer test:core`, `npm run test:php` and `npx playwright test` before every commit. The last two need `npx wp-env start`. A change to `core/`, `kirby/`, `assets/` or the shared templates also runs `composer test:kirby` and `npx playwright test -c kirby/playwright.config.js`, on Kirby 6 and again with `KIRBY=5`. A change to `core/`, `web/`, `assets/` or the shared templates also runs `npm run test:web` and `npx playwright test -c web/playwright.config.js`, and a template change runs `php scripts/build-web-reference.php`.
+
+A local run checks one PHP and one CMS version. CI covers the rest on every push and every Monday: core on PHP 8.2 to 8.5, WordPress 6.6 on PHP 8.2 and the latest on 8.5, Kirby 5 on PHP 8.2, Kirby 6 on 8.3 and both on 8.5, and as early warnings PHP 8.6 and WordPress trunk, which may fail without failing the run. PHPStan analyses for PHP 8.2 to 8.5, a deprecation fails the core and Kirby suites, and a PHP notice from Silvertrail in the log fails the browser tests. To try another pair locally, set `WP_ENV_CORE` and `WP_ENV_PHP_VERSION` before `npx wp-env start`, or `KIRBY=5`.
