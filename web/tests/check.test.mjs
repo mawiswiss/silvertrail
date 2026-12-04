@@ -142,6 +142,9 @@ test('validate on the shell exits with 1 on an issue and 0 when clean', { skip: 
 	const old = spawnSync(process.execPath, [bin, 'check', folder], { encoding: 'utf8' });
 	assert.equal(old.status, 0);
 	assert.match(old.stderr, /check is now validate/);
+	const nowhere = spawnSync(process.execPath, [bin, 'validate', join(folder, 'missing')], { encoding: 'utf8' });
+	assert.equal(nowhere.status, 2);
+	assert.match(nowhere.stderr, /There is no folder/);
 	writeFileSync(join(folder, 'index.html'), demo.replace('<p><a href="#silvertrail">', '<iframe src="https://www.youtube.com/embed/xyz"></iframe><p><a href="#silvertrail">'));
 	const run = spawnSync(process.execPath, [bin, 'validate', folder, '--json'], { encoding: 'utf8' });
 	assert.equal(run.status, 1);

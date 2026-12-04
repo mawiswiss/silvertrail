@@ -142,6 +142,11 @@ async function browser(target, files) {
 }
 
 async function validate(target) {
+	if (!existsSync(target)) {
+		console.error(`There is no folder ${target}.`);
+		process.exitCode = 2;
+		return;
+	}
 	if (pages(target).length === 0) {
 		console.error(`No HTML files in ${target}.`);
 		process.exitCode = 2;
