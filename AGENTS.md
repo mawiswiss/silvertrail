@@ -30,9 +30,11 @@
 - No text claims or implies that Silvertrail makes a site legally compliant, because WordPress.org guideline 9 forbids it. Describe what the plugin does instead, such as loading nothing before consent.
 - Every UI string goes through the `silvertrail` text domain. After changing one, regenerate `languages/silvertrail.pot` with `wp i18n make-pot . languages/silvertrail.pot --exclude=build,kirby,core/tests` in its own `chore(i18n)` commit.
 - Commits are Conventional Commits, signed, without a sign-off trailer.
+- The scope says which changelog a commit lands in. A change for one platform takes its name: `wordpress`, `kirby`, `web` or `agents` for the Claude Code plugin. A change every platform gets names the shared part, such as `banner`, `core` or `docs`. `site`, `ci` and `release` reach no changelog.
 
 ## Releasing
 
+- `.claude/skills/release/SKILL.md` is the procedure for a release: the version, the changelogs in readme.txt, `kirby/CHANGELOG.md` and `CHANGELOG.md`, which is for developers and agents and stays out of the WordPress package, the GitHub release text, the version fields and publishing. Follow it for every release.
 - TODO for 2.0: remove `check`, the deprecated name of `npx @mawiswiss/silvertrail validate`, from `web/bin/silvertrail.mjs` and its test in `web/tests/check.test.mjs`.
 - WordPress, Kirby, the package for HTML pages and the Claude Code plugin share one version number, because they share the core, even when a release changes nothing for one of them. A GitHub release publishes the first three. The plugin's users stay on its version until it changes on the default branch. A release's tag, such as `1.5.0`, must match the `Version` header, `SILVERTRAIL_VERSION`, readme.txt's `Stable tag`, `version` in `kirby/composer.json`, `version` in `web/package.json` and `version` in `skills/.claude-plugin/plugin.json`, or the release workflow stops before it builds anything.
 - For WordPress, the workflow builds the package from `.distignore`, runs Plugin Check on it and attaches `silvertrail-wordpress.zip`, which holds the plugin in a `silvertrail` folder as WordPress expects. With the repository variable `WPORG_DEPLOY` set to `true` and the secrets `SVN_USERNAME` and `SVN_PASSWORD`, it also commits the package to WordPress.org. The icon, banners and screenshots for the plugin page go into `.wordpress-org/`.

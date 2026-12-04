@@ -20,6 +20,7 @@
 /.phpunit.result.cache
 /playwright.config.js
 /AGENTS.md
+/CHANGELOG.md
 /.claude
 /.claude-plugin
 /context7.json
