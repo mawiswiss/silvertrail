@@ -41,6 +41,7 @@
 - The Claude Code plugin in `skills/` may hold only Markdown, text, JSON, YAML and images, and no command that downloads code and runs it, because the plugin directory refuses scripts from organisations it has not verified. Its skill points to the install instructions in `docs/` instead.
 - A published release also runs the Deploy site workflow. It publishes `site/` to silvertrail.marcwieland.name with `wrangler deploy`, which runs `npm run docs` first, so the site shows the released docs. It needs the secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. Run it by hand to deploy a docs fix from a branch or tag between releases.
 - The account ID never goes into the repository. A local `npx wrangler deploy` takes it from `CLOUDFLARE_ACCOUNT_ID`, in the shell or in a `.env` file, which git ignores.
+- A published release also runs the Refresh Context7 workflow, which asks Context7 to index `docs/` again as `context7.json` sets it up. Context7 reads the default branch, not the tag. It needs the secret `CONTEXT7_API_KEY` and skips with a notice without it. Run it by hand after a docs fix lands between releases.
 
 ## Quality Assurance
 
