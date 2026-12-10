@@ -1,6 +1,6 @@
 {
 	"name": "@mawiswiss/silvertrail",
-	"version": "1.6.0",
+	"version": "1.6.1",
 	"description": "A consent framework for the web, for any HTML page. It holds back every outside service until the visitor agrees, asks through a cookie banner, and checks a site on the shell.",
 	"license": "MIT",
 	"author": "Marc Wieland <mail@marcwieland.name> (https://marcwieland.name)",

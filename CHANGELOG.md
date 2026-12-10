@@ -2,6 +2,12 @@
 
 Notable changes to Silvertrail on every platform, for developers and agents. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.6.1] - 2026-12-10
+
+### Changed
+
+- WordPress: tested up to WordPress 7.2.
+
 ## [1.6.0] - 2026-12-04
 
 ### Added
@@ -151,6 +157,7 @@ Notable changes to Silvertrail on every platform, for developers and agents. The
 - WordPress: optional consent records without IP addresses.
 - WordPress: a link, block, shortcode and floating button to reopen the preferences.
 
+[1.6.1]: https://github.com/mawiswiss/silvertrail/compare/1.6.0...1.6.1
 [1.6.0]: https://github.com/mawiswiss/silvertrail/compare/1.5.1...1.6.0
 [1.5.1]: https://github.com/mawiswiss/silvertrail/compare/1.5.0...1.5.1
 [1.5.0]: https://github.com/mawiswiss/silvertrail/compare/1.4.1...1.5.0

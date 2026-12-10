@@ -1,6 +1,6 @@
 {
 	"name": "silvertrail",
-	"version": "1.6.0",
+	"version": "1.6.1",
 	"description": "Sets up Silvertrail on a website or landing page: holds Google Analytics, Maps, YouTube and every other outside service back until the visitor agrees, adds the cookie banner and checks what the page loads. Plain HTML, WordPress and Kirby.",
 	"author": {
 		"name": "Marc Wieland",
