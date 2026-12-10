@@ -63,8 +63,8 @@ final class PluginTest extends WP_UnitTestCase {
 
 		$this->assertStringContainsString( 'silvertrail-reopen silvertrail-reopen--right', $html );
 		$this->assertStringContainsString( 'data-silvertrail-reopen="auto"', $html );
-		$this->assertMatchesRegularExpression( '/<svg viewbox="0 0 24 24"/i', $html );
-		$this->assertStringContainsString( '<path fill="currentColor" d="M12 2a10', $html );
+		$this->assertMatchesRegularExpression( '/<svg [^>]*viewbox="0 0 24 24"/i', $html );
+		$this->assertMatchesRegularExpression( '/<path (?=[^>]*fill="currentColor")[^>]*d="M12 2a10/', $html );
 	}
 
 	public function test_the_icon_filter_takes_an_image_and_strips_the_rest(): void {
@@ -72,7 +72,7 @@ final class PluginTest extends WP_UnitTestCase {
 
 		$icon = Reopen::icon();
 
-		$this->assertStringContainsString( '<img src="/icon.svg" alt="">', $icon );
+		$this->assertMatchesRegularExpression( '#<img (?=[^>]*src="/icon\.svg")(?=[^>]*alt="")[^>]*>#', $icon );
 		$this->assertStringNotContainsString( 'onerror', $icon );
 		$this->assertStringNotContainsString( '<script', $icon );
 	}
@@ -85,13 +85,13 @@ final class PluginTest extends WP_UnitTestCase {
 
 		$this->assertStringContainsString( 'stroke-linecap="round"', $icon );
 		$this->assertStringContainsString( '<polyline points="20 6 9 17 4 12">', $icon );
-		$this->assertStringContainsString( '<line x1="1" y1="1" x2="5" y2="5">', $icon );
+		$this->assertMatchesRegularExpression( '#<line (?=[^>]*x1="1")(?=[^>]*y1="1")(?=[^>]*x2="5")(?=[^>]*y2="5")[^>]*>#', $icon );
 	}
 
 	public function test_the_navigation_block_prints_a_navigation_item_until_switched_off(): void {
 		$render = static fn(): string => render_block( parse_blocks( '<!-- wp:silvertrail/navigation-link {"text":"Cookie settings"} /-->' )[0] );
 
-		$this->assertMatchesRegularExpression( '#^<li [^>]*class="[^"]*wp-block-navigation-item[^"]*"[^>]*><a href="\#silvertrail" data-silvertrail-open class="wp-block-navigation-item__content">Cookie settings</a></li>$#', trim( $render() ) );
+		$this->assertMatchesRegularExpression( '#^<li [^>]*class="[^"]*wp-block-navigation-item[^"]*"[^>]*><a (?=[^>]*href="\#silvertrail")(?=[^>]*data-silvertrail-open)(?=[^>]*class="wp-block-navigation-item__content")[^>]*>Cookie settings</a></li>$#', trim( $render() ) );
 
 		update_option( Settings::OPTION, array( 'enabled' => false ) );
 

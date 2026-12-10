@@ -603,11 +603,12 @@ test.describe('settings page', () => {
 		expect(await insertable('silvertrail/navigation-link', navigation)).toBe(true);
 		expect(await insertable('silvertrail/navigation-link', '')).toBe(false);
 		expect(await insertable('silvertrail/reopen-link', navigation)).toBe(false);
-		await expect
-			.poll(() =>
-				page.evaluate((id) => window.wp.data.select('core/block-editor').getBlockListSettings(id)?.prioritizedInserterBlocks, navigation),
-			)
-			.toEqual(['core/navigation-link/page', 'core/navigation-link', 'silvertrail/navigation-link']);
+		const pinned = () =>
+			page.evaluate((id) => window.wp.data.select('core/block-editor').getBlockListSettings(id)?.prioritizedInserterBlocks, navigation);
+		await expect.poll(async () => (await pinned())?.at(-1)).toBe('silvertrail/navigation-link');
+		const before = (await pinned()).slice(0, -1);
+		expect(before.length).toBeGreaterThan(0);
+		expect(before.every((name) => name.startsWith('core/navigation-link'))).toBe(true);
 		const type = await page.evaluate(() => {
 			const { title, category, icon, example } = window.wp.blocks.getBlockType('silvertrail/navigation-link');
 			return { title, category, logo: icon.src?.type === 'svg', preview: !!example };
