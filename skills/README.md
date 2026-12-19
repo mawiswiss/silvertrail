@@ -14,9 +14,9 @@ It works on plain HTML pages, WordPress and Kirby. Silvertrail is free and conta
 
 ## What it installs
 
-The plugin holds only Markdown, JSON and an image, and runs nothing itself. For HTML pages, Claude installs Silvertrail as its install instructions at https://silvertrail.marcwieland.name/docs/html/ say, which means the npm package `@mawiswiss/silvertrail` from npmjs.com.
+The plugin holds only Markdown, JSON and an image, and runs nothing itself. Its instructions and the documentation for HTML pages ship inside it, so Claude reads nothing from the web to set Silvertrail up. On WordPress and Kirby, it reads the documentation that ships in the installed CMS plugin.
 
-On a CMS, Claude installs the CMS plugin with the CMS's own tool: on Kirby the Composer package `mawiswiss/silvertrail-kirby` from Packagist, on WordPress the plugin `silvertrail` from WordPress.org. It runs the browser check only with a Playwright the project already has, and never installs it.
+Claude asks before it installs Silvertrail, and names what it installs and where from: on HTML pages the npm package `@mawiswiss/silvertrail` from npmjs.com, run with `npx` and with `--no-agents`, so it leaves the project's `AGENTS.md` alone; on Kirby the Composer package `mawiswiss/silvertrail-kirby` from Packagist; on WordPress the plugin `silvertrail` from WordPress.org. It installs nothing else, runs the browser check only with a Playwright the project already has, and never installs Playwright.
 
 ## Its own promotion
 

@@ -108,6 +108,15 @@ test('the reference markup in the skill is what core renders now', (context) => 
 	}
 });
 
+test('the docs in the skill are the HTML copy of docs/ now', () => {
+	const fresh = mkdtempSync(join(tmpdir(), 'silvertrail-skill-docs-'));
+	execFileSync('node', [path('scripts/docs-platform.mjs'), 'HTML', fresh]);
+	assert.deepEqual(readdirSync(path('skills/silvertrail/docs')).sort(), readdirSync(fresh).sort(), 'The skill holds other pages than docs/. Run node scripts/docs-platform.mjs HTML skills/silvertrail/docs.');
+	for (const file of readdirSync(fresh)) {
+		assert.equal(readFileSync(path(`skills/silvertrail/docs/${file}`), 'utf8'), readFileSync(join(fresh, file), 'utf8'), `${file} is stale. Run node scripts/docs-platform.mjs HTML skills/silvertrail/docs.`);
+	}
+});
+
 test('pages with different configs get a warning', () => {
 	const folder = mkdtempSync(join(tmpdir(), 'silvertrail-site-'));
 	writeFileSync(join(folder, 'a.html'), demo);
