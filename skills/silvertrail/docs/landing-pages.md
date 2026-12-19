@@ -46,7 +46,7 @@ Build a landing page for my bakery in Zurich. It shows our shop on Google
 Maps and counts visitors with Google Analytics, ID G-XXXXXXXXXX.
 ```
 
-The agent asks only what the site cannot tell it, such as who runs the site, does every technical step itself and runs the check. An agent without the skill gets the same result from [Agents](agents.md#set-up-a-site) and the Markdown copy of these pages.
+The agent asks only what the site cannot tell it, such as who runs the site, does every technical step itself and runs the check. An agent without the skill gets the same result from [Agents](agent-guide.md#set-up-a-site) and the Markdown copy of these pages.
 
 ## Before it goes live
 

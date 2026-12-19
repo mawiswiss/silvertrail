@@ -68,8 +68,8 @@ The rules, the presets, the groups, the JavaScript API, the events, the cookie, 
 - **The browser decides.** Every gated script and embed is in the page blocked, and Silvertrail's script decides on each page view. That is why page caches need no setup, and why server code reads the choice only on requests a cache never serves. A stale cached page neither asks again nor overwrites a newer choice.
 - **One cookie.** The choice lives in a [first-party cookie](api.md#the-cookie). When the set of services changes, every visitor is [asked again](api.md#asking-again).
 - **One choice, passed on.** Every choice goes to [Google Consent Mode](consent-signals.md). Other code and the site's own scripts read the same choice through `window.silvertrail` and the `silvertrail:change` event, and the [API](api.md) lists them all.
-- **Several ways to answer.** The banner asks visitors, with "Accept all" and "Only essential" as the same button side by side. An embed asks on its own placeholder. A browser that sends [Global Privacy Control](consent-signals.md#global-privacy-control) gets "only essential" without a banner, and an agent in a browser with [WebMCP](agents.md#webmcp) answers through tools.
-- **Built for agents.** The [shell](cli.md) lets an agent check its own work, and the WebMCP tools let it check a site in the browser. [Agents](agents.md) covers each of them.
+- **Several ways to answer.** The banner asks visitors, with "Accept all" and "Only essential" as the same button side by side. An embed asks on its own placeholder. A browser that sends [Global Privacy Control](consent-signals.md#global-privacy-control) gets "only essential" without a banner, and an agent in a browser with [WebMCP](agent-guide.md#webmcp) answers through tools.
+- **Built for agents.** The [shell](cli.md) lets an agent check its own work, and the WebMCP tools let it check a site in the browser. [Agents](agent-guide.md) covers each of them.
 - **Mistakes are loud.** An unknown key, a tag ID that does not fit or an invalid setting is reported, and the [shell](cli.md) lists them all.
 - **Small and self-contained.** The front end adds one script and one stylesheet, with no external dependencies. Only a browser with WebMCP fetches a second small script for the agent tools.
 
@@ -85,7 +85,7 @@ The rules, the presets, the groups, the JavaScript API, the events, the cookie, 
 | Texts | the banner's markup and the config's `texts`, see [Texts](texts.md) |
 | Records | a URL of your own in `record`, see [Records](records.md) |
 | Shell | `npx @mawiswiss/silvertrail init`, `update`, `validate` and `markup`, see [Shell](cli.md) |
-| Agents | the Silvertrail skill, also as a Claude Code plugin, `npx @mawiswiss/silvertrail validate` and the WebMCP tools, see [Agents](agents.md) |
+| Agents | the Silvertrail skill, also as a Claude Code plugin, `npx @mawiswiss/silvertrail validate` and the WebMCP tools, see [Agents](agent-guide.md) |
 | Privacy page and imprint | the banner's links, see [Privacy and imprint pages](privacy-pages.md) |
 | What Silvertrail does not ship | regions, opt-out and other needs solved in the site's own code, see [Recipes](recipes.md) |
 
@@ -105,7 +105,7 @@ Silvertrail does not implement the IAB Transparency and Consent Framework, so an
 - [Records](records.md): what is stored, for how long, and how to keep records elsewhere.
 - [Leak check](leak-check.md): what a page loads before and after consent, and the same check in CI.
 - [Shell](cli.md): every command on the shell.
-- [Agents](agents.md): setting up and checking a site with an agent, and the WebMCP tools.
+- [Agents](agent-guide.md): setting up and checking a site with an agent, and the WebMCP tools.
 - [Cookie consent on a landing page](landing-pages.md): a new landing page with a map, a video or analytics, set up by hand or with an agent.
 - [Recipes](recipes.md): use cases Silvertrail does not ship, solved with the site's own code, such as regions and opt-out.
 - [Privacy and imprint pages](privacy-pages.md): which pages a site needs, what goes on them and how Silvertrail links them.

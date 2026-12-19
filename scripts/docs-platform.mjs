@@ -60,17 +60,24 @@ export function note(platform, others) {
 	return `This copy of Silvertrail's docs holds only what applies to ${platform}. ${others}`;
 }
 
+export function writeCopy(platform, out, rename = {}) {
+	const docs = join(dirname(fileURLToPath(import.meta.url)), '..', 'docs');
+	const others = `The other platforms have their own, listed in ${SITE}/llms.txt.`;
+	mkdirSync(out, { recursive: true });
+	for (const file of readdirSync(docs).filter((name) => name.endsWith('.md'))) {
+		let page = forPlatform(readFileSync(join(docs, file), 'utf8'), platform, `docs/${file}`);
+		for (const [from, to] of Object.entries(rename)) {
+			page = page.replaceAll(`](${from})`, `](${to})`).replaceAll(`](${from}#`, `](${to}#`);
+		}
+		writeFileSync(join(out, rename[file] ?? file), page.replace(/^(# .+\n)/, `$1\n${note(platform, others)}\n`));
+	}
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
 	const [platform, out] = process.argv.slice(2);
 	if (!PLATFORMS.includes(platform) || !out) {
 		throw new Error(`Usage: node scripts/docs-platform.mjs <${PLATFORMS.join('|')}> <folder>`);
 	}
-	const docs = join(dirname(fileURLToPath(import.meta.url)), '..', 'docs');
-	mkdirSync(out, { recursive: true });
-	for (const file of readdirSync(docs).filter((name) => name.endsWith('.md'))) {
-		const page = forPlatform(readFileSync(join(docs, file), 'utf8'), platform, `docs/${file}`);
-		const others = `The other platforms have their own, listed in ${SITE}/llms.txt.`;
-		writeFileSync(join(out, file), page.replace(/^(# .+\n)/, `$1\n${note(platform, others)}\n`));
-	}
+	writeCopy(platform, out);
 	console.log(`Wrote the ${platform} copy of the docs to ${out}.`);
 }

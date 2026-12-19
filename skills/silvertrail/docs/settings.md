@@ -22,7 +22,7 @@ The settings go into the config under their own names.
 | `records` | bool. Keeps a [record](records.md) of each decision. | `false` |
 | `expiry_months` | 1 to 13, how long the choice lasts in the browser | `6` |
 | `gpc` | bool. [Global Privacy Control](consent-signals.md#global-privacy-control) counts as "only essential". | `true` |
-| `webmcp` | bool. Offers agents the [WebMCP](agents.md#webmcp) tools in browsers that support WebMCP. | `true` |
+| `webmcp` | bool. Offers agents the [WebMCP](agent-guide.md#webmcp) tools in browsers that support WebMCP. | `true` |
 
 An unknown key or an invalid value is reported, and an invalid value falls back to the nearest valid one, or to the default.
 

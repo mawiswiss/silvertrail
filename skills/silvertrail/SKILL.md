@@ -27,7 +27,7 @@ Find out which platform the site runs on first, and read the docs for that platf
 - **Kirby:** `site/plugins/silvertrail/docs/`, the Kirby copy for the version the site runs.
 - **HTML:** `docs/` in this skill's folder, the HTML copy, and the reference markup in `web/` next to it.
 
-In each, `README.md` explains how Silvertrail works and lists every page, the complete reference for every key, setting and attribute. Look things up there instead of guessing. `api.md` has the API and every hook, `recipes.md` solves needs Silvertrail does not ship, such as regions, `privacy-pages.md` covers the privacy page and the imprint, `agents.md` the WebMCP tools and, for WordPress, the briefs and the abilities, and `styling.md` the brief for styling the banner.
+In each, `README.md` explains how Silvertrail works and lists every page, the complete reference for every key, setting and attribute. Look things up there instead of guessing. `api.md` has the API and every hook, `recipes.md` solves needs Silvertrail does not ship, such as regions, `privacy-pages.md` covers the privacy page and the imprint, `agents.md` the WebMCP tools and, for WordPress, the briefs and the abilities, and `styling.md` the brief for styling the banner. This skill's copy names the agents page `agent-guide.md`.
 
 ## Installing Silvertrail
 
@@ -85,7 +85,7 @@ The page is a rough orientation, not legal advice. Verify each point against the
 
 ## Check a site in the browser
 
-Follow "Brief: check the site" in `agents.md`. In short: go through first visit, only essential, each service on its own and everything, reload after each choice, and compare the hosts the page loaded with the services.
+Follow "Brief: check the site" in `agents.md`, which is `agent-guide.md` in this skill's copy. In short: go through first visit, only essential, each service on its own and everything, reload after each choice, and compare the hosts the page loaded with the services.
 
 With WebMCP, the page offers `get_cookie_consent`, `allow_only_essential`, `set_cookie_consent`, `get_page_trail` and `reset_cookie_consent`. Without it, call `window.silvertrail` in the page: `decided()`, `has(id)`, `set(ids)`, `trail()` and `reset()`. Use the browser's network list as well whenever you have one.
 
