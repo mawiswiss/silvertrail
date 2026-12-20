@@ -33,13 +33,9 @@ A landing page often shows a map, a video or a booking widget, and counts its vi
 
 ## With an agent
 
-An agent with the Silvertrail skill sets all of this up whenever it builds a page that loads an outside service, even when the request does not name Silvertrail. Install the skill once. In Claude Code, it comes as a plugin:
+An agent with the Silvertrail skill sets all of this up whenever it builds a page that loads an outside service, even when the request does not name Silvertrail.
 
-```text
-/plugin install silvertrail --marketplace mawiswiss/silvertrail
-```
-
-Other agents that read skills install it with `npx skills add mawiswiss/silvertrail`. Then describe the page you want:
+With the skill in place, describe the page you want:
 
 ```text
 Build a landing page for my bakery in Zurich. It shows our shop on Google

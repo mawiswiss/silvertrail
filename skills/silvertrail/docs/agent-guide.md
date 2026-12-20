@@ -12,31 +12,13 @@ The last two sections of this file are briefs written for WordPress. On this pla
 
 A coding agent writes the head block and the markup itself, reads the HTML copy of these pages for every key, and runs `npx @mawiswiss/silvertrail validate` until it reports no issue. The Silvertrail skill ships that copy in its `docs/` folder, and https://silvertrail.marcwieland.name/docs/html/index.md serves it. [The markup on an HTML page](services.md#the-markup-on-an-html-page) describes it. `npx @mawiswiss/silvertrail init` adds a few lines to the project's `AGENTS.md`, so a later session keeps to the markup and runs the check.
 
-Coding agents that read skills can also install the Silvertrail skill, which covers WordPress, Kirby and HTML pages and holds the markup for the latter:
-
-```sh
-npx skills add mawiswiss/silvertrail
-```
-
-In Claude Code, the skill comes as a plugin:
-
-```text
-/plugin install silvertrail --marketplace mawiswiss/silvertrail
-```
-
 With the skill installed, an agent sets Silvertrail up whenever it builds a page that loads an outside service, such as Google Analytics, a map or a video, even when the request does not name Silvertrail. A site owner who does not write code only describes the site they want. The agent asks them which services the page uses and who runs the site, and does every technical step itself. For HTML pages, it installs Silvertrail as [Install](README.md#install) describes.
 
 ### Check a site
 
 An agent that controls a browser can go through every consent state of a page and list what loads before the visitor agrees. Give it the pages to check. It reports each host per state and the likely cause of each leak, and it changes nothing on the site. With records on, its choices count as decisions too, marked with the source `agent`.
 
-The check is fastest with WebMCP, where Silvertrail gives the agent a tool for each step instead of a banner to click. WebMCP is an experiment in Chrome and may still change. Chrome DevTools MCP starts a Chrome with WebMCP on and lets any MCP client list and call the tools. For Claude Code:
-
-```sh
-claude mcp add chrome-devtools -- npx -y chrome-devtools-mcp@latest --categoryExperimentalWebmcp --categoryExperimentalThirdParty --chromeArg=--enable-features=WebMCP
-```
-
-`--categoryExperimentalThirdParty` adds the developer tools, where Chrome DevTools MCP lists `reset_cookie_consent`.
+The check is fastest with WebMCP, where Silvertrail gives the agent a tool for each step instead of a banner to click. WebMCP is an experiment in Chrome and may still change.
 
 To try the tools by hand, turn on `chrome://flags/#enable-webmcp-testing` in your own Chrome. DevTools › Application › WebMCP then lists them and runs each one. An agent without WebMCP clicks the banner and calls `window.silvertrail` in the page, which offers the same steps.
 

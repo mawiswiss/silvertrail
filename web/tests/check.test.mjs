@@ -117,6 +117,13 @@ test('the docs in the skill are the HTML copy of docs/ now', () => {
 	}
 });
 
+test('the skill installs no plugin and adds no MCP server the plugin directory cannot review', () => {
+	const files = readdirSync(path('skills/silvertrail'), { recursive: true }).filter((file) => file.endsWith('.md'));
+	for (const file of files) {
+		assert.doesNotMatch(readFileSync(path(`skills/silvertrail/${file}`), 'utf8'), /mcp add|skills add|\/plugin install|npx -y/, `${file} has a step the plugin directory refuses. Put it between <!-- skill: leave out --> and <!-- skill: end --> in docs/.`);
+	}
+});
+
 test('pages with different configs get a warning', () => {
 	const folder = mkdtempSync(join(tmpdir(), 'silvertrail-site-'));
 	writeFileSync(join(folder, 'a.html'), demo);

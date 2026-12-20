@@ -60,12 +60,12 @@ export function note(platform, others) {
 	return `This copy of Silvertrail's docs holds only what applies to ${platform}. ${others}`;
 }
 
-export function writeCopy(platform, out, rename = {}) {
+export function writeCopy(platform, out, rename = {}, transform = (page) => page) {
 	const docs = join(dirname(fileURLToPath(import.meta.url)), '..', 'docs');
 	const others = `The other platforms have their own, listed in ${SITE}/llms.txt.`;
 	mkdirSync(out, { recursive: true });
 	for (const file of readdirSync(docs).filter((name) => name.endsWith('.md'))) {
-		let page = forPlatform(readFileSync(join(docs, file), 'utf8'), platform, `docs/${file}`);
+		let page = transform(forPlatform(readFileSync(join(docs, file), 'utf8'), platform, `docs/${file}`));
 		for (const [from, to] of Object.entries(rename)) {
 			page = page.replaceAll(`](${from})`, `](${to})`).replaceAll(`](${from}#`, `](${to}#`);
 		}
