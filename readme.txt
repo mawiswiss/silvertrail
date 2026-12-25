@@ -1,6 +1,5 @@
 === Silvertrail Cookie Banner ===
 Contributors: marcwieland95
-Donate link: https://marcwieland.name/support/
 Tags: cookie consent, cookie banner, gdpr, consent mode, privacy
 Requires at least: 6.6
 Tested up to: 7.2
@@ -89,7 +88,7 @@ Silvertrail does not implement the IAB Transparency and Consent Framework, so an
 
 = Free, with an honour licence =
 
-Silvertrail is free. When you are paid to put it on a client's site, consider supporting its development with a site licence at https://marcwieland.name/support/: 29 a year per site, or 199 a year for an agency with any number of sites, in dollars or euros. The licence works on your honour. It adds nothing and withholds nothing, and nothing checks whether you bought one. There is no pro version and no hosted service, and there will be none. The money pays for the upkeep.
+Silvertrail is free. When you are paid to put it on a client's site, consider buying a site licence at https://silvertrail.marcwieland.name/#licence: 29 a year per site, or 199 a year for an agency with any number of sites, in dollars or euros. The licence works on your honour. It adds nothing and withholds nothing, and nothing checks whether you bought one. There is no pro version and no hosted service, and there will be none. The money pays for the upkeep.
 
 = Need something it does not do? =
 

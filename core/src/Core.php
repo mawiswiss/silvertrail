@@ -11,7 +11,7 @@ use LogicException;
 
 final class Core {
 
-	public const LICENSE_URL = 'https://marcwieland.name/support/';
+	public const LICENSE_URL = 'https://silvertrail.marcwieland.name/#licence';
 
 	private static ?Host $host = null;
 
@@ -110,6 +110,6 @@ final class Core {
 	 * The one sentence that asks for the honour licence, shown with LICENSE_URL.
 	 */
 	public static function license(): string {
-		return __( 'Silvertrail is free. When you are paid to put it on a client’s site, consider supporting its development with a site license.', 'silvertrail' );
+		return __( 'Silvertrail is free. When you are paid to put it on a client’s site, consider buying a site license.', 'silvertrail' );
 	}
 }

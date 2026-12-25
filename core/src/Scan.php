@@ -75,7 +75,7 @@ final class Scan {
 	public static function texts(): array {
 		return array(
 			'license'           => Core::license(),
-			'support'           => __( 'Support Silvertrail', 'silvertrail' ),
+			'support'           => __( 'Get a site license', 'silvertrail' ),
 			'scanning'          => __( 'Scanning. Each page takes a few seconds, and each service a few more.', 'silvertrail' ),
 			/* translators: 1: page number, 2: number of pages */
 			'stepPage'          => __( 'Page %1$s of %2$s', 'silvertrail' ),

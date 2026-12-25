@@ -13,7 +13,7 @@
 	"bugs": {
 		"url": "https://github.com/mawiswiss/silvertrail/issues"
 	},
-	"funding": "https://marcwieland.name/support/",
+	"funding": "https://silvertrail.marcwieland.name/#licence",
 	"type": "module",
 	"bin": {
 		"silvertrail": "bin/silvertrail.mjs"

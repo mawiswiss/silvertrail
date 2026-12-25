@@ -34,6 +34,6 @@ The [documentation](https://silvertrail.marcwieland.name/docs/?platform=html) co
 
 ## Free, with an honour licence
 
-Silvertrail is free. When you are paid to put it on a client's site, consider supporting its development with a site licence at https://marcwieland.name/support/: 29 a year per site, or 199 a year for an agency with any number of sites, in dollars or euros. Nothing checks whether you bought one.
+Silvertrail is free. When you are paid to put it on a client's site, consider buying a site licence at https://silvertrail.marcwieland.name/#licence: 29 a year per site, or 199 a year for an agency with any number of sites, in dollars or euros. Nothing checks whether you bought one.
 
 MIT licensed.

@@ -100,7 +100,7 @@ test.describe('visitor scan', () => {
 		const section = await scan(page, '/?pagename=silvertrail-leak');
 
 		await expect(section).toContainText('Something runs without consent');
-		await expect(section.getByRole('link', { name: 'Support Silvertrail' })).toHaveCount(0);
+		await expect(section.getByRole('link', { name: 'Get a site license' })).toHaveCount(0);
 		const guard = section.locator('ul').first();
 		await expect(guard).toContainText('127.0.0.1');
 		await expect(guard).toContainText('A script written straight into the page.');
@@ -186,7 +186,7 @@ test.describe('visitor scan', () => {
 		const section = await scan(page, '/');
 
 		await expect(section).toContainText('No leaks found');
-		await expect(section.getByRole('link', { name: 'Support Silvertrail' })).toBeVisible();
+		await expect(section.getByRole('link', { name: 'Get a site license' })).toBeVisible();
 		await expect(row(section, 'Google Tag Manager')).toContainText('Services tab');
 		await expect(row(section, 'Test Analytics')).toContainText('Code');
 		await expect(row(section, 'Test Video')).toContainText('Not on these pages');

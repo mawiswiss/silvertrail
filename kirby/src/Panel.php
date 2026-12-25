@@ -446,7 +446,7 @@ final class Panel {
 			'type'  => 'info',
 			'label' => 'Honour licence',
 			'theme' => 'none',
-			'text'  => Core::license() . ' [Support Silvertrail](' . Core::LICENSE_URL . ')',
+			'text'  => Core::license() . ' [Get a site license](' . Core::LICENSE_URL . ')',
 		);
 		return $fields;
 	}
