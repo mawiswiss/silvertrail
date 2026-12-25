@@ -788,6 +788,10 @@
 			color: var(--muted);
 		}
 
+		.licence p + p { margin-top: 1.25rem; }
+
+		.licence p a { color: inherit; }
+
 		.buy {
 			margin-top: auto;
 			padding: 1rem 1.5rem;
@@ -1168,6 +1172,7 @@ Silvertrail found no issue in 4 pages.</code></pre>
 					</li>
 				</ul>
 				<p>When someone pays you to put Silvertrail on their site, consider a licence. It works on your honour: there is no pro version and no key, and nothing in Silvertrail checks whether you bought one. The money pays for the upkeep.</p>
+				<p>A licence runs for a year and renews until you cancel it. You get an invoice, but no extra features and no support. Cancel any time, and the licence runs to the end of the year you paid for. For a full refund, <a href="#licence" data-mail="c2lsdmVydHJhaWxAbWFyY3dpZWxhbmQubmFtZQ==" data-subject="Silvertrail licence refund" hidden>write to me</a><noscript>write to silvertrail at marcwieland.name</noscript> within 30 days of a payment.</p>
 
 				<aside class="custom" id="custom" aria-labelledby="custom-title">
 					<div>
@@ -1175,7 +1180,7 @@ Silvertrail found no issue in 4 pages.</code></pre>
 						<p>As the developer of Silvertrail, I build new functionality for it as paid work on request. This is feature development, not technical support. The code is not proprietary, and when most users would benefit from your feature, it goes into free Silvertrail. That way, the feature you need and can fund also helps every other site that runs it.</p>
 					</div>
 					<div>
-						<a class="custom__write" href="#custom" data-mail="c2lsdmVydHJhaWxAbWFyY3dpZWxhbmQubmFtZQ==" hidden>Get in touch</a>
+						<a class="custom__write" href="#custom" data-mail="c2lsdmVydHJhaWxAbWFyY3dpZWxhbmQubmFtZQ==" data-subject="Silvertrail custom development" data-body="Site:&#10;&#10;What it should do:&#10;" hidden>Get in touch</a>
 						<noscript><p>silvertrail at marcwieland.name</p></noscript>
 					</div>
 				</aside>
@@ -1185,7 +1190,7 @@ Silvertrail found no issue in 4 pages.</code></pre>
 
 	<footer>
 		<div class="wrap">
-			<p>Silvertrail is made by <a href="https://marcwieland.name">Marc Wieland</a>.</p>
+			<p>Silvertrail is made by <a href="https://marcwieland.name">Marc Wieland</a>. MaWi Horizons LLC offers its licences. <a href="https://marcwieland.name/imprint/">Imprint</a> · <a href="https://marcwieland.name/privacy-policy/">Privacy</a></p>
 			<p>Its code is on <a href="https://github.com/mawiswiss/silvertrail">GitHub</a>, open source under the <a href="/docs/platforms/#licences">licences in the docs</a>.</p>
 		</div>
 	</footer>
@@ -1242,13 +1247,15 @@ Silvertrail found no issue in 4 pages.</code></pre>
 			});
 		}
 
-		const mail = document.querySelector('[data-mail]');
-		const decodeMail = () => {
-			mail.href = `mailto:${atob(mail.dataset.mail)}?subject=${encodeURIComponent('Silvertrail custom development')}&body=${encodeURIComponent('Site:\n\nWhat it should do:\n')}`;
-		};
-		mail.hidden = false;
-		for (const type of ['pointerdown', 'focus', 'click']) {
-			mail.addEventListener(type, decodeMail);
+		for (const link of document.querySelectorAll('[data-mail]')) {
+			const { mail, subject, body = '' } = link.dataset;
+			const decodeMail = () => {
+				link.href = `mailto:${atob(mail)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+			};
+			link.hidden = false;
+			for (const type of ['pointerdown', 'focus', 'click']) {
+				link.addEventListener(type, decodeMail);
+			}
 		}
 	</script>
 </body>
