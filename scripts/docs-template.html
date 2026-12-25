@@ -653,7 +653,7 @@
 				}
 			};
 			const follow = () => {
-				const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+				const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
 				const block = target?.closest('[data-platforms]');
 				if (block && !block.dataset.platforms.split(' ').includes(root.dataset.platform)) {
 					choose(block.dataset.platforms.split(' ')[0]);
